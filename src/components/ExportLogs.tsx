@@ -191,7 +191,8 @@ const ExportLogs = () => {
         'amit.gilda@bristlecone.com',
         'pankaj.patil@bristlecone.com',
         'aditya.sanjay.dahe@bristlecone.com',
-        'anil.panigrahi@bristlecone.com'
+        'anil.panigrahi@bristlecone.com',
+        'pratyush.yadav@bristlecone.com'
     ].map(e => e.toLowerCase()), []);
 
     // Fetch task statuses with TanStack Query
