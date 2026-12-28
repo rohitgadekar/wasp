@@ -567,7 +567,7 @@ export function Layout({ children }: LayoutProps) {
       </div>
 
       {!isAiAgent && <QuickLinks />}
-      {!isAiAgent && <NyraFloatingButton />}
+      {/* {!isAiAgent && <NyraFloatingButton />} */}
     </div>
   );
 }
