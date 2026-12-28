@@ -1826,10 +1826,10 @@ const DailyStatus = () => {
                                                                 >
 
                                                                     <p className="font-inter text-sm font-semibold text-[#2C241B]">
-                                                                        {'Company Off'}
+                                                                        {'Holiday'}
                                                                     </p>
                                                                     <Badge className="bg-[#C5A880]/30 text-[#8C7654] border-none rounded-md px-2 py-1 text-[7px] font-sans font-bold uppercase tracking-widest">
-                                                                        Declared Holiday
+                                                                        {event.description}
                                                                     </Badge>
                                                                 </div>
                                                             );
