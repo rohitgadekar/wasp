@@ -398,8 +398,7 @@ export function Layout({ children }: LayoutProps) {
             title="WASP Workspace"
           >
             <div className="h-8 w-8 rounded-lg bg-primary border border-border flex items-center justify-center shadow-xs shrink-0">
-              <SiChinaeasternairlines />
-
+              <SiChinaeasternairlines className="h-4 w-4 text-primary-foreground" />
             </div>
             {!effectiveCollapsed && (
               <div className="text-left min-w-0">
@@ -495,7 +494,7 @@ export function Layout({ children }: LayoutProps) {
               >
                 <SheetHeader className="h-14 px-4 border-b border-[hsl(var(--sidebar-border))] flex flex-row items-center gap-2.5 space-y-0">
                   <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center shrink-0">
-                    <SiChinaeasternairlines />
+                    <SiChinaeasternairlines className="h-4 w-4 text-primary-foreground" />
                   </div>
                   <SheetTitle className="font-cinzel text-sm font-bold tracking-[0.16em] text-foreground">
                     WASP SUITE
