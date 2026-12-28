@@ -153,85 +153,80 @@ const Scripts = () => {
 
     return (
         <div className="relative min-h-screen">
-            <div className="relative space-y-16 mx-auto p-6 md:p-12 max-w-[1400px] py-20 z-10">
+            <div className="relative space-y-10 mx-auto py-8 sm:py-12 max-w-[1400px] z-10">
 
                 {/* Editorial Header */}
-                <div className="text-center flex flex-col items-center justify-center space-y-4">
-                    <Badge className="bg-[#C5A880]/10 text-[#8C7654] border border-[#E5DCCB] rounded-full px-6 py-1.5 uppercase tracking-[0.3em] text-[10px] font-sans font-bold mx-auto block w-fit shadow-sm">
+                <div className="text-center flex flex-col items-center justify-center space-y-3">
+                    <div className="luxury-eyebrow">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#B08D57]" />
                         Script Repository
-                    </Badge>
+                    </div>
+                    <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#181512]">
+                        Automation <span className="font-serif italic font-medium text-[#8A6A3A]">Protocols</span>
+                    </h1>
+                    <p className="text-sm text-[#575049] max-w-xl">
+                        Verified utility scripts, operational workflows, and CLI recipes.
+                    </p>
                 </div>
 
-                {/* Premium Action Bar */}
-                <div className="flex flex-col md:flex-row gap-6 items-center w-full">
-                    {/* Search */}
-                    <div className="relative flex-1 w-full bg-[#FDFDFB] rounded-[2rem] border border-[#E5DCCB] shadow-[0_15px_30px_rgba(197,168,128,0.1)] transition-all duration-500 focus-within:border-[#C5A880] focus-within:shadow-[0_20px_40px_rgba(197,168,128,0.2)] overflow-hidden">
-                        <Search className="absolute left-6 top-1/2 -translate-y-1/2 h-5 w-5 text-[#A59582] transition-colors z-10" />
+                {/* Action Bar */}
+                <div className="flex flex-col md:flex-row gap-4 items-center w-full">
+                    <div className="relative flex-1 w-full rounded-2xl bg-[#FDFCFA] border border-[#E6DFD3] shadow-luxury-sm transition-all duration-200 focus-within:border-[#B08D57] focus-within:shadow-luxury-md overflow-hidden">
+                        <Search className="absolute left-5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8E857B] z-10" />
                         <Input
                             placeholder="Search script nodes..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="bg-transparent pl-14 pr-14 h-16 text-lg border-none focus-visible:ring-0 focus-visible:ring-offset-0 outline-none w-full font-sans text-[#2C241B] placeholder:text-[#A59582]/50"
+                            className="bg-transparent pl-12 pr-12 h-14 text-base border-none focus-visible:ring-0 focus-visible:ring-offset-0 outline-none w-full font-sans text-[#181512] placeholder:text-[#8E857B]/70"
                         />
                         {searchQuery && (
                             <Button variant="ghost" size="icon" onClick={() => setSearchQuery('')}
-                                className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full h-10 w-10 text-[#8C7654] hover:bg-[#C5A880]/15 hover:text-[#2C241B] transition-all active:scale-95">
-                                <X className="h-5 w-5" />
+                                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full h-8 w-8 text-[#8A6A3A] hover:bg-[#EFECE4] hover:text-[#181512]">
+                                <X className="h-4 w-4" />
                             </Button>
                         )}
                     </div>
 
-                    {/* Publish Dialog */}
                     {user && (
                         <Dialog modal={false} open={isAddDialogOpen} onOpenChange={(open) => { setIsAddDialogOpen(open); if (!open) resetForm(); }}>
                             <DialogTrigger asChild>
-                                <Button className="rounded-[2rem] px-10 h-16 bg-[#2C241B] hover:bg-[#38322D] text-[#EFEAE2] font-sans font-bold tracking-[0.15em] text-xs uppercase shadow-xl hover:-translate-y-1 active:scale-95 group transition-all shrink-0">
-                                    <Plus className="mr-3 h-5 w-5 transition-transform group-hover:rotate-90 text-[#C5A880]" />
+                                <Button className="rounded-2xl px-7 h-14 luxury-btn-primary text-xs font-semibold uppercase tracking-[0.16em] shrink-0 w-full md:w-auto">
+                                    <Plus className="mr-2 h-4 w-4 text-[#DFC9A6]" />
                                     Add Script
                                 </Button>
                             </DialogTrigger>
 
-                            <DialogContent className="bg-[#FDFDFB] border border-[#E5DCCB] rounded-[2rem] p-0 max-w-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-[0_40px_100px_rgba(44,36,27,0.15)]">
-                                {/* Dark gradient header */}
-                                <div className="relative flex-shrink-0 bg-gradient-to-br from-[#2C241B] via-[#3D3125] to-[#2C241B] px-8 pt-8 pb-6 overflow-hidden">
-                                    <div className="absolute top-0 right-0 w-48 h-48 bg-[#C5A880]/10 rounded-full blur-3xl pointer-events-none" />
-                                    <div className="absolute bottom-0 left-0 w-32 h-32 bg-[#C5A880]/5 rounded-full blur-2xl pointer-events-none" />
-                                    <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='2' cy='2' r='1' fill='%23C5A880'/%3E%3C/svg%3E")` }} />
-                                    <div className="relative z-10 flex items-start gap-5">
-
-                                        <div className="flex-1 min-w-0">
-                                            <div className="text-[9px] font-sans font-bold tracking-[0.3em] uppercase text-[#C5A880]/70 mb-1">
-                                                {editingScript ? 'Refinement Mode' : 'Addition Mode'}
-                                            </div>
-                                            <DialogTitle className="text-2xl font-sans font-semibold text-[#EFEAE2] tracking-wide leading-tight">
-                                                {editingScript ? 'Modify Protocol' : 'New Script Node'}
-                                            </DialogTitle>
-                                        </div>
+                            <DialogContent className="bg-[#FDFCFA] border border-[#E6DFD3] rounded-2xl p-0 max-w-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-luxury-lg">
+                                <div className="luxury-header-band px-8 pt-7 pb-5">
+                                    <div className="text-[10px] font-bold tracking-[0.26em] uppercase text-[#DFC9A6]/80 mb-1">
+                                        {editingScript ? 'Refinement Mode' : 'Addition Mode'}
                                     </div>
-                                    <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C5A880]/50 to-transparent" />
+                                    <DialogTitle className="text-2xl font-semibold text-[#F9F7F3] tracking-tight">
+                                        {editingScript ? 'Modify Protocol' : 'New Script Node'}
+                                    </DialogTitle>
+                                    <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#B08D57]/50 to-transparent" />
                                 </div>
 
-                                {/* Form Body */}
-                                <div className="flex-1 overflow-y-auto px-8 custom-scrollbar bg-[#FDFDFB]">
-                                    <form id="scriptForm" onSubmit={handleSubmit} className="space-y-6 mt-6 pb-6">
-                                        <div className="grid gap-2">
-                                            <Label htmlFor="title" className="text-[9px] font-sans font-bold uppercase tracking-[0.2em] text-[#8C7654] ml-1 mb-1.5 block">Script Identifier</Label>
-                                            <div className="relative group/field">
-                                                <Globe className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#A59582] group-focus-within/field:text-[#8C7654] transition-colors" />
+                                <div className="flex-1 overflow-y-auto px-8 custom-scrollbar bg-[#FDFCFA]">
+                                    <form id="scriptForm" onSubmit={handleSubmit} className="space-y-5 mt-6 pb-6">
+                                        <div className="grid gap-1.5">
+                                            <Label htmlFor="title" className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8A6A3A]">Script Identifier</Label>
+                                            <div className="relative">
+                                                <Globe className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8E857B]" />
                                                 <Input
                                                     id="title"
                                                     value={formData.title}
                                                     onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                                                     required
-                                                    className="h-12 pl-11 pr-4 bg-white/40 border border-[#E3DAC9] rounded-md font-sans text-sm text-[#2C241B] placeholder:text-[#A59582]/30 focus-visible:ring-0 focus-visible:border-2 focus-visible:border-[#C5A880] transition-all"
+                                                    className="h-11 pl-10 pr-4 luxury-input rounded-xl"
                                                     placeholder="e.g. DATABASE CLEANUP PROTOCOL"
                                                 />
                                             </div>
                                         </div>
 
-                                        <div className="grid gap-2">
-                                            <Label htmlFor="content" className="text-[9px] font-sans font-bold uppercase tracking-[0.2em] text-[#8C7654] ml-1 mb-1.5 block ">Execution Logic (Markdown)</Label>
-                                            <div data-color-mode="light" className="rounded-md overflow-hidden border border-[#E3DAC9] bg-white focus-within:border-[#C5A880] transition-all">
+                                        <div className="grid gap-1.5">
+                                            <Label htmlFor="content" className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8A6A3A]">Execution Logic (Markdown)</Label>
+                                            <div data-color-mode="light" className="rounded-xl overflow-hidden border border-[#E6DFD3] bg-white focus-within:border-[#B08D57] transition-all">
                                                 <MDEditor
                                                     value={formData.content}
                                                     onChange={(val) => setFormData({ ...formData, content: val || '' })}
@@ -245,18 +240,17 @@ const Scripts = () => {
                                     </form>
                                 </div>
 
-                                {/* Footer */}
-                                <div className="flex-shrink-0 px-8 py-5 bg-[#FAF9F5] border-t border-[#E5DCCB] flex items-center justify-between">
-                                    <span className="text-[9px] font-sans font-bold tracking-[0.25em] uppercase text-[#A59582]">Eagle Labs Infrastructure</span>
+                                <div className="flex-shrink-0 px-8 py-4 bg-[#F5F2EB] border-t border-[#E6DFD3] flex items-center justify-between">
+                                    <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#8E857B]">Eagle Labs Infrastructure</span>
                                     <div className="flex items-center gap-3">
                                         <Button type="button" variant="ghost"
-                                            className="h-10 px-6 rounded-lg font-sans font-bold uppercase text-[10px] tracking-[0.15em] text-[#8C7654] hover:text-[#2C241B] hover:bg-[#E5DCCB]/40 transition-all"
+                                            className="h-10 px-5 rounded-xl text-xs font-semibold uppercase tracking-[0.14em]"
                                             onClick={() => { setIsAddDialogOpen(false); resetForm(); }}>
                                             Abort
                                         </Button>
                                         <Button type="submit" form="scriptForm" disabled={actionLoading === 'submit'}
-                                            className="h-10 px-8 rounded-lg bg-[#2C241B] hover:bg-[#38322D] text-[#EFEAE2] font-sans font-bold uppercase text-[10px] tracking-[0.15em] shadow-md border border-[#C5A880]/20 hover:border-[#C5A880]/50 transition-all hover:scale-105 active:scale-95">
-                                            {actionLoading === 'submit' && <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin text-[#C5A880]" />}
+                                            className="h-10 px-6 rounded-xl luxury-btn-primary text-xs font-semibold uppercase tracking-[0.14em]">
+                                            {actionLoading === 'submit' && <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin text-[#DFC9A6]" />}
                                             {editingScript ? 'Update Logic' : 'Deploy Script'}
                                         </Button>
                                     </div>
@@ -267,27 +261,27 @@ const Scripts = () => {
                 </div>
 
                 {/* Script Grid */}
-                <div className="grid gap-8">
+                <div className="grid gap-6">
                     {loading ? (
                         <div className="grid gap-6">
                             {[1, 2, 3].map((i) => (
-                                <div key={i} className="h-64 rounded-3xl bg-[#E5DCCB]/20 animate-pulse border border-[#E5DCCB]/50" />
+                                <div key={i} className="h-56 rounded-2xl bg-[#EFECE4]/60 animate-pulse border border-[#E6DFD3]" />
                             ))}
                         </div>
                     ) : filteredScripts.length === 0 ? (
-                        <Card className="bg-[#FAF9F5] border border-dashed border-[#E5DCCB] rounded-[2rem] shadow-none">
-                            <CardContent className="py-24 text-center">
-                                <div className="bg-[#C5A880]/10 border border-[#E5DCCB] w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
-                                    <Terminal className="h-10 w-10 text-[#C5A880]" />
+                        <Card className="bg-[#FDFCFA] border border-dashed border-[#E6DFD3] rounded-2xl shadow-none">
+                            <CardContent className="py-20 text-center">
+                                <div className="bg-[#F5EFE4] border border-[#E6DFD3] w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-5">
+                                    <Terminal className="h-7 w-7 text-[#B08D57]" />
                                 </div>
-                                <h3 className="text-2xl font-sans font-semibold tracking-wide text-[#2C241B] mb-2">Void in the Archive</h3>
-                                <p className="text-[#7A6E5D] font-serif italic text-lg max-w-sm mx-auto">
+                                <h3 className="text-xl font-semibold text-[#181512] mb-1.5">Void in the Archive</h3>
+                                <p className="text-[#575049] font-serif italic text-lg max-w-sm mx-auto">
                                     {scripts.length === 0
                                         ? 'No automation logic detected. Initialize your first script.'
                                         : 'No automation units match your search query.'}
                                 </p>
                                 {searchQuery && (
-                                    <Button variant="link" onClick={() => setSearchQuery('')} className="mt-6 text-[#8C7654] font-sans font-bold uppercase tracking-widest text-[10px] hover:text-[#2C241B]">
+                                    <Button variant="link" onClick={() => setSearchQuery('')} className="mt-5 text-xs font-bold uppercase tracking-widest">
                                         Clear Search
                                     </Button>
                                 )}
@@ -295,42 +289,38 @@ const Scripts = () => {
                         </Card>
                     ) : (
                         filteredScripts.map((script) => (
-                            <Card key={script.id} className="bg-[#FDFDFB] rounded-[2.5rem] border-[#E5DCCB] hover:border-[#C5A880]/50 transition-all duration-500 hover:shadow-2xl hover:shadow-[#C5A880]/10 group overflow-hidden">
-                                <CardHeader className="p-8 pb-4">
-                                    <div className="flex items-start justify-between gap-6">
+                            <Card key={script.id} className="luxury-card-hover group overflow-hidden">
+                                <CardHeader className="p-6 sm:p-8 pb-4">
+                                    <div className="flex items-start justify-between gap-4">
                                         <div className="flex-1 min-w-0">
-                                            <div className="flex items-center gap-3 mb-3 flex-wrap">
-                                                <Badge className="bg-[#C5A880]/15 text-[#8C7654] border-none px-3.5 py-1 rounded-full text-[9px] font-sans font-bold tracking-[0.2em] uppercase">
+                                            <div className="flex items-center gap-2.5 mb-2.5 flex-wrap">
+                                                <Badge variant="brass" className="px-3 py-0.5 text-[10px] font-bold tracking-[0.16em] uppercase">
                                                     Automation Node
                                                 </Badge>
-                                                <div className="h-1 w-1 rounded-full bg-[#E5DCCB]" />
-                                                <span className="text-[10px] font-sans font-bold text-[#A59582] uppercase tracking-[0.15em]">
+                                                <div className="h-1 w-1 rounded-full bg-[#E6DFD3]" />
+                                                <span className="text-xs font-medium text-[#8E857B]">
                                                     {format(new Date(script.created_at), 'MMMM d, yyyy')}
                                                 </span>
                                             </div>
-                                            <CardTitle className="text-3xl md:text-4xl font-sans font-semibold text-[#2C241B] mb-3 group-hover:text-[#94764D] transition-colors">
+                                            <CardTitle className="text-2xl sm:text-3xl font-semibold text-[#181512] mb-1 group-hover:text-[#8A6A3A] transition-colors">
                                                 {script.title}
                                             </CardTitle>
                                         </div>
 
-                                        {/* Action Buttons */}
-                                        <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                            <Button size="icon" variant="ghost"
-                                                className="rounded-full h-11 w-11 bg-[#FAF9F5] border border-[#E5DCCB]/60 text-[#8C7654] hover:bg-[#C5A880]/15 hover:text-[#2C241B]"
-                                                onClick={() => handleShare(script.title)}>
-                                                <Share2 className="h-4 w-4" />
+                                        <div className="flex gap-1.5 opacity-80 group-hover:opacity-100 transition-opacity">
+                                            <Button size="icon" variant="outline" className="rounded-full h-9 w-9" onClick={() => handleShare(script.title)} title="Share">
+                                                <Share2 className="h-4 w-4 text-[#8A6A3A]" />
                                             </Button>
                                             {canEdit(script) && (
                                                 <>
-                                                    <Button size="icon" variant="ghost"
-                                                        className="rounded-full h-11 w-11 bg-[#FAF9F5] border border-[#E5DCCB]/60 text-[#8C7654] hover:bg-[#C5A880]/15 hover:text-[#2C241B]"
-                                                        onClick={() => handleEdit(script)}>
-                                                        <Edit className="h-4 w-4" />
+                                                    <Button size="icon" variant="outline" className="rounded-full h-9 w-9" onClick={() => handleEdit(script)} title="Edit">
+                                                        <Edit className="h-4 w-4 text-[#8A6A3A]" />
                                                     </Button>
-                                                    <Button size="icon" variant="ghost"
-                                                        className="rounded-full h-11 w-11 bg-[#FAF9F5] border border-[#E5DCCB]/60 text-[#8C2B2B]/70 hover:bg-[#8C2B2B]/10 hover:text-[#8C2B2B]"
+                                                    <Button size="icon" variant="outline"
+                                                        className="rounded-full h-9 w-9 text-[#B53636] hover:bg-[#FDF0F0] hover:text-[#B53636] hover:border-[#B53636]/40"
                                                         onClick={() => handleDelete(script.id)}
-                                                        disabled={actionLoading === script.id}>
+                                                        disabled={actionLoading === script.id}
+                                                        title="Delete">
                                                         {actionLoading === script.id
                                                             ? <Loader2 className="h-4 w-4 animate-spin" />
                                                             : <Trash2 className="h-4 w-4" />}
@@ -341,34 +331,32 @@ const Scripts = () => {
                                     </div>
                                 </CardHeader>
 
-                                <CardContent className="p-8 pt-2">
-                                    <div className="relative rounded-2xl overflow-hidden bg-white border border-[#E5DCCB]/60 p-6">
-                                        <div data-color-mode="light" className="prose prose-sm max-w-none text-[#4A3F32] leading-relaxed markdown-content">
+                                <CardContent className="p-6 sm:p-8 pt-2">
+                                    <div className="relative rounded-xl overflow-hidden bg-white border border-[#E6DFD3] p-6">
+                                        <div data-color-mode="light" className="prose prose-sm max-w-none text-[#3D352E] leading-relaxed markdown-content">
                                             <MDEditor.Markdown source={script.content || '*Script logic undefined*'} />
                                         </div>
-                                        <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#FAF9F5] to-transparent pointer-events-none" />
                                     </div>
 
-                                    {/* Contributor Footer */}
-                                    <div className="mt-6 flex items-center justify-between">
+                                    <div className="mt-5 flex items-center justify-between">
                                         <div className="flex items-center gap-3">
-                                            <div className="h-10 w-10 rounded-full bg-gradient-to-br from-[#E2D4BF] to-[#997C53] flex items-center justify-center border border-[#F0E6D2] overflow-hidden p-[1px]">
-                                                <div className="w-full h-full bg-[#FDFDFB] rounded-full overflow-hidden flex items-center justify-center">
+                                            <div className="h-9 w-9 rounded-full bg-gradient-to-br from-[#DFC9A6] to-[#8A6A3A] flex items-center justify-center p-[1.5px] overflow-hidden">
+                                                <div className="w-full h-full bg-[#FDFCFA] rounded-full overflow-hidden flex items-center justify-center">
                                                     {script.profiles?.avatar
                                                         ? <img src={script.profiles.avatar} alt="Avatar" className="w-full h-full object-cover" />
-                                                        : <CircleUser className="h-6 w-6 text-[#C5A880]" />}
+                                                        : <CircleUser className="h-5 w-5 text-[#B08D57]" />}
                                                 </div>
                                             </div>
                                             <div className="flex flex-col">
-                                                <span className="text-sm font-sans font-bold text-[#2C241B] tracking-wide">
+                                                <span className="text-xs font-semibold text-[#181512]">
                                                     {script.profiles?.full_name || script.profiles?.email || 'Unknown Author'}
                                                 </span>
-                                                <span className="text-[9px] font-sans font-bold text-[#A59582] uppercase tracking-[0.2em] mt-0.5">Contributor</span>
+                                                <span className="text-[10px] font-medium text-[#8E857B] uppercase tracking-[0.14em]">Contributor</span>
                                             </div>
                                         </div>
                                         {script.updated_at !== script.created_at && (
-                                            <span className="text-[10px] font-sans font-bold text-[#A59582] uppercase tracking-widest flex items-center">
-                                                <Diff className="h-3.5 w-3.5 mr-1.5 text-[#C5A880]" />
+                                            <span className="text-[11px] font-medium text-[#8E857B] flex items-center">
+                                                <Diff className="h-3.5 w-3.5 mr-1.5 text-[#B08D57]" />
                                                 Revised {format(new Date(script.updated_at), 'MMM d')}
                                             </span>
                                         )}
@@ -380,22 +368,20 @@ const Scripts = () => {
                 </div>
             </div>
 
-            {/* Delete Dialog */}
             <Dialog open={isDeleteDialogOpen} onOpenChange={(open) => { setIsDeleteDialogOpen(open); if (!open) setScriptToDeleteId(null); }}>
-                <DialogContent className="bg-[#FDFDFB] border border-[#E5DCCB] rounded-[2.5rem] p-8 shadow-2xl">
+                <DialogContent className="bg-[#FDFCFA] border border-[#E6DFD3] rounded-2xl p-8 shadow-luxury-lg">
                     <DialogHeader>
-                        <DialogTitle className="text-3xl font-sans font-semibold text-[#2C241B]">Terminate Protocol?</DialogTitle>
-                        <DialogDescription className="text-lg font-serif italic text-[#7A6E5D] mt-2">
-                            Are you sure you want to delete this automation unit? This action <span className="text-[#8C2B2B] font-bold underline">cannot be undone</span>.
+                        <DialogTitle className="text-2xl font-semibold text-[#181512]">Terminate Protocol?</DialogTitle>
+                        <DialogDescription className="text-sm text-[#575049] mt-2 leading-relaxed">
+                            Are you sure you want to delete this automation unit? This action <span className="text-[#B53636] font-semibold">cannot be undone</span>.
                         </DialogDescription>
                     </DialogHeader>
-                    <DialogFooter className="gap-4 mt-8">
-                        <Button variant="ghost"
-                            className="rounded-full px-8 h-12 font-sans font-bold uppercase text-[10px] tracking-[0.15em] text-[#8C7654] hover:text-[#2C241B] hover:bg-[#E5DCCB]/30 transition-all"
+                    <DialogFooter className="gap-3 mt-6">
+                        <Button variant="outline" className="rounded-xl px-6 h-10 text-xs font-semibold uppercase tracking-[0.14em]"
                             onClick={() => setIsDeleteDialogOpen(false)}>
                             Keep Protocol
                         </Button>
-                        <Button className="rounded-full px-8 h-12 bg-[#8C2B2B] hover:bg-[#722121] text-white font-sans font-bold uppercase text-[10px] tracking-[0.15em] shadow-lg transition-all"
+                        <Button variant="destructive" className="rounded-xl px-6 h-10 text-xs font-semibold uppercase tracking-[0.14em]"
                             onClick={confirmDelete} disabled={!!actionLoading}>
                             {actionLoading === scriptToDeleteId && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                             Terminate Node

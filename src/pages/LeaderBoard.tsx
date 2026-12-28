@@ -22,20 +22,20 @@ interface LeaderboardEntry {
 }
 
 // ── Palette tokens ──────────────────────────────────────────
-const GOLD = { bg: 'rgba(197,168,128,0.12)', border: 'rgba(197,168,128,0.35)', text: '#8C7654', glow: 'rgba(197,168,128,0.25)', badge: '#C5A880', badgeText: '#2C241B' };
-const SILVER = { bg: 'rgba(148,163,184,0.08)', border: 'rgba(148,163,184,0.25)', text: '#64748B', glow: 'rgba(148,163,184,0.15)', badge: '#94A3B8', badgeText: '#fff' };
-const BRONZE = { bg: 'rgba(180,120,60,0.08)', border: 'rgba(180,120,60,0.25)', text: '#92622A', glow: 'rgba(180,120,60,0.15)', badge: '#B4783C', badgeText: '#fff' };
+const GOLD = { bg: 'rgba(176,141,87,0.12)', border: 'rgba(176,141,87,0.38)', text: '#8A6A3A', glow: 'rgba(176,141,87,0.18)', badge: '#B08D57', badgeText: '#FDFCFA' };
+const SILVER = { bg: 'rgba(100,116,139,0.08)', border: 'rgba(100,116,139,0.28)', text: '#475569', glow: 'rgba(100,116,139,0.12)', badge: '#64748B', badgeText: '#fff' };
+const BRONZE = { bg: 'rgba(164,104,54,0.09)', border: 'rgba(164,104,54,0.28)', text: '#8B5A2B', glow: 'rgba(164,104,54,0.14)', badge: '#A46836', badgeText: '#fff' };
 
 const StatPill = ({ icon: Icon, value, label, color }: { icon: any; value: number; label: string; color: string }) => (
-    <div className="flex flex-col items-center gap-0.5">
+    <div className="flex flex-col items-center gap-1">
         <div
-            className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold"
-            style={{ background: `${color}18`, color, border: `1px solid ${color}30` }}
+            className="flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold tabular-nums"
+            style={{ background: `${color}15`, color, border: `1px solid ${color}30` }}
         >
-            <Icon className="w-2.5 h-2.5" />
+            <Icon className="w-3 h-3" />
             {value}
         </div>
-        <span className="text-[8px] font-bold uppercase tracking-wider" style={{ color: '#A59582' }}>{label}</span>
+        <span className="text-[9px] font-bold uppercase tracking-wider text-[#8E857B]">{label}</span>
     </div>
 );
 
@@ -120,69 +120,62 @@ const Leaderboard = () => {
 
         return (
             <div
-                className="rounded-3xl border overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl"
+                className="rounded-2xl border overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-luxury-lg"
                 style={{
-                    background: `linear-gradient(160deg, #FDFDFB 0%, ${palette.bg} 100%)`,
+                    background: `linear-gradient(160deg, #FDFCFA 0%, ${palette.bg} 100%)`,
                     borderColor: palette.border,
-                    boxShadow: `0 4px 24px ${palette.glow}`,
+                    boxShadow: `0 8px 30px ${palette.glow}`,
                 }}
             >
-
                 <div className="p-6 flex flex-col items-center gap-4 text-center">
-                    {/* Rank badge */}
                     <div
-                        className="w-8 h-8 rounded-full flex items-center justify-center"
+                        className="w-9 h-9 rounded-full flex items-center justify-center shadow-xs"
                         style={{ background: palette.badge }}
                     >
                         <RankIcon className="w-4 h-4" style={{ color: palette.badgeText }} />
                     </div>
 
-                    {/* Avatar */}
                     <div className="relative">
-                        <Avatar className={`${avatarSize} border-2 shadow-lg`} style={{ borderColor: palette.border }}>
+                        <Avatar className={`${avatarSize} border-2 shadow-luxury-md`} style={{ borderColor: palette.border }}>
                             {entry.avatar ? (
                                 <img src={entry.avatar} alt="Avatar" className="w-full h-full object-cover rounded-full" />
                             ) : (
                                 <AvatarFallback
-                                    className={`font-bold text-xl`}
+                                    className="font-bold text-xl"
                                     style={{ background: `${palette.badge}22`, color: palette.text }}
                                 >
                                     {getInitials(entry.full_name)}
                                 </AvatarFallback>
                             )}
                         </Avatar>
-                        {/* Glow ring */}
                         <div
                             className="absolute inset-0 rounded-full blur-xl -z-10 scale-150"
                             style={{ background: palette.glow }}
                         />
                     </div>
 
-                    {/* Name & email */}
                     <div className="space-y-0.5">
-                        <h3 className={`font-bold ${nameSize} leading-tight`} style={{ color: '#2C241B' }}>
+                        <h3 className={`font-semibold ${nameSize} leading-tight text-[#181512]`}>
                             {entry.full_name}
                         </h3>
-                        <p className="text-[10px] font-medium uppercase tracking-widest truncate max-w-[180px]" style={{ color: '#A59582' }}>
+                        <p className="text-[11px] font-medium truncate max-w-[200px] text-[#8E857B]">
                             {entry.email}
                         </p>
                     </div>
 
-                    {/* Stat pills */}
                     <div className="flex items-center gap-2 py-3 border-y w-full justify-center" style={{ borderColor: palette.border }}>
-                        <StatPill icon={Code2} value={entry.code_count} label="Code" color="#8C7654" />
-                        <StatPill icon={BookOpen} value={entry.wiki_count} label="Wiki" color="#5B7FA6" />
-                        <StatPill icon={Terminal} value={entry.scripts_count} label="Scripts" color="#5A8A6A" />
-                        <StatPill icon={JiraIcon} value={entry.maps_count} label="Jira" color="#7A5FA6" />
+                        <StatPill icon={Code2} value={entry.code_count} label="Code" color="#8A6A3A" />
+                        <StatPill icon={BookOpen} value={entry.wiki_count} label="Wiki" color="#2D5D8A" />
+                        <StatPill icon={Terminal} value={entry.scripts_count} label="Scripts" color="#1F7A5A" />
+                        <StatPill icon={JiraIcon} value={entry.maps_count} label="Jira" color="#6B4C9A" />
                     </div>
 
-                    {/* Score */}
                     <div className="space-y-2">
-                        <span className={`${scoreSize} font-bold leading-none block`} style={{ color: palette.text }}>
+                        <span className={`${scoreSize} font-mono font-semibold tabular-nums leading-none block`} style={{ color: palette.text }}>
                             {entry.total}
                         </span>
                         <span
-                            className="text-[9px] font-bold uppercase tracking-[0.2em] px-4 py-1 rounded-full"
+                            className="inline-block text-[9px] font-bold uppercase tracking-[0.2em] px-3.5 py-1 rounded-full"
                             style={{ background: `${palette.badge}22`, color: palette.text, border: `1px solid ${palette.border}` }}
                         >
                             {rankLabels[rank - 1]}
@@ -195,34 +188,37 @@ const Leaderboard = () => {
 
     return (
         <div className="relative min-h-screen">
-            <div className="relative space-y-16 mx-auto p-6 md:p-10 max-w-5xl pb-20 z-10">
+            <div className="relative space-y-12 mx-auto py-8 sm:py-12 max-w-5xl z-10">
 
-                {/* ── Page header badge ── */}
-                <div className="flex justify-center">
-                    <Badge className="bg-[#C5A880]/10 text-[#8C7654] border border-[#E5DCCB] rounded-full px-6 py-1.5 uppercase tracking-[0.3em] text-[10px] font-sans font-bold shadow-sm">
+                {/* Page header */}
+                <div className="text-center flex flex-col items-center justify-center space-y-3">
+                    <div className="luxury-eyebrow">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#B08D57]" />
                         Hall of Fame
-                    </Badge>
+                    </div>
+                    <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#181512]">
+                        Engineering <span className="font-serif italic font-medium text-[#8A6A3A]">Vanguard</span>
+                    </h1>
+                    <p className="text-sm text-[#575049]">
+                        Cumulative contribution rankings across snippets, wiki guides, scripts, and Jira maps.
+                    </p>
                 </div>
 
-                {/* ── Top 3 Podium ── */}
+                {/* Top 3 Podium */}
                 {leaderboard.length > 0 && (
-                    <div className="flex flex-col md:flex-row items-end justify-center gap-6 md:gap-8 w-full">
-
-                        {/* 2nd Place — Silver */}
+                    <div className="flex flex-col md:flex-row items-end justify-center gap-6 w-full pt-4">
                         {leaderboard[1] && (
                             <div className="w-full md:w-72">
                                 <PodiumCard entry={leaderboard[1]} rank={2} palette={SILVER} size="md" />
                             </div>
                         )}
 
-                        {/* 1st Place — Gold (taller) */}
                         {leaderboard[0] && (
-                            <div className="w-full md:w-80 md:-mt-10 order-first md:order-none">
+                            <div className="w-full md:w-80 md:-mt-8 order-first md:order-none">
                                 <PodiumCard entry={leaderboard[0]} rank={1} palette={GOLD} size="lg" />
                             </div>
                         )}
 
-                        {/* 3rd Place — Bronze */}
                         {leaderboard[2] && (
                             <div className="w-full md:w-72">
                                 <PodiumCard entry={leaderboard[2]} rank={3} palette={BRONZE} size="md" />
@@ -231,83 +227,62 @@ const Leaderboard = () => {
                     </div>
                 )}
 
-                {/* ── Elite Guard (4th+) ── */}
+                {/* Elite Guard (4th+) */}
                 {leaderboard.length > 3 && (
-                    <div className="space-y-6 max-w-3xl mx-auto">
-                        {/* Section heading */}
+                    <div className="space-y-5 max-w-3xl mx-auto">
                         <div className="flex items-center gap-4">
-                            <div className="h-px flex-1" style={{ background: 'linear-gradient(to right, transparent, #E3DAC9)' }} />
-                            <span className="text-[10px] font-bold uppercase tracking-[0.3em]" style={{ color: '#A59582' }}>
+                            <div className="h-px flex-1 bg-gradient-to-r from-transparent to-[#E6DFD3]" />
+                            <span className="text-[10px] font-bold uppercase tracking-[0.26em] text-[#8E857B]">
                                 The Elite Guard
                             </span>
-                            <div className="h-px flex-1" style={{ background: 'linear-gradient(to left, transparent, #E3DAC9)' }} />
+                            <div className="h-px flex-1 bg-gradient-to-l from-transparent to-[#E6DFD3]" />
                         </div>
 
-                        {/* Rows */}
                         <div className="space-y-3">
                             {leaderboard.slice(3).map((entry, index) => {
                                 const rank = index + 4;
                                 return (
                                     <div
                                         key={entry.user_id}
-                                        className="flex items-center gap-4 md:gap-5 p-4 md:p-5 rounded-3xl border group transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
-                                        style={{
-                                            background: '#FDFDFB',
-                                            borderColor: '#E3DAC9',
-                                            boxShadow: '0 2px 12px rgba(44,36,27,0.05)',
-                                        }}
+                                        className="luxury-card-hover flex items-center gap-4 md:gap-5 p-4 md:p-5 group"
                                     >
-                                        {/* Rank number */}
-                                        <div
-                                            className="text-2xl font-bold italic tabular-nums w-10 text-center shrink-0 transition-colors"
-                                            style={{ color: '#E3DAC9' }}
-                                        >
+                                        <div className="text-xl font-mono font-bold tabular-nums w-9 text-center shrink-0 text-[#B08D57]/60">
                                             {rank < 10 ? `0${rank}` : rank}
                                         </div>
 
-                                        {/* Avatar */}
                                         <div className="relative shrink-0">
-                                            <Avatar className="h-11 w-11 border shadow-md transition-transform duration-300 group-hover:scale-110" style={{ borderColor: '#E3DAC9' }}>
+                                            <Avatar className="h-11 w-11 border border-[#E6DFD3] shadow-xs">
                                                 {entry.avatar ? (
                                                     <img src={entry.avatar} alt="Avatar" className="w-full h-full object-cover rounded-full" />
                                                 ) : (
-                                                    <AvatarFallback className="font-bold text-sm" style={{ background: 'rgba(197,168,128,0.12)', color: '#8C7654' }}>
+                                                    <AvatarFallback className="font-bold text-sm bg-[#F5EFE4] text-[#8A6A3A]">
                                                         {getInitials(entry.full_name)}
                                                     </AvatarFallback>
                                                 )}
                                             </Avatar>
-                                            <div
-                                                className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full border-2 flex items-center justify-center"
-                                                style={{ background: '#FDFDFB', borderColor: '#E3DAC9' }}
-                                            >
-                                                <Award className="w-2.5 h-2.5" style={{ color: '#C5A880' }} />
+                                            <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full border border-[#E6DFD3] bg-[#FDFCFA] flex items-center justify-center">
+                                                <Award className="w-2.5 h-2.5 text-[#B08D57]" />
                                             </div>
                                         </div>
 
-                                        {/* Name & email */}
                                         <div className="flex-1 min-w-0">
-                                            <h3 className="font-semibold text-sm truncate" style={{ color: '#2C241B' }}>{entry.full_name}</h3>
-                                            <p className="text-[10px] font-medium truncate mt-0.5" style={{ color: '#A59582' }}>{entry.email}</p>
+                                            <h3 className="font-semibold text-sm truncate text-[#181512]">{entry.full_name}</h3>
+                                            <p className="text-xs truncate text-[#8E857B]">{entry.email}</p>
                                         </div>
 
-                                        {/* Stat pills — hidden on small screens */}
                                         <div className="hidden lg:flex items-center gap-3 shrink-0">
-                                            <StatPill icon={Code2} value={entry.code_count} label="Code" color="#8C7654" />
-                                            <StatPill icon={BookOpen} value={entry.wiki_count} label="Wiki" color="#5B7FA6" />
-                                            <StatPill icon={Terminal} value={entry.scripts_count} label="Scripts" color="#5A8A6A" />
-                                            <StatPill icon={JiraIcon} value={entry.maps_count} label="Jira" color="#7A5FA6" />
+                                            <StatPill icon={Code2} value={entry.code_count} label="Code" color="#8A6A3A" />
+                                            <StatPill icon={BookOpen} value={entry.wiki_count} label="Wiki" color="#2D5D8A" />
+                                            <StatPill icon={Terminal} value={entry.scripts_count} label="Scripts" color="#1F7A5A" />
+                                            <StatPill icon={JiraIcon} value={entry.maps_count} label="Jira" color="#6B4C9A" />
                                         </div>
 
-                                        {/* Total score */}
-                                        <div
-                                            className="text-right min-w-[72px] pl-4 shrink-0 border-l"
-                                            style={{ borderColor: '#E3DAC9' }}
-                                        >
-                                            <div className="text-2xl font-bold leading-none transition-colors" style={{ color: '#C5A880' }}>
+                                        <div className="text-right min-w-[72px] pl-4 shrink-0 border-l border-[#E6DFD3]">
+                                            <div className="text-2xl font-mono font-bold tabular-nums leading-none text-[#8A6A3A]">
                                                 {entry.total}
                                             </div>
-                                            <p className="text-[9px] font-bold uppercase tracking-widest mt-1" style={{ color: '#A59582' }}>
-                                                XP Rank
+                                            <p className="text-[9px] font-bold uppercase tracking-widest mt-1 text-[#8E857B]">
+                                                Total XP
                                             </p>
                                         </div>
                                     </div>
@@ -317,15 +292,13 @@ const Leaderboard = () => {
                     </div>
                 )}
 
-                {/* ── Empty State ── */}
                 {leaderboard.length === 0 && (
-                    <div className="py-28 text-center max-w-sm mx-auto">
-                        <div className="relative inline-block mb-8">
-                            <div className="absolute inset-0 blur-3xl rounded-full scale-150 animate-pulse" style={{ background: 'rgba(197,168,128,0.2)' }} />
-                            <Award className="w-20 h-20 relative z-10" style={{ color: '#C5A880' }} />
+                    <div className="py-24 text-center max-w-sm mx-auto">
+                        <div className="inline-flex h-16 w-16 rounded-full bg-[#F5EFE4] border border-[#E6DFD3] items-center justify-center mb-5">
+                            <Award className="w-8 h-8 text-[#B08D57]" />
                         </div>
-                        <h3 className="text-2xl font-bold mb-3" style={{ color: '#2C241B' }}>The Podium Awaits</h3>
-                        <p className="text-sm font-medium leading-relaxed" style={{ color: '#A59582' }}>
+                        <h3 className="text-xl font-semibold mb-2 text-[#181512]">The Podium Awaits</h3>
+                        <p className="text-sm text-[#575049] leading-relaxed">
                             No contributions recorded yet. Be the first to claim a seat in the Hall of Fame.
                         </p>
                     </div>

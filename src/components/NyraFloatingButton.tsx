@@ -4,31 +4,24 @@ import { useAuth } from '@/lib/auth';
 import { Sparkles } from 'lucide-react';
 
 export const NyraFloatingButton = () => {
-    const navigate = useNavigate();
-    const location = useLocation();
-    const { user } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { user } = useAuth();
 
-    // Don't show if user is not logged in or if already on the ai-agent page
-    if (!user || location.pathname === '/lumen') return null;
+  if (!user || location.pathname === '/lumen') return null;
 
-    return (
-        <div className="fixed bottom-6 right-6 z-50 select-none">
-            <div className="relative group">
-                {/* Soft gold glow */}
-                <div className="absolute inset-0 rounded-full bg-[#C5A880]/20 blur-xl group-hover:bg-[#C5A880]/40 transition-all duration-500" />
-                <Button
-                    onClick={() => navigate('/lumen')}
-                    variant="outline"
-                    className="h-14 w-14 rounded-full border shadow-xl relative flex flex-col items-center justify-center gap-0.5 group-hover:scale-110 active:scale-95 transition-all duration-300 bg-[#FDFDFB] hover:bg-[#FAF9F5] hover:text-[#2C241B] p-0"
-                    style={{
-                        borderColor: '#E3DAC9',
-                        boxShadow: '0 8px 32px rgba(197,168,128,0.22)',
-                    }}
-                    title="Ask Lumen"
-                >
-                    <span className="text-[8px] font-sans font-bold uppercase tracking-widest text-[#8C7654]">Lumen</span>
-                </Button>
-            </div>
-        </div>
-    );
+  return (
+    <div className="fixed bottom-6 right-6 z-50 select-none">
+      <div className="relative group">
+        <div className="absolute inset-0 rounded-full bg-[#B08D57]/25 blur-lg group-hover:bg-[#B08D57]/40 transition-all duration-300" />
+        <Button
+          onClick={() => navigate('/lumen')}
+          className="h-12 px-4 rounded-full bg-[#181512] hover:bg-[#2A241E] text-[#F9F7F3] border border-[#B08D57]/40 shadow-luxury-lg relative flex items-center justify-center gap-2 transition-all duration-200 hover:-translate-y-0.5"
+          title="Ask Lumen AI"
+        >
+          <span className="text-[11px] font-semibold uppercase tracking-[0.16em]">Lumen</span>
+        </Button>
+      </div>
+    </div>
+  );
 };

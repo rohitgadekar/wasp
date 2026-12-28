@@ -100,7 +100,7 @@ const getInitials = (name?: string | null) => {
     return name.slice(0, 2).toUpperCase();
 };
 
-const labelClasses = "text-[10px] font-bold uppercase tracking-[0.18em] text-[#8C7654] block mb-1.5";
+const labelClasses = "text-[10px] font-bold uppercase tracking-[0.18em] text-[#8A6A3A] block mb-1.5";
 
 const Leaves = () => {
     const { user } = useAuth();
@@ -629,38 +629,42 @@ const Leaves = () => {
 
     return (
         <div className="relative min-h-screen">
-            <div className="relative space-y-10 mx-auto p-6 md:p-10 max-w-7xl pb-20 z-10">
+            <div className="relative space-y-8 mx-auto py-8 sm:py-12 max-w-[1400px] z-10">
 
                 {/* Page Header */}
-                <div className="flex items-center justify-center">
-                    <Badge className="bg-[#C5A880]/10 text-[#8C7654] border border-[#E5DCCB] rounded-full px-6 py-1.5 uppercase tracking-[0.3em] text-[10px] font-sans font-bold shadow-sm">
+                <div className="text-center flex flex-col items-center justify-center space-y-3">
+                    <div className="luxury-eyebrow">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#B08D57]" />
                         Leave Calendar
-                    </Badge>
+                    </div>
+                    <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#181512]">
+                        Availability &amp; <span className="font-serif italic font-medium text-[#8A6A3A]">Schedule</span>
+                    </h1>
+                    <p className="text-sm text-[#575049]">
+                        Team time-off orchestration, public holidays, and capacity visibility.
+                    </p>
                 </div>
 
-                {/* ── Top Section: Selected Day Details & Quick Stat ── */}
+                {/* Top Section: Selected Day Details & Quick Stat */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-                    {/* Selected Day Details Card (8 cols) */}
-                    <Card className="lg:col-span-8 border border-[#E5DCCB] overflow-hidden shadow-xl rounded-3xl">
-                        <CardHeader className="px-7 pt-6 pb-4">
+                    {/* Selected Day Details Card */}
+                    <Card className="lg:col-span-8 luxury-card overflow-hidden">
+                        <CardHeader className="px-6 sm:px-7 pt-6 pb-4 border-b border-[#E6DFD3]">
                             <div className="flex flex-wrap items-center justify-between gap-4">
                                 <div>
                                     <div className="flex items-center gap-2.5 flex-wrap">
-                                        <h3 className="text-xl md:text-2xl font-bold" style={{ color: '#2C241B', fontFamily: "'Inter', serif" }}>
+                                        <h3 className="text-xl md:text-2xl font-semibold text-[#181512]">
                                             {format(selectedDate, "do MMMM yyyy")}
                                         </h3>
                                         {holidays[format(selectedDate, 'yyyy-MM-dd')] && (
-                                            <span
-                                                className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full"
-                                                style={{ background: 'rgba(139,92,246,0.12)', color: '#7C3AED', border: '1px solid rgba(139,92,246,0.25)' }}
-                                            >
+                                            <Badge className="bg-[#F3EFFA] text-[#5B3D99] border border-[#5B3D99]/25 text-[10px] font-bold uppercase tracking-wider">
                                                 {holidays[format(selectedDate, 'yyyy-MM-dd')]}
-                                            </span>
+                                            </Badge>
                                         )}
                                     </div>
-                                    <p className="text-[10px] font-medium tracking-[0.2em] uppercase mt-0.5" style={{ color: '#A59582' }}>
-                                        {format(selectedDate, "EEEE")} • {leavesOnSelectedDate.length} Member{leavesOnSelectedDate.length !== 1 ? 's' : ''} on Leave
+                                    <p className="text-[11px] font-semibold tracking-[0.16em] uppercase mt-1 text-[#8E857B]">
+                                        {format(selectedDate, "EEEE")} &bull; {leavesOnSelectedDate.length} Member{leavesOnSelectedDate.length !== 1 ? 's' : ''} on Leave
                                     </p>
                                 </div>
 
@@ -677,91 +681,96 @@ const Leaves = () => {
                                             lastClickedDayRef.current = null;
                                             setIsAddDialogOpen(true);
                                         }}
-                                        variant='default'
-                                        className="rounded-full px-5 h-9 text-xs font-bold uppercase tracking-wider shadow-md gap-1.5"
+                                        className="rounded-xl px-5 h-10 luxury-btn-primary text-xs font-semibold uppercase tracking-[0.14em] gap-2"
                                     >
-                                        <UserPlus className="w-3.5 h-3.5" />
+                                        <UserPlus className="w-3.5 h-3.5 text-[#DFC9A6]" />
                                         <span>Assign Leave</span>
                                     </Button>
                                 )}
                             </div>
                         </CardHeader>
 
-                        <div className="mx-7 h-px" style={{ background: 'linear-gradient(to right, transparent, #E3DAC9, transparent)' }} />
-
-                        <CardContent className="px-7 pt-4 pb-6">
+                        <CardContent className="px-6 sm:px-7 py-5">
                             {loadingLeaves ? (
                                 <div className="flex items-center justify-center py-6">
-                                    <Loader2 className="w-6 h-6 animate-spin" style={{ color: '#C5A880' }} />
+                                    <Loader2 className="w-6 h-6 animate-spin text-[#B08D57]" />
                                 </div>
                             ) : leavesOnSelectedDate.length > 0 ? (
                                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                                     {leavesOnSelectedDate.map(leave => (
                                         <div
                                             key={leave.id}
-                                            className="flex items-center justify-between p-3 rounded-2xl border border-[#E3DAC9] group transition-all"
-                                            style={{ background: 'rgba(197,168,128,0.04)' }}
+                                            className="flex items-center justify-between p-3 rounded-xl border border-[#E6DFD3] bg-[#F5F2EB]/60 group transition-all hover:border-[#B08D57]/50"
                                         >
                                             <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                                                <div
-                                                    className="w-9 h-9 text-[10px] rounded-xl bg-[#E3DAC9]/20 text-[#BFA378] flex items-center justify-center font-bold uppercase shadow-xs flex-shrink-0"
-                                                >
+                                                <div className="w-9 h-9 text-[11px] rounded-xl bg-[#F5EFE4] border border-[#E6DFD3] text-[#8A6A3A] flex items-center justify-center font-bold uppercase flex-shrink-0">
                                                     {getInitials(leave.profiles?.full_name)}
                                                 </div>
                                                 <div className="min-w-0 flex-1">
-                                                    <p className="font-semibold text-xs truncate" style={{ color: '#2C241B' }}>
+                                                    <p className="font-semibold text-xs truncate text-[#181512]">
                                                         {leave.profiles?.full_name}
                                                     </p>
-                                                    <p className="text-[10px] font-medium flex items-center gap-1 mt-0.5" style={{ color: '#A59582' }}>
-                                                        {leave.type.toLowerCase() === 'personal leave' || leave.type.toLowerCase() === 'vacation' ? <TentTree className="w-3 h-3" /> : leave.type.toLowerCase() === "sick leave" ? <Hospital className="w-3 h-3" /> : <Siren className="w-3 h-3" />}
+                                                    <p className="text-[11px] font-medium flex items-center gap-1 mt-0.5 text-[#8E857B]">
+                                                        {leave.type.toLowerCase() === 'personal leave' || leave.type.toLowerCase() === 'vacation' ? <TentTree className="w-3 h-3 text-[#B08D57]" /> : leave.type.toLowerCase() === "sick leave" ? <Hospital className="w-3 h-3 text-[#2D5D8A]" /> : <Siren className="w-3 h-3 text-[#B53636]" />}
                                                         <span className="truncate">{leave.type}</span>
                                                     </p>
                                                 </div>
                                             </div>
                                             {canManageLeaves && (
                                                 <div className="flex items-center gap-1 ml-2">
-                                                    <span className="border border-[#E3DAC9] hover:bg-[#E3DAC9] rounded-full p-1.5 hover:cursor-pointer transition-all" onClick={() => handleEditLeave(leave)} title="Edit Leave">
+                                                    <button
+                                                        type="button"
+                                                        className="border border-[#E6DFD3] bg-[#FDFCFA] hover:bg-[#EFECE4] text-[#575049] rounded-full p-1.5 transition-colors"
+                                                        onClick={() => handleEditLeave(leave)}
+                                                        title="Edit Leave"
+                                                    >
                                                         <Pencil className="w-3 h-3" />
-                                                    </span>
-                                                    <span className="border border-red-600/20 hover:bg-red-600/20 rounded-full p-1.5 hover:cursor-pointer transition-all" onClick={() => confirmDeleteLeave(leave)} title="Delete Leave">
-                                                        <Trash2 className="w-3 h-3" color="red" />
-                                                    </span>
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        className="border border-[#B53636]/25 bg-[#FDF0F0] hover:bg-[#B53636]/15 text-[#B53636] rounded-full p-1.5 transition-colors"
+                                                        onClick={() => confirmDeleteLeave(leave)}
+                                                        title="Delete Leave"
+                                                    >
+                                                        <Trash2 className="w-3 h-3" />
+                                                    </button>
                                                 </div>
                                             )}
                                         </div>
                                     ))}
                                 </div>
                             ) : (
-                                <div className="text-center py-6 px-4 rounded-2xl border border-dashed" style={{ borderColor: '#E3DAC9' }}>
-                                    <p className="text-xs font-light" style={{ color: '#A59582' }}>
-                                        No absence records for {format(selectedDate, "do MMMM")}. Click any day below or click "Assign Leave" to add.
+                                <div className="text-center py-6 px-4 rounded-xl border border-dashed border-[#E6DFD3]">
+                                    <p className="text-xs font-medium text-[#8E857B]">
+                                        No absence records for {format(selectedDate, "do MMMM")}. Click any day below or click &ldquo;Assign Leave&rdquo; to add.
                                     </p>
                                 </div>
                             )}
                         </CardContent>
                     </Card>
 
-                    {/* Quick Stat Card (4 cols) */}
-                    <Card className="lg:col-span-4 border border-[#E5DCCB] overflow-hidden shadow-xl rounded-3xl flex flex-col justify-between" >
+                    {/* Quick Stat Card */}
+                    <Card className="lg:col-span-4 luxury-header-band rounded-2xl border border-[#B08D57]/30 overflow-hidden shadow-luxury-md flex flex-col justify-between">
                         <CardHeader className="px-7 pt-6 pb-2">
-                            <p className="text-[9px] font-bold uppercase tracking-[0.2em]" style={{ color: '#A59582' }}>Monthly Personnel</p>
+                            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#DFC9A6]/80">Monthly Personnel</p>
                         </CardHeader>
-                        <CardContent className="px-7 pb-6 pt-0 space-y-3">
+                        <CardContent className="px-7 pb-6 pt-0 space-y-4">
                             {loadingLeaves ? (
-                                <Loader2 className="w-5 h-5 animate-spin mt-1" style={{ color: '#C5A880' }} />
+                                <Loader2 className="w-5 h-5 animate-spin mt-1 text-[#DFC9A6]" />
                             ) : (
                                 <div>
-                                    <p className="text-3xl font-bold" style={{ color: '#2C241B', fontFamily: "'Inter', serif" }}>
-                                        {userSummaries.length} <span className="text-sm font-medium" style={{ color: '#8C7654' }}>Members on leave</span>
+                                    <p className="text-4xl font-mono font-semibold tabular-nums text-[#F9F7F3]">
+                                        {userSummaries.length}{' '}
+                                        <span className="text-sm font-sans font-medium text-[#DFC9A6]">Members on leave</span>
                                     </p>
-                                    <p className="text-xs font-medium mt-1" style={{ color: '#A59582' }}>
+                                    <p className="text-xs font-medium mt-1 text-[#DFC9A6]/70">
                                         in {format(currentMonth, "MMMM yyyy")}
                                     </p>
                                 </div>
                             )}
-                            <div className="pt-3 border-t flex items-center justify-between text-xs" style={{ borderColor: '#F0EAE0' }}>
-                                <span className="text-[#A59582]">Total days off:</span>
-                                <span className="font-bold text-[#8C7654]">
+                            <div className="pt-3 border-t border-[#B08D57]/25 flex items-center justify-between text-xs">
+                                <span className="text-[#DFC9A6]/75">Total days off</span>
+                                <span className="font-mono font-semibold text-[#F9F7F3]">
                                     {userSummaries.reduce((sum, u) => sum + u.totalDays, 0)} days
                                 </span>
                             </div>
@@ -769,58 +778,51 @@ const Leaves = () => {
                     </Card>
                 </div>
 
-                {/* ── Full Width Calendar Section ── */}
-                <Card className="w-full border border-[#E5DCCB] overflow-hidden shadow-xl rounded-3xl">
-                    <CardHeader className="px-8 pt-7 pb-4">
+                {/* Full Width Calendar Section */}
+                <Card className="w-full luxury-card overflow-hidden">
+                    <CardHeader className="px-6 sm:px-8 pt-6 pb-4 border-b border-[#E6DFD3]">
                         <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-4">
-                                <div>
-                                    <h2 className="text-2xl font-heading" style={{ color: '#2C241B', fontFamily: "'Inter', serif" }}>
-                                        {format(currentMonth, "MMMM yyyy")}
-                                    </h2>
-                                    <p className="text-[10px] font-medium tracking-[0.2em] uppercase mt-0.5" style={{ color: '#A59582' }}>
-                                        Schedules & Availability
-                                    </p>
-                                </div>
+                            <div>
+                                <h2 className="text-2xl font-semibold text-[#181512]">
+                                    {format(currentMonth, "MMMM yyyy")}
+                                </h2>
+                                <p className="text-[10px] font-semibold tracking-[0.2em] uppercase mt-0.5 text-[#8E857B]">
+                                    Schedules &amp; Availability
+                                </p>
                             </div>
                             <div className="flex items-center gap-2">
                                 <Button
-                                    variant="ghost" size="icon"
+                                    variant="outline"
+                                    size="icon"
                                     onClick={prevMonth}
-                                    className="w-9 h-9 rounded-full border hover:bg-[#E3DAC9] transition-all hover:scale-105"
-                                    style={{ borderColor: '#E3DAC9', color: '#8C7654' }}
+                                    className="w-9 h-9 rounded-full"
                                 >
-                                    <ChevronLeft className="w-4 h-4" color='black' />
+                                    <ChevronLeft className="w-4 h-4 text-[#8A6A3A]" />
                                 </Button>
                                 <Button
-                                    variant="ghost" size="icon"
+                                    variant="outline"
+                                    size="icon"
                                     onClick={nextMonth}
-                                    className="w-9 h-9 rounded-full border hover:bg-[#E3DAC9] transition-all hover:scale-105"
-                                    style={{ borderColor: '#E3DAC9', color: '#8C7654' }}
+                                    className="w-9 h-9 rounded-full"
                                 >
-                                    <ChevronRight className="w-4 h-4" color='black' />
+                                    <ChevronRight className="w-4 h-4 text-[#8A6A3A]" />
                                 </Button>
                             </div>
                         </div>
                     </CardHeader>
 
-                    <CardContent className="px-6 md:px-8 pb-8 pt-2">
-                        {/* Weekday headers */}
+                    <CardContent className="px-4 sm:px-6 md:px-8 pb-8 pt-4">
                         <div className="grid grid-cols-7 gap-1 md:gap-2 mb-2">
                             {WEEKDAYS.map(day => (
-                                <div key={day} className="text-center py-2 text-[10px] font-bold uppercase tracking-[0.2em]" style={{ color: '#A59582' }}>
+                                <div key={day} className="text-center py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#8A6A3A]">
                                     {day}
                                 </div>
                             ))}
                         </div>
 
-                        {/* Divider */}
-                        <div className="h-px mb-4" style={{ background: 'linear-gradient(to right, transparent, #E3DAC9, transparent)' }} />
-
-                        {/* Day cells */}
-                        <div className="grid grid-cols-7 gap-1 md:gap-2.5">
+                        <div className="grid grid-cols-7 gap-1.5 md:gap-2.5">
                             {leadingDays.map((_, i) => (
-                                <div key={`empty-${i}`} className="min-h-[110px] md:min-h-[125px] rounded-2xl opacity-20 border border-dashed border-[#E3DAC9]" />
+                                <div key={`empty-${i}`} className="min-h-[110px] md:min-h-[124px] rounded-2xl opacity-30 border border-dashed border-[#E6DFD3]" />
                             ))}
                             {days.map(day => {
                                 const dayLeaves = getDayStatus(day);
@@ -859,31 +861,25 @@ const Leaves = () => {
                                             }
                                         }}
                                         className={cn(
-                                            "relative flex flex-col p-2 md:p-2.5 rounded-2xl md:rounded-3xl transition-all group text-left cursor-pointer select-none",
-                                            "min-h-[115px] md:min-h-[130px]",
+                                            "relative flex flex-col p-2 md:p-2.5 rounded-2xl transition-all group text-left cursor-pointer select-none border",
+                                            "min-h-[112px] md:min-h-[126px]",
                                             isSelected
-                                                ? "z-10 ring-2 ring-[#C5A880] shadow-xl"
-                                                : "hover:scale-[1.01] hover:shadow-md"
-                                        )}
-                                        style={
-                                            isSelected
-                                                ? { background: '#2C241B', color: '#EFEAE2', boxShadow: '0 8px 24px rgba(44,36,27,0.35)' }
+                                                ? "z-10 bg-[#181512] text-[#F9F7F3] border-[#B08D57] ring-2 ring-[#B08D57]/40 shadow-luxury-lg"
                                                 : holiday
-                                                    ? { background: 'rgba(139,92,246,0.05)', color: '#7C3AED', border: '1px solid rgba(139,92,246,0.2)' }
+                                                    ? "bg-[#F3EFFA]/70 text-[#5B3D99] border-[#5B3D99]/25 hover:border-[#5B3D99]/50"
                                                     : isToday
-                                                        ? { background: 'rgba(197,168,128,0.08)', color: '#8C7654', border: '1px solid rgba(197,168,128,0.35)' }
+                                                        ? "bg-[#F5EFE4] text-[#181512] border-[#B08D57]/60 shadow-luxury-sm"
                                                         : isWeekend
-                                                            ? { background: 'rgba(44,36,27,0.02)', color: '#A59582', border: '1px solid rgba(227,218,201,0.4)' }
-                                                            : { background: '#FDFDFB', color: '#5C4A36', border: '1px solid #E5DCCB' }
-                                        }
+                                                            ? "bg-[#F2EFE8]/60 text-[#8E857B] border-[#E6DFD3]/70"
+                                                            : "bg-[#FDFCFA] text-[#181512] border-[#E6DFD3] hover:border-[#B08D57]/60 hover:shadow-luxury-sm"
+                                        )}
                                     >
-                                        {/* Day Cell Header: Day Number + Holiday Badge */}
                                         <div className="flex items-center justify-between w-full mb-1.5">
                                             <span
                                                 className={cn(
-                                                    "font-bold text-xs md:text-sm w-6 h-6 md:w-7 md:h-7 flex items-center justify-center rounded-full transition-all",
-                                                    isToday && !isSelected && "bg-[#C5A880] text-white font-extrabold shadow-sm",
-                                                    isSelected && "bg-[#FDFDFB] text-[#2C241B]"
+                                                    "font-mono font-semibold text-xs w-6 h-6 flex items-center justify-center rounded-full transition-all",
+                                                    isToday && !isSelected && "bg-[#B08D57] text-white font-bold",
+                                                    isSelected && "bg-[#DFC9A6] text-[#181512] font-bold"
                                                 )}
                                             >
                                                 {format(day, "d")}
@@ -891,12 +887,12 @@ const Leaves = () => {
 
                                             {holiday && (
                                                 <span
-                                                    className="text-[8px] md:text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md truncate max-w-[70px] md:max-w-[95px]"
-                                                    style={
+                                                    className={cn(
+                                                        "text-[8px] md:text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md truncate max-w-[70px] md:max-w-[95px]",
                                                         isSelected
-                                                            ? { background: 'rgba(255,255,255,0.2)', color: '#FDFDFB' }
-                                                            : { background: 'rgba(139,92,246,0.15)', color: '#7C3AED' }
-                                                    }
+                                                            ? "bg-white/15 text-[#F9F7F3]"
+                                                            : "bg-[#5B3D99]/10 text-[#5B3D99]"
+                                                    )}
                                                     title={holiday}
                                                 >
                                                     {holiday}
@@ -904,7 +900,6 @@ const Leaves = () => {
                                             )}
                                         </div>
 
-                                        {/* Day Cell Content: Personnel on Leave with Avatar + Name */}
                                         <div className="w-full space-y-1 flex-1 overflow-hidden">
                                             {dayLeaves.slice(0, 2).map((l) => {
                                                 const isSick = l.type.toLowerCase().includes('sick');
@@ -921,29 +916,29 @@ const Leaves = () => {
                                                                 handleEditLeave(l);
                                                             }
                                                         }}
-                                                        className="w-full flex items-center gap-1.5 px-1 py-1 rounded-2xl text-left overflow-hidden transition-all shadow-xs cursor-pointer hover:brightness-95 active:scale-[0.98]"
-                                                        style={
+                                                        className={cn(
+                                                            "w-full flex items-center gap-1.5 px-1.5 py-1 rounded-lg text-left overflow-hidden transition-all cursor-pointer border",
                                                             isSelected
-                                                                ? { background: 'rgba(255,255,255,0.12)', color: '#FDFDFB', border: '1px solid rgba(255,255,255,0.2)' }
+                                                                ? "bg-white/10 text-[#F9F7F3] border-white/15 hover:bg-white/15"
                                                                 : isSick
-                                                                    ? { background: 'rgba(59,130,246,0.1)', color: '#1E40AF', border: '1px solid rgba(59,130,246,0.25)' }
-                                                                    : { background: 'rgba(197,168,128,0.15)', color: '#4A3B28', border: '1px solid rgba(197,168,128,0.35)' }
-                                                        }
+                                                                    ? "bg-[#EFF5FA] text-[#2D5D8A] border-[#2D5D8A]/25 hover:brightness-95"
+                                                                    : "bg-[#F5EFE4] text-[#575049] border-[#DFC9A6]/70 hover:brightness-95"
+                                                        )}
                                                         title={`${l.profiles?.full_name || 'Member'} (${l.type}) • Double-click to edit`}
                                                     >
                                                         <div
-                                                            className="w-4 h-4 md:w-5 md:h-5 rounded-full flex items-center justify-center flex-shrink-0 text-[7px] md:text-[8px] font-bold uppercase tracking-tight"
-                                                            style={
+                                                            className={cn(
+                                                                "w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0 text-[7px] font-bold uppercase",
                                                                 isSelected
-                                                                    ? { background: 'rgba(255,255,255,0.25)', color: '#FFFFFF' }
+                                                                    ? "bg-white/20 text-white"
                                                                     : isSick
-                                                                        ? { background: 'rgba(59,130,246,0.25)', color: '#1E40AF' }
-                                                                        : { background: 'rgba(197,168,128,0.35)', color: '#3D3020' }
-                                                            }
+                                                                        ? "bg-[#2D5D8A]/20 text-[#2D5D8A]"
+                                                                        : "bg-[#B08D57]/25 text-[#8A6A3A]"
+                                                            )}
                                                         >
                                                             {getInitials(l.profiles?.full_name)}
                                                         </div>
-                                                        <span className="truncate text-[10px] md:text-[11px] font-semibold leading-tight">
+                                                        <span className="truncate text-[10px] font-semibold leading-tight">
                                                             {l.profiles?.full_name || 'Member'}
                                                         </span>
                                                     </div>
@@ -960,10 +955,10 @@ const Leaves = () => {
                                                                 setSelectedDate(day);
                                                             }}
                                                             className={cn(
-                                                                "inline-flex items-center gap-1 text-[8px] md:text-[9px] font-bold px-2 py-0.5 rounded-md transition-all hover:scale-105 cursor-pointer shadow-xs",
+                                                                "inline-flex items-center gap-1 text-[9px] font-bold px-2 py-0.5 rounded-md transition-all cursor-pointer",
                                                                 isSelected
-                                                                    ? "bg-white/20 text-[#FDFDFB] hover:bg-white/30"
-                                                                    : "bg-[#8C7654]/10 text-[#8C7654] hover:bg-[#8C7654]/20 border border-[#8C7654]/20"
+                                                                    ? "bg-white/15 text-[#F9F7F3] hover:bg-white/25"
+                                                                    : "bg-[#F5EFE4] text-[#8A6A3A] hover:bg-[#DFC9A6]/40 border border-[#DFC9A6]/60"
                                                             )}
                                                             title="Click to view all personnel on leave"
                                                         >
@@ -973,13 +968,12 @@ const Leaves = () => {
                                                     <PopoverContent
                                                         align="start"
                                                         side="bottom"
-                                                        className="w-64 p-3 rounded-2xl border shadow-xl space-y-2 z-50"
-                                                        style={{ background: '#FDFDFB', borderColor: '#E3DAC9' }}
+                                                        className="w-64 p-3 rounded-2xl space-y-2 z-50"
                                                         onClick={(e) => e.stopPropagation()}
                                                     >
-                                                        <div className="flex items-center justify-between border-b pb-1.5" style={{ borderColor: '#F0EAE0' }}>
-                                                            <p className="text-[10px] font-bold uppercase tracking-wider text-[#8C7654]">
-                                                                {format(day, "MMM do, yyyy")} • {dayLeaves.length} on Leave
+                                                        <div className="flex items-center justify-between border-b border-[#E6DFD3] pb-1.5">
+                                                            <p className="text-[10px] font-bold uppercase tracking-wider text-[#8A6A3A]">
+                                                                {format(day, "MMM do, yyyy")} &bull; {dayLeaves.length} on Leave
                                                             </p>
                                                         </div>
                                                         <div className="space-y-1.5 max-h-56 overflow-y-auto pr-1">
@@ -993,27 +987,28 @@ const Leaves = () => {
                                                                             e.stopPropagation();
                                                                             if (canManageLeaves) handleEditLeave(l);
                                                                         }}
-                                                                        className="flex items-center justify-between p-2 rounded-xl border border-[#E3DAC9] hover:border-[#C5A880] transition-all cursor-pointer group"
-                                                                        style={{
-                                                                            background: isSick ? 'rgba(59,130,246,0.06)' : 'rgba(197,168,128,0.08)'
-                                                                        }}
+                                                                        className={cn(
+                                                                            "flex items-center justify-between p-2 rounded-xl border transition-all cursor-pointer group",
+                                                                            isSick
+                                                                                ? "bg-[#EFF5FA] border-[#2D5D8A]/25"
+                                                                                : "bg-[#F5EFE4]/70 border-[#DFC9A6]/60"
+                                                                        )}
                                                                         title="Double-click to edit leave"
                                                                     >
                                                                         <div className="flex items-center gap-2 min-w-0 flex-1">
                                                                             <div
-                                                                                className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 text-[8px] font-bold uppercase"
-                                                                                style={{
-                                                                                    background: isSick ? 'rgba(59,130,246,0.2)' : 'rgba(197,168,128,0.3)',
-                                                                                    color: isSick ? '#1E40AF' : '#3D3020'
-                                                                                }}
+                                                                                className={cn(
+                                                                                    "w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 text-[8px] font-bold uppercase",
+                                                                                    isSick ? "bg-[#2D5D8A]/20 text-[#2D5D8A]" : "bg-[#B08D57]/25 text-[#8A6A3A]"
+                                                                                )}
                                                                             >
                                                                                 {getInitials(l.profiles?.full_name)}
                                                                             </div>
                                                                             <div className="min-w-0 flex-1">
-                                                                                <p className="font-semibold text-xs truncate" style={{ color: '#2C241B' }}>
+                                                                                <p className="font-semibold text-xs truncate text-[#181512]">
                                                                                     {l.profiles?.full_name}
                                                                                 </p>
-                                                                                <p className="text-[9px] font-medium" style={{ color: '#8C7654' }}>
+                                                                                <p className="text-[10px] font-medium text-[#8A6A3A]">
                                                                                     {l.type}
                                                                                 </p>
                                                                             </div>
@@ -1021,24 +1016,24 @@ const Leaves = () => {
                                                                         {canManageLeaves && (
                                                                             <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                                                                                 <span
-                                                                                    className="p-1 hover:bg-[#E3DAC9] rounded-full"
+                                                                                    className="p-1 hover:bg-[#EFECE4] rounded-full"
                                                                                     onClick={(e) => {
                                                                                         e.stopPropagation();
                                                                                         handleEditLeave(l);
                                                                                     }}
                                                                                     title="Edit"
                                                                                 >
-                                                                                    <Pencil className="w-3 h-3 text-[#8C7654]" />
+                                                                                    <Pencil className="w-3 h-3 text-[#8A6A3A]" />
                                                                                 </span>
                                                                                 <span
-                                                                                    className="p-1 hover:bg-red-100 rounded-full"
+                                                                                    className="p-1 hover:bg-[#FDF0F0] rounded-full"
                                                                                     onClick={(e) => {
                                                                                         e.stopPropagation();
                                                                                         confirmDeleteLeave(l);
                                                                                     }}
                                                                                     title="Delete"
                                                                                 >
-                                                                                    <Trash2 className="w-3 h-3 text-red-600" />
+                                                                                    <Trash2 className="w-3 h-3 text-[#B53636]" />
                                                                                 </span>
                                                                             </div>
                                                                         )}
@@ -1046,7 +1041,7 @@ const Leaves = () => {
                                                                 );
                                                             })}
                                                         </div>
-                                                        <p className="text-[9px] text-[#A59582] italic text-center pt-0.5">
+                                                        <p className="text-[10px] text-[#8E857B] italic text-center pt-0.5">
                                                             Tip: Double-click any member to edit
                                                         </p>
                                                     </PopoverContent>
@@ -1060,64 +1055,52 @@ const Leaves = () => {
                     </CardContent>
                 </Card>
 
-                {/* ── Leaves Overview Section ── */}
-                <div className="space-y-6">
-                    <div className="flex items-center gap-4">
-                        <div>
-                            <h2 className="text-2xl font-bold" style={{ color: '#2C241B', fontFamily: "'Inter', serif" }}>
-                                Leaves Overview
-                            </h2>
-                            <p className="text-sm font-medium mt-1" style={{ color: '#A59582', fontFamily: "'Inter', serif" }}>
-                                Aggregated availability metrics for {format(currentMonth, "MMMM yyyy")}
-                            </p>
-                        </div>
+                {/* Leaves Overview Section */}
+                <div className="space-y-5">
+                    <div>
+                        <h2 className="text-2xl font-semibold text-[#181512]">
+                            Leaves Overview
+                        </h2>
+                        <p className="text-sm font-medium mt-0.5 text-[#8E857B]">
+                            Aggregated availability metrics for {format(currentMonth, "MMMM yyyy")}
+                        </p>
                     </div>
 
-                    {/* Thin gold separator */}
-                    <div className="h-px w-full" style={{ background: 'linear-gradient(to right, #C5A880, transparent)' }} />
+                    <div className="h-px w-full bg-gradient-to-r from-[#B08D57]/60 via-[#E6DFD3] to-transparent" />
 
                     {userSummaries.length > 0 ? (
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
                             {userSummaries.map((summary, idx) => (
-                                <Card
-                                    key={idx}
-                                    className="border border-[#E5DCCB] rounded-3xl overflow-hidden shadow-md group transition-all hover:shadow-xl hover:-translate-y-0.5"
-                                >
+                                <Card key={idx} className="luxury-card-hover overflow-hidden">
                                     <div className="p-5 space-y-4">
                                         <div className="flex items-center justify-between">
-                                            <div
-                                                className="w-11 h-11 text-sm rounded-3xl bg-[#E3DAC9]/20 text-[#BFA378] flex items-center justify-center font-bold text-lg uppercase shadow-sm"
-                                            >
-                                                {summary.name[0] + summary.name.split(" ")[1][0]}
+                                            <div className="w-10 h-10 text-xs rounded-xl bg-[#F5EFE4] border border-[#E6DFD3] text-[#8A6A3A] flex items-center justify-center font-bold uppercase">
+                                                {getInitials(summary.name)}
                                             </div>
                                             <div className="text-right">
-                                                <p className="text-[9px] font-bold uppercase tracking-[0.15em]" style={{ color: '#A59582' }}>Days Off</p>
-                                                <p className="text-2xl font-bold" style={{ color: '#C5A880', fontFamily: "'Inter', serif" }}>
-                                                    {summary.totalDays}<span className="text-sm ml-0.5" style={{ color: '#A59582' }}>d</span>
+                                                <p className="text-[9px] font-bold uppercase tracking-[0.15em] text-[#8E857B]">Days Off</p>
+                                                <p className="text-2xl font-mono font-semibold tabular-nums text-[#8A6A3A]">
+                                                    {summary.totalDays}<span className="text-xs ml-0.5 text-[#8E857B]">d</span>
                                                 </p>
                                             </div>
                                         </div>
 
                                         <div>
-                                            <h4 className="font-semibold text-sm mb-2 truncate" style={{ color: '#2C241B' }}>{summary.name}</h4>
+                                            <h4 className="font-semibold text-sm mb-2 truncate text-[#181512]">{summary.name}</h4>
                                             <div className="flex flex-wrap gap-1.5">
                                                 {Array.from(summary.leaveTypes).map(type => (
-                                                    <span
-                                                        key={type}
-                                                        className="text-[9px] font-bold uppercase px-2 py-0.5 rounded-full"
-                                                        style={{ background: 'rgba(197,168,128,0.12)', color: '#8C7654', border: '1px solid rgba(197,168,128,0.3)' }}
-                                                    >
+                                                    <Badge key={type} variant="brass" className="text-[9px] uppercase px-2 py-0.5">
                                                         {type}
-                                                    </span>
+                                                    </Badge>
                                                 ))}
                                             </div>
                                         </div>
 
-                                        <div className="pt-3 border-t space-y-1.5" style={{ borderColor: '#F0EAE0' }}>
-                                            <p className="text-[9px] font-bold uppercase tracking-[0.15em]" style={{ color: '#A59582' }}>Schedule</p>
+                                        <div className="pt-3 border-t border-[#E6DFD3]/70 space-y-1.5">
+                                            <p className="text-[9px] font-bold uppercase tracking-[0.15em] text-[#8E857B]">Schedule</p>
                                             {summary.dateRanges.map((range, i) => (
-                                                <div key={i} className="flex items-center gap-2 text-[10px] font-medium" style={{ color: '#8C7654' }}>
-                                                    <div className="w-1 h-1 rounded-full flex-shrink-0" style={{ backgroundColor: '#C5A880' }} />
+                                                <div key={i} className="flex items-center gap-2 text-[11px] font-medium text-[#575049]">
+                                                    <div className="w-1.5 h-1.5 rounded-full flex-shrink-0 bg-[#B08D57]" />
                                                     {range}
                                                 </div>
                                             ))}
@@ -1127,9 +1110,9 @@ const Leaves = () => {
                             ))}
                         </div>
                     ) : (
-                        <div className="text-center py-16 rounded-2xl border border-dashed" style={{ borderColor: '#E3DAC9', background: 'rgba(197,168,128,0.03)' }}>
-                            <Palmtree className="w-10 h-10 mx-auto mb-4 opacity-30" style={{ color: '#C5A880' }} />
-                            <p className="text-sm font-medium italic" style={{ color: '#A59582', fontFamily: "'Cormorant Garamond', serif" }}>
+                        <div className="text-center py-16 rounded-2xl border border-dashed border-[#E6DFD3] bg-[#FDFCFA]">
+                            <Palmtree className="w-9 h-9 mx-auto mb-3 text-[#B08D57]/60" />
+                            <p className="text-sm font-serif italic text-[#8E857B]">
                                 No absence records available for this month.
                             </p>
                         </div>
@@ -1137,9 +1120,7 @@ const Leaves = () => {
                 </div>
             </div>
 
-            {/* ══════════════════════════════════════════════════
-                Add / Edit Leave Dialog
-            ══════════════════════════════════════════════════ */}
+            {/* Add / Edit Leave Dialog */}
             <Dialog modal={false} open={isAddDialogOpen} onOpenChange={(open) => {
                 setIsAddDialogOpen(open);
                 if (!open) {
@@ -1147,77 +1128,58 @@ const Leaves = () => {
                     setNewLeave({ userId: '', selectedDays: [], type: 'Vacation' });
                 }
             }}>
-                <DialogContent
-                    className="p-0 gap-0 overflow-hidden border-0 shadow-2xl max-w-lg"
-                >
-                    {/* Royal gradient header */}
-                    <div
-                        className="relative px-8 pt-8 pb-7 overflow-hidden bg-cyan-800/80"
-                    // style={{ background: 'linear-gradient(135deg, #2C241B 0%, #3D3020 50%, #4A3B28 100%)' }}
-                    >
-                        <div className="absolute top-0 right-0 w-40 h-40 opacity-[0.06]"
-                            style={{ background: 'radial-gradient(circle, #C5A880, transparent 70%)' }} />
-
-
-
+                <DialogContent className="p-0 gap-0 overflow-hidden border border-[#E6DFD3] shadow-luxury-lg max-w-lg rounded-2xl bg-[#FDFCFA]">
+                    <div className="luxury-header-band px-7 pt-7 pb-5">
+                        <div className="text-[10px] font-bold tracking-[0.24em] uppercase text-[#DFC9A6]/80 mb-1">
+                            Schedule Management
+                        </div>
                         <DialogHeader>
-                            <DialogTitle
-                                className="text-2xl font-bold font-inter font-medium"
-                                style={{ color: '#FDFDFB', letterSpacing: '0.04em' }}
-                            >
+                            <DialogTitle className="text-2xl font-semibold text-[#F9F7F3]">
                                 {editingLeaveIds.length > 0 ? 'Update Leave' : 'Assign Leave'}
                             </DialogTitle>
-
                         </DialogHeader>
+                        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#B08D57]/50 to-transparent" />
                     </div>
 
-                    {/* Form body */}
-                    <div className="px-8 py-7 space-y-5">
-
-                        {/* Team Member */}
+                    <div className="px-7 py-6 space-y-5">
                         <div className="space-y-1.5">
                             <div className="flex items-center justify-between">
                                 <Label className={labelClasses}>Team Member</Label>
                                 {editingLeaveIds.length > 0 && (
-                                    <span className="text-[10px] font-semibold text-[#8C7654]">
+                                    <span className="text-[10px] font-semibold text-[#8A6A3A]">
                                         Locked for update
                                     </span>
                                 )}
                             </div>
                             {editingLeaveIds.length > 0 ? (
-                                <div
-                                    className="w-full flex items-center justify-between pl-4 pr-3 h-11 rounded-md border text-sm font-medium cursor-not-allowed select-none"
-                                    style={{ background: 'rgba(44,36,27,0.03)', borderColor: '#E3DAC9', color: '#2C241B' }}
-                                >
+                                <div className="w-full flex items-center justify-between pl-4 pr-3 h-11 rounded-xl border border-[#E6DFD3] bg-[#F5F2EB]/60 text-sm font-medium text-[#181512] cursor-not-allowed select-none">
                                     <span>{selectedMemberName || 'Team Member'}</span>
-                                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#E3DAC9]/40 text-[#8C7654]">
+                                    <Badge variant="brass" className="text-[9px] uppercase tracking-wider">
                                         Fixed
-                                    </span>
+                                    </Badge>
                                 </div>
                             ) : (
                                 <DropdownMenu modal={false}>
                                     <DropdownMenuTrigger asChild>
                                         <button
-                                            className="w-full flex items-center justify-between pl-4 pr-3 h-11 rounded-md border text-sm font-medium transition-all focus:outline-none focus:border-[#C5A880] focus:ring-1 focus:ring-[#C5A880]/30"
-                                            style={{ background: 'white', borderColor: '#E3DAC9', color: newLeave.userId ? '#2C241B' : '#A59582' }}
+                                            className={cn(
+                                                "w-full flex items-center justify-between pl-4 pr-3 h-11 rounded-xl border border-[#E6DFD3] bg-[#FDFCFA] text-sm font-medium transition-all focus:outline-none focus:border-[#B08D57]",
+                                                newLeave.userId ? "text-[#181512]" : "text-[#8E857B]"
+                                            )}
                                         >
                                             <span>{selectedMemberName || 'Select member…'}</span>
-                                            <ChevronDown className="w-4 h-4 ml-2 flex-shrink-0" style={{ color: '#A59582' }} />
+                                            <ChevronDown className="w-4 h-4 ml-2 flex-shrink-0 text-[#8E857B]" />
                                         </button>
                                     </DropdownMenuTrigger>
-                                    <DropdownMenuContent
-                                        className="w-[var(--radix-dropdown-menu-trigger-width)] max-h-56 overflow-y-auto border shadow-xl rounded-xl p-1"
-                                        style={{ borderColor: '#E3DAC9', background: '#FDFDFB' }}
-                                    >
+                                    <DropdownMenuContent className="w-[var(--radix-dropdown-menu-trigger-width)] max-h-56 overflow-y-auto rounded-2xl p-1.5">
                                         {profiles.map(p => (
                                             <DropdownMenuItem
                                                 key={p.id}
                                                 onClick={() => setNewLeave({ ...newLeave, userId: p.id })}
-                                                className="flex items-center justify-between px-3 py-2 rounded-lg cursor-pointer text-sm font-medium transition-colors"
-                                                style={{ color: '#2C241B' }}
+                                                className="flex items-center justify-between px-3 py-2 rounded-xl cursor-pointer text-sm font-medium"
                                             >
                                                 {p.full_name}
-                                                {newLeave.userId === p.id && <Check className="w-3.5 h-3.5 ml-2" style={{ color: '#C5A880' }} />}
+                                                {newLeave.userId === p.id && <Check className="w-3.5 h-3.5 ml-2 text-[#B08D57]" />}
                                             </DropdownMenuItem>
                                         ))}
                                     </DropdownMenuContent>
@@ -1225,17 +1187,18 @@ const Leaves = () => {
                             )}
                         </div>
 
-                        {/* ── Leave day picker (popover) ── */}
                         <div className="space-y-2">
                             <Label className={labelClasses}>Leave Days</Label>
                             <Popover>
                                 <PopoverTrigger asChild>
                                     <Button
                                         variant="outline"
-                                        className="w-full h-11 px-4 justify-start text-left font-medium border bg-white/60 hover:bg-white"
-                                        style={{ borderColor: '#E3DAC9', color: newLeave.selectedDays.length ? '#2C241B' : '#A59582' }}
+                                        className={cn(
+                                            "w-full h-11 px-4 justify-start text-left font-medium rounded-xl",
+                                            newLeave.selectedDays.length ? "text-[#181512]" : "text-[#8E857B]"
+                                        )}
                                     >
-                                        <CalendarIcon className="mr-2 h-4 w-4 shrink-0" style={{ color: '#A59582' }} />
+                                        <CalendarIcon className="mr-2 h-4 w-4 shrink-0 text-[#B08D57]" />
                                         <span className="truncate">
                                             {newLeave.selectedDays.length === 0
                                                 ? 'Select leave days…'
@@ -1243,11 +1206,7 @@ const Leaves = () => {
                                         </span>
                                     </Button>
                                 </PopoverTrigger>
-                                <PopoverContent
-                                    align="start"
-                                    className="w-auto p-0 rounded-xl border shadow-xl"
-                                    style={{ borderColor: '#E3DAC9' }}
-                                >
+                                <PopoverContent align="start" className="w-auto p-0 rounded-2xl">
                                     <Calendar
                                         mode="multiple"
                                         selected={newLeave.selectedDays}
@@ -1268,81 +1227,66 @@ const Leaves = () => {
                                         }}
                                         modifiersStyles={{
                                             holiday: {
-                                                color: '#7C3AED',
-                                                backgroundColor: 'rgba(139,92,246,0.09)',
+                                                color: '#5B3D99',
+                                                backgroundColor: 'rgba(91,61,153,0.1)',
                                                 fontWeight: '600',
                                             },
-                                            // Middle days: let the cell band colour show through
                                             rangeMiddle: {
                                                 backgroundColor: 'transparent',
-                                                color: '#2C241B',
+                                                color: '#181512',
                                             },
                                         }}
                                         showOutsideDays={false}
                                         numberOfMonths={2}
                                     />
-                                    {/* Legend inside popover footer */}
-                                    <div className="flex items-center gap-4 px-4 pb-3 pt-1 border-t" style={{ borderColor: '#F0EAE0' }}>
+                                    <div className="flex items-center gap-4 px-4 pb-3 pt-2 border-t border-[#E6DFD3]">
                                         <div className="flex items-center gap-1.5">
-                                            <div className="w-2 h-2 rounded-full" style={{ backgroundColor: 'rgba(139,92,246,0.6)' }} />
-                                            <span className="text-[9px] font-bold uppercase tracking-[0.12em]" style={{ color: '#A59582' }}>Holiday</span>
+                                            <div className="w-2 h-2 rounded-full bg-[#5B3D99]" />
+                                            <span className="text-[10px] font-bold uppercase tracking-wider text-[#8E857B]">Holiday</span>
                                         </div>
                                         <div className="flex items-center gap-1.5">
-                                            <div className="w-2 h-2 rounded-full" style={{ backgroundColor: '#C5B8AA', opacity: 0.5 }} />
-                                            <span className="text-[9px] font-bold uppercase tracking-[0.12em]" style={{ color: '#A59582' }}>Weekend</span>
+                                            <div className="w-2 h-2 rounded-full bg-[#8E857B]/40" />
+                                            <span className="text-[10px] font-bold uppercase tracking-wider text-[#8E857B]">Weekend</span>
                                         </div>
                                         <div className="flex items-center gap-1.5">
-                                            <div className="w-2 h-2 rounded-full" style={{ backgroundColor: '#2C241B' }} />
-                                            <span className="text-[9px] font-bold uppercase tracking-[0.12em]" style={{ color: '#A59582' }}>Selected</span>
+                                            <div className="w-2 h-2 rounded-full bg-[#181512]" />
+                                            <span className="text-[10px] font-bold uppercase tracking-wider text-[#8E857B]">Selected</span>
                                         </div>
                                     </div>
                                 </PopoverContent>
                             </Popover>
 
-                            {/* Selected ranges summary chips — always visible below trigger */}
                             {newLeave.selectedDays.length > 0 && (
                                 <div className="flex flex-wrap gap-1.5">
                                     {groupIntoContinuousRanges(newLeave.selectedDays).map((range, i) => (
-                                        <span
-                                            key={i}
-                                            className="text-[10px] font-bold px-2.5 py-1 rounded-full"
-                                            style={{ background: 'rgba(44,36,27,0.05)', color: '#5C4A36', border: '1px solid rgba(197,168,128,0.4)' }}
-                                        >
+                                        <Badge key={i} variant="brass" className="text-[10px] font-semibold px-2.5 py-0.5">
                                             {isSameDay(range.start, range.end)
                                                 ? format(range.start, 'MMM d, EEE')
                                                 : `${format(range.start, 'MMM d')} – ${format(range.end, 'MMM d')}`}
-                                        </span>
+                                        </Badge>
                                     ))}
                                 </div>
                             )}
                         </div>
 
-                        {/* Leave Type */}
                         <div className="space-y-1.5">
                             <Label className={labelClasses}>Leave Type</Label>
                             <DropdownMenu modal={false}>
                                 <DropdownMenuTrigger asChild>
-                                    <button
-                                        className="w-full flex items-center justify-between pl-4 pr-3 h-11 rounded-md border text-sm font-medium transition-all focus:outline-none focus:border-[#C5A880] focus:ring-1 focus:ring-[#C5A880]/30"
-                                        style={{ background: 'white', borderColor: '#E3DAC9', color: '#2C241B' }}
-                                    >
+                                    <button className="w-full flex items-center justify-between pl-4 pr-3 h-11 rounded-xl border border-[#E6DFD3] bg-[#FDFCFA] text-sm font-medium text-[#181512] transition-all focus:outline-none focus:border-[#B08D57]">
                                         <span>{newLeave.type}</span>
-                                        <ChevronDown className="w-4 h-4 ml-2 flex-shrink-0" style={{ color: '#A59582' }} />
+                                        <ChevronDown className="w-4 h-4 ml-2 flex-shrink-0 text-[#8E857B]" />
                                     </button>
                                 </DropdownMenuTrigger>
-                                <DropdownMenuContent
-                                    className="w-[var(--radix-dropdown-menu-trigger-width)] border shadow-xl rounded-xl p-1"
-                                    style={{ borderColor: '#E3DAC9', background: '#FDFDFB' }}
-                                >
+                                <DropdownMenuContent className="w-[var(--radix-dropdown-menu-trigger-width)] rounded-2xl p-1.5">
                                     {LEAVE_TYPES.map(t => (
                                         <DropdownMenuItem
                                             key={t}
                                             onClick={() => setNewLeave({ ...newLeave, type: t })}
-                                            className="flex items-center justify-between px-3 py-2 rounded-lg cursor-pointer text-sm font-medium transition-colors"
-                                            style={{ color: '#2C241B' }}
+                                            className="flex items-center justify-between px-3 py-2 rounded-xl cursor-pointer text-sm font-medium"
                                         >
                                             {t}
-                                            {newLeave.type === t && <Check className="w-3.5 h-3.5 ml-2" style={{ color: '#C5A880' }} />}
+                                            {newLeave.type === t && <Check className="w-3.5 h-3.5 ml-2 text-[#B08D57]" />}
                                         </DropdownMenuItem>
                                     ))}
                                 </DropdownMenuContent>
@@ -1350,34 +1294,28 @@ const Leaves = () => {
                         </div>
                     </div>
 
-                    {/* Divider */}
-                    <div className="mx-8 h-px" style={{ background: 'linear-gradient(to right, transparent, #E3DAC9, transparent)' }} />
-
-                    {/* Footer */}
-                    <DialogFooter className="px-8 py-5 gap-3">
+                    <DialogFooter className="px-7 py-4 bg-[#F5F2EB] border-t border-[#E6DFD3] gap-3">
                         <Button
-                            variant="ghost"
+                            variant="outline"
                             onClick={() => setIsAddDialogOpen(false)}
                             disabled={actionLoading}
-                            className="rounded-3xl px-6 h-10 text-xs font-bold uppercase tracking-widest border"
+                            className="rounded-xl px-6 h-10 text-xs font-semibold uppercase tracking-[0.14em]"
                         >
                             Cancel
                         </Button>
                         <Button
                             onClick={handleSaveLeave}
                             disabled={actionLoading}
-                            className="rounded-3xl px-8 h-10 text-xs font-bold uppercase tracking-widest border-0 shadow-lg"
+                            className="rounded-xl px-7 h-10 luxury-btn-primary text-xs font-semibold uppercase tracking-[0.14em]"
                         >
-                            {actionLoading && <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />}
+                            {actionLoading && <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin text-[#DFC9A6]" />}
                             {editingLeaveIds.length > 0 ? 'Update' : 'Assign'}
                         </Button>
                     </DialogFooter>
                 </DialogContent>
             </Dialog>
 
-            {/* ══════════════════════════════════════════════════
-                Delete Confirmation Dialog
-            ══════════════════════════════════════════════════ */}
+            {/* Delete Confirmation Dialog */}
             <AlertDialog open={isDeleteDialogOpen} onOpenChange={(open) => {
                 setIsDeleteDialogOpen(open);
                 if (!open) {
@@ -1386,27 +1324,13 @@ const Leaves = () => {
                     setAllUserLeaveDays([]);
                 }
             }}>
-                <AlertDialogContent
-                    className="p-0 gap-0 overflow-hidden border-0 shadow-2xl max-w-lg"
-                    style={{ borderRadius: '1.25rem', background: '#FDFDFB' }}
-                >
-                    {/* Danger gradient header */}
-                    <div
-                        className="relative px-8 pt-8 pb-7 overflow-hidden bg-red-800/90"
-                    >
-                        <div className="absolute top-0 right-0 w-32 h-32 opacity-[0.06]"
-                            style={{ background: 'radial-gradient(circle, #E87070, transparent 70%)' }} />
+                <AlertDialogContent className="p-0 gap-0 overflow-hidden border border-[#E6DFD3] shadow-luxury-lg max-w-lg rounded-2xl bg-[#FDFCFA]">
+                    <div className="relative px-7 pt-7 pb-5 overflow-hidden bg-gradient-to-br from-[#6B1D1D] via-[#842525] to-[#5C1919]">
                         <AlertDialogHeader>
-                            <AlertDialogTitle
-                                className="text-2xl font-bold"
-                                style={{ color: '#FDFDFB', fontFamily: "'Inter', serif" }}
-                            >
+                            <AlertDialogTitle className="text-2xl font-semibold text-[#F9F7F3]">
                                 Delete Leave
                             </AlertDialogTitle>
-                            <AlertDialogDescription
-                                className="text-sm font-light mt-1"
-                                style={{ color: 'rgba(255,255,255,0.75)' }}
-                            >
+                            <AlertDialogDescription className="text-xs font-medium mt-1 text-white/75">
                                 Select the date(s) you want to remove for this team member.
                             </AlertDialogDescription>
                         </AlertDialogHeader>
@@ -1417,34 +1341,24 @@ const Leaves = () => {
                         const leaveType = deletingLeaveRecords[0]?.type || 'Vacation';
 
                         return (
-                            <div className="px-8 py-6 space-y-5">
-                                {/* Team Member Card */}
-                                <div
-                                    className="p-3.5 rounded-2xl border flex items-center gap-3"
-                                    style={{ borderColor: '#E3DAC9', background: 'rgba(197,168,128,0.06)' }}
-                                >
-                                    <div
-                                        className="w-10 h-10 text-xs rounded-2xl bg-[#E3DAC9]/30 text-[#8C7654] flex items-center justify-center font-bold uppercase shadow-sm flex-shrink-0"
-                                    >
-                                        {memberName.split(' ').map((n: string) => n[0]).join('').slice(0, 2) || 'U'}
+                            <div className="px-7 py-6 space-y-5">
+                                <div className="p-3.5 rounded-xl border border-[#E6DFD3] bg-[#F5F2EB]/60 flex items-center gap-3">
+                                    <div className="w-10 h-10 text-xs rounded-xl bg-[#F5EFE4] border border-[#E6DFD3] text-[#8A6A3A] flex items-center justify-center font-bold uppercase flex-shrink-0">
+                                        {getInitials(memberName)}
                                     </div>
                                     <div className="min-w-0 flex-1">
-                                        <p className="text-[10px] font-bold uppercase tracking-[0.15em]" style={{ color: '#A59582' }}>
+                                        <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#8E857B]">
                                             Team Member
                                         </p>
-                                        <p className="font-bold text-sm truncate" style={{ color: '#2C241B' }}>
+                                        <p className="font-semibold text-sm truncate text-[#181512]">
                                             {memberName}
                                         </p>
                                     </div>
-                                    <span
-                                        className="text-[10px] font-bold uppercase px-2.5 py-1 rounded-full"
-                                        style={{ background: 'rgba(197,168,128,0.15)', color: '#8C7654', border: '1px solid rgba(197,168,128,0.3)' }}
-                                    >
+                                    <Badge variant="brass" className="text-[10px] uppercase">
                                         {leaveType}
-                                    </span>
+                                    </Badge>
                                 </div>
 
-                                {/* ── Leave day picker for deletion (same popover calendar) ── */}
                                 <div className="space-y-2">
                                     <div className="flex items-center justify-between">
                                         <Label className={labelClasses}>Select Dates to Delete</Label>
@@ -1453,18 +1367,15 @@ const Leaves = () => {
                                                 <button
                                                     type="button"
                                                     onClick={() => setDatesToDelete(allUserLeaveDays)}
-                                                    className="text-[10px] font-bold uppercase tracking-wider text-[#8C7654] hover:underline"
+                                                    className="text-[10px] font-bold uppercase tracking-wider text-[#8A6A3A] hover:underline"
                                                 >
                                                     Select All
                                                 </button>
                                             )}
                                             {datesToDelete.length > 0 && (
-                                                <span
-                                                    className="text-[10px] font-bold px-2.5 py-0.5 rounded-full"
-                                                    style={{ background: 'rgba(192,57,43,0.1)', color: '#C0392B', border: '1px solid rgba(192,57,43,0.2)' }}
-                                                >
-                                                    {datesToDelete.length} of {allUserLeaveDays.length} day{allUserLeaveDays.length !== 1 ? 's' : ''} to delete
-                                                </span>
+                                                <Badge variant="destructive" className="text-[10px] font-semibold px-2.5 py-0.5">
+                                                    {datesToDelete.length} of {allUserLeaveDays.length} day{allUserLeaveDays.length !== 1 ? 's' : ''}
+                                                </Badge>
                                             )}
                                         </div>
                                     </div>
@@ -1473,10 +1384,12 @@ const Leaves = () => {
                                         <PopoverTrigger asChild>
                                             <Button
                                                 variant="outline"
-                                                className="w-full h-11 px-4 justify-start text-left font-medium border bg-white/60 hover:bg-white"
-                                                style={{ borderColor: '#E3DAC9', color: datesToDelete.length ? '#2C241B' : '#A59582' }}
+                                                className={cn(
+                                                    "w-full h-11 px-4 justify-start text-left font-medium rounded-xl",
+                                                    datesToDelete.length ? "text-[#181512]" : "text-[#8E857B]"
+                                                )}
                                             >
-                                                <CalendarIcon className="mr-2 h-4 w-4 shrink-0 text-[#C0392B]" />
+                                                <CalendarIcon className="mr-2 h-4 w-4 shrink-0 text-[#B53636]" />
                                                 <span className="truncate">
                                                     {datesToDelete.length === 0
                                                         ? 'No dates selected to delete…'
@@ -1484,11 +1397,7 @@ const Leaves = () => {
                                                 </span>
                                             </Button>
                                         </PopoverTrigger>
-                                        <PopoverContent
-                                            align="start"
-                                            className="w-auto p-0 rounded-xl border shadow-xl"
-                                            style={{ borderColor: '#E3DAC9' }}
-                                        >
+                                        <PopoverContent align="start" className="w-auto p-0 rounded-2xl">
                                             <Calendar
                                                 mode="multiple"
                                                 selected={datesToDelete}
@@ -1510,54 +1419,48 @@ const Leaves = () => {
                                                 }}
                                                 modifiersStyles={{
                                                     holiday: {
-                                                        color: '#7C3AED',
-                                                        backgroundColor: 'rgba(139,92,246,0.09)',
+                                                        color: '#5B3D99',
+                                                        backgroundColor: 'rgba(91,61,153,0.1)',
                                                         fontWeight: '600',
                                                     },
                                                     rangeMiddle: {
                                                         backgroundColor: 'transparent',
-                                                        color: '#2C241B',
+                                                        color: '#181512',
                                                     },
                                                 }}
                                                 showOutsideDays={false}
                                                 numberOfMonths={2}
                                             />
-                                            {/* Legend inside popover footer */}
-                                            <div className="flex items-center gap-4 px-4 pb-3 pt-1 border-t" style={{ borderColor: '#F0EAE0' }}>
+                                            <div className="flex items-center gap-4 px-4 pb-3 pt-2 border-t border-[#E6DFD3]">
                                                 <div className="flex items-center gap-1.5">
-                                                    <div className="w-2 h-2 rounded-full" style={{ backgroundColor: '#2C241B' }} />
-                                                    <span className="text-[9px] font-bold uppercase tracking-[0.12em]" style={{ color: '#A59582' }}>To Delete</span>
+                                                    <div className="w-2 h-2 rounded-full bg-[#181512]" />
+                                                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#8E857B]">To Delete</span>
                                                 </div>
                                                 <div className="flex items-center gap-1.5">
-                                                    <div className="w-2 h-2 rounded-full" style={{ backgroundColor: '#C5A880' }} />
-                                                    <span className="text-[9px] font-bold uppercase tracking-[0.12em]" style={{ color: '#A59582' }}>Leave Days</span>
+                                                    <div className="w-2 h-2 rounded-full bg-[#B08D57]" />
+                                                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#8E857B]">Leave Days</span>
                                                 </div>
                                                 <div className="flex items-center gap-1.5">
-                                                    <div className="w-2 h-2 rounded-full" style={{ backgroundColor: '#C5B8AA', opacity: 0.3 }} />
-                                                    <span className="text-[9px] font-bold uppercase tracking-[0.12em]" style={{ color: '#A59582' }}>Other (Disabled)</span>
+                                                    <div className="w-2 h-2 rounded-full bg-[#8E857B]/30" />
+                                                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#8E857B]">Other</span>
                                                 </div>
                                             </div>
                                         </PopoverContent>
                                     </Popover>
 
-                                    {/* Selected ranges summary chips */}
                                     {datesToDelete.length > 0 ? (
                                         <div className="flex flex-wrap gap-1.5 pt-1">
                                             {groupIntoContinuousRanges(datesToDelete).map((range, i) => (
-                                                <span
-                                                    key={i}
-                                                    className="text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1"
-                                                    style={{ background: 'rgba(192,57,43,0.08)', color: '#C0392B', border: '1px solid rgba(192,57,43,0.25)' }}
-                                                >
+                                                <Badge key={i} variant="destructive" className="text-[10px] font-semibold px-2.5 py-0.5 flex items-center gap-1">
                                                     <Trash2 className="w-2.5 h-2.5" />
                                                     {isSameDay(range.start, range.end)
                                                         ? format(range.start, 'MMM d, EEE')
                                                         : `${format(range.start, 'MMM d')} – ${format(range.end, 'MMM d')}`}
-                                                </span>
+                                                </Badge>
                                             ))}
                                         </div>
                                     ) : (
-                                        <p className="text-xs italic text-[#C0392B] pt-1">
+                                        <p className="text-xs italic text-[#B53636] pt-1">
                                             Please select at least one date to delete.
                                         </p>
                                     )}
@@ -1566,20 +1469,14 @@ const Leaves = () => {
                         );
                     })()}
 
-                    <div className="mx-8 h-px" style={{ background: '#F0EAE0' }} />
-
-                    <AlertDialogFooter className="px-8 py-5 gap-3">
-                        <AlertDialogCancel
-                            className="rounded-full px-6 h-10 text-xs font-bold uppercase tracking-widest border transition-all hover:bg-[#FAF9F5]"
-                            style={{ color: '#8C7654', borderColor: '#E3DAC9', fontFamily: "'Inter', serif" }}
-                        >
+                    <AlertDialogFooter className="px-7 py-4 bg-[#F5F2EB] border-t border-[#E6DFD3] gap-3">
+                        <AlertDialogCancel className="rounded-xl px-6 h-10 text-xs font-semibold uppercase tracking-[0.14em]">
                             Keep It
                         </AlertDialogCancel>
                         <AlertDialogAction
                             onClick={handleDeleteLeave}
                             disabled={actionLoading || datesToDelete.length === 0}
-                            className="rounded-full px-8 h-10 text-xs font-bold uppercase tracking-widest border-0 shadow-lg transition-all hover:scale-105 disabled:opacity-50 disabled:pointer-events-none"
-                            style={{ background: 'linear-gradient(135deg, #C0392B, #96281B)', color: '#FDFDFB', fontFamily: "'Inter', serif" }}
+                            className="rounded-xl px-7 h-10 bg-[#B53636] hover:bg-[#9C2B2B] text-white text-xs font-semibold uppercase tracking-[0.14em] disabled:opacity-50 disabled:pointer-events-none"
                         >
                             {actionLoading && <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />}
                             Delete {datesToDelete.length > 0 ? `${datesToDelete.length} Day${datesToDelete.length !== 1 ? 's' : ''}` : 'Leave'}

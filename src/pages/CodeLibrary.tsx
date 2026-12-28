@@ -119,8 +119,8 @@ const SnippetFormDialogContent = ({
     });
   };
 
-  const inputClasses = "h-12 pl-11 pr-4 bg-white/40 border border-[#E3DAC9] rounded-md font-sans text-sm text-[#2C241B] placeholder:text-[#A59582]/30 focus-visible:ring-1 focus-visible:ring-[#C5A880] focus-visible:border-[#C5A880] transition-all";
-  const labelClasses = "text-[9px] font-sans font-bold uppercase tracking-[0.2em] text-[#8C7654] ml-1 mb-1.5 block";
+  const inputClasses = "h-11 pl-10 pr-4 luxury-input rounded-xl text-sm";
+  const labelClasses = "text-[10px] font-bold uppercase tracking-[0.18em] text-[#8A6A3A] mb-1.5 block";
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6 mt-6 pb-6">
@@ -278,13 +278,13 @@ const DebouncedSearchBar = ({ value, onChange, onClear }: { value: string, onCha
   }, [localValue, onChange, value]);
 
   return (
-    <div className="relative bg-[#FDFDFB] rounded-[2rem] border border-[#E5DCCB] shadow-[0_15px_30px_rgba(197,168,128,0.1)] transition-all duration-500 focus-within:border-[#C5A880] focus-within:shadow-[0_20px_40px_rgba(197,168,128,0.2)] overflow-hidden">
-      <Search className="absolute left-6 top-1/2 -translate-y-1/2 h-5 w-5 text-[#A59582] group-focus-within:text-[#C5A880] transition-colors z-10" />
+    <div className="relative rounded-2xl bg-[#FDFCFA] border border-[#E6DFD3] shadow-luxury-sm transition-all duration-200 focus-within:border-[#B08D57] focus-within:shadow-luxury-md overflow-hidden">
+      <Search className="absolute left-5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8E857B] transition-colors z-10" />
       <Input
-        placeholder="Search entire codebase..."
+        placeholder="Search entire codebase, tags, or logic..."
         value={localValue}
         onChange={(e) => setLocalValue(e.target.value)}
-        className="bg-transparent pl-14 pr-14 h-16 text-lg border-none focus-visible:ring-0 focus-visible:ring-offset-0 outline-none w-full font-sans text-[#2C241B] placeholder:text-[#A59582]/50"
+        className="bg-transparent pl-12 pr-12 h-14 text-base border-none focus-visible:ring-0 focus-visible:ring-offset-0 outline-none w-full font-sans text-[#181512] placeholder:text-[#8E857B]/70"
       />
       {(localValue) && (
         <Button
@@ -295,9 +295,9 @@ const DebouncedSearchBar = ({ value, onChange, onClear }: { value: string, onCha
             onChange('');
             if (onClear) onClear();
           }}
-          className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full h-10 w-10 text-[#8C7654] hover:bg-[#C5A880]/15 hover:text-[#2C241B] transition-all active:scale-95"
+          className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full h-8 w-8 text-[#8A6A3A] hover:bg-[#EFECE4] hover:text-[#181512]"
         >
-          <X className="h-5 w-5" />
+          <X className="h-4 w-4" />
         </Button>
       )}
     </div>
@@ -530,73 +530,68 @@ const CodeLibrary = () => {
 
   return (
     <div className="relative min-h-screen">
-      <div className="relative space-y-16 mx-auto p-6 md:p-12 max-w-[1400px] py-20 z-10">
-        <div className="text-center flex flex-col items-center justify-center space-y-8">
-          <Badge className="bg-[#C5A880]/10 text-[#8C7654] border border-[#E5DCCB] rounded-full px-6 py-1.5 uppercase tracking-[0.3em] text-[10px] font-sans font-bold mx-auto block w-fit shadow-sm">
-            Code Repository | Deep Search
-          </Badge>
+      <div className="relative space-y-10 mx-auto py-8 sm:py-12 max-w-[1400px] z-10">
+        {/* Editorial Page Header */}
+        <div className="text-center flex flex-col items-center justify-center space-y-3">
+          <div className="luxury-eyebrow">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#B08D57]" />
+            Code Repository &bull; Deep Search
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#181512]">
+            The Architect&apos;s <span className="font-serif italic font-medium text-[#8A6A3A]">Sanctuary</span>
+          </h1>
+          <p className="text-sm text-[#575049] max-w-xl">
+            Curated logic blocks, reusable utilities, and production blueprints across the team.
+          </p>
         </div>
 
-        <div className="flex flex-col md:flex-row gap-6 items-center w-full">
+        <div className="flex flex-col md:flex-row gap-4 items-center w-full">
           <div className="group relative flex-1 w-full">
             <DebouncedSearchBar value={searchQuery} onChange={setSearchQuery} onClear={() => setSelectedAuthor('all')} />
           </div>
 
           <Dialog modal={false} open={isAddDialogOpen} onOpenChange={(open) => { setIsAddDialogOpen(open); if (!open) setEditingSnippet(null); }}>
             <DialogTrigger asChild>
-              <Button className="rounded-[2rem] hidden px-10 h-16 bg-[#2C241B] hover:bg-[#38322D] text-[#EFEAE2] font-sans font-bold tracking-[0.15em] text-xs uppercase shadow-xl hover:-translate-y-1 active:scale-95 group transition-all shrink-0">
-                <Plus className="mr-3 h-5 w-5 transition-transform group-hover:rotate-90 text-[#C5A880]" />
+              <Button className="rounded-2xl px-7 h-14 luxury-btn-primary text-xs font-semibold uppercase tracking-[0.16em] shrink-0 w-full md:w-auto">
+                <Plus className="mr-2 h-4 w-4 text-[#DFC9A6]" />
                 Add Snippet
               </Button>
             </DialogTrigger>
-            <DialogContent className="bg-[#FDFDFB] border-0 border-[#E5DCCB] rounded-[2rem] p-0 max-w-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-[0_40px_100px_rgba(44,36,27,0.15)]">
-              {/* Gradient Header Band */}
-              <div className="relative flex-shrink-0 bg-gradient-to-br from-[#2C241B] via-[#3D3125] to-[#2C241B] px-8 pt-8 pb-6 overflow-hidden">
-                {/* Subtle ambient glow */}
-                <div className="absolute top-0 right-0 w-48 h-48 bg-[#C5A880]/10 rounded-full blur-3xl pointer-events-none" />
-                <div className="absolute bottom-0 left-0 w-32 h-32 bg-[#C5A880]/5 rounded-full blur-2xl pointer-events-none" />
-                {/* Fine dot pattern */}
-                <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='2' cy='2' r='1' fill='%23C5A880'/%3E%3C/svg%3E")` }} />
-                <div className="relative z-10 flex items-start gap-5">
-                  <div className="flex-1 min-w-0">
-                    <div className="text-[9px] font-sans font-bold tracking-[0.3em] uppercase text-[#C5A880]/70 mb-1">
-                      {editingSnippet ? 'Refining' : 'Adding'}
-                    </div>
-                    <DialogTitle className="text-2xl font-sans font-semibold text-[#EFEAE2] tracking-wide leading-tight">
-                      {editingSnippet ? 'Code Snippet' : 'New Code Snippet'}
-                    </DialogTitle>
-                  </div>
+            <DialogContent className="bg-[#FDFCFA] border border-[#E6DFD3] rounded-2xl p-0 max-w-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-luxury-lg">
+              <div className="luxury-header-band px-8 pt-7 pb-5">
+                <div className="text-[10px] font-bold tracking-[0.26em] uppercase text-[#DFC9A6]/80 mb-1">
+                  {editingSnippet ? 'Refining Blueprint' : 'New Entry'}
                 </div>
-                {/* Gold accent line at bottom */}
-                <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C5A880]/50 to-transparent" />
+                <DialogTitle className="text-2xl font-semibold text-[#F9F7F3] tracking-tight">
+                  {editingSnippet ? 'Edit Code Snippet' : 'New Code Snippet'}
+                </DialogTitle>
+                <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#B08D57]/50 to-transparent" />
               </div>
 
-              {/* Form Body */}
-              <div className="flex-1 overflow-y-auto px-8 custom-scrollbar bg-[#FDFDFB]">
+              <div className="flex-1 overflow-y-auto px-8 custom-scrollbar bg-[#FDFCFA]">
                 <SnippetFormDialogContent editingSnippet={editingSnippet} onSubmit={handleSubmit} onCancel={() => { setIsAddDialogOpen(false); setEditingSnippet(null); }} isLoading={actionLoading === 'submit'} />
               </div>
 
-              {/* Footer */}
-              <div className="flex-shrink-0 px-8 py-5 bg-[#FAF9F5] border-t border-[#E5DCCB] flex items-center justify-between">
-                <span className="text-[9px] font-sans font-bold tracking-[0.25em] uppercase text-[#A59582]">
+              <div className="flex-shrink-0 px-8 py-4 bg-[#F5F2EB] border-t border-[#E6DFD3] flex items-center justify-between">
+                <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#8E857B]">
                   Eagle Labs Infrastructure
                 </span>
                 <div className="flex items-center gap-3">
                   <Button
                     type="button"
                     variant="ghost"
-                    className="h-10 px-6 rounded-lg font-sans font-bold uppercase text-[10px] tracking-[0.15em] text-[#8C7654] hover:text-[#2C241B] hover:bg-[#E5DCCB]/40 transition-all"
+                    className="h-10 px-5 rounded-xl text-xs font-semibold uppercase tracking-[0.14em]"
                     onClick={() => { setIsAddDialogOpen(false); setEditingSnippet(null); }}
                   >
                     Discard
                   </Button>
                   <Button
                     type="submit"
-                    className="h-10 px-8 rounded-lg bg-[#2C241B] hover:bg-[#38322D] text-[#EFEAE2] font-sans font-bold uppercase text-[10px] tracking-[0.15em] shadow-md border border-[#C5A880]/20 hover:border-[#C5A880]/50 transition-all hover:scale-105 active:scale-95"
+                    className="h-10 px-6 rounded-xl luxury-btn-primary text-xs font-semibold uppercase tracking-[0.14em]"
                     disabled={actionLoading === 'submit'}
                     onClick={() => document.querySelector('form')?.requestSubmit()}
                   >
-                    {actionLoading === 'submit' && <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin text-[#C5A880]" />}
+                    {actionLoading === 'submit' && <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin text-[#DFC9A6]" />}
                     {editingSnippet ? 'Sync Update' : 'Establish Node'}
                   </Button>
                 </div>
@@ -605,109 +600,102 @@ const CodeLibrary = () => {
           </Dialog>
         </div>
 
-        <div className="grid gap-8 w-full min-w-0">
+        <div className="grid gap-6 w-full min-w-0">
           {loading ? (
             <div className="grid gap-6">
-              {[1, 2, 3].map((i) => <div key={i} className="h-64 rounded-[2.5rem] bg-[#E5DCCB]/20 animate-pulse border border-[#E5DCCB]/50" />)}
+              {[1, 2, 3].map((i) => <div key={i} className="h-56 rounded-2xl bg-[#EFECE4]/60 animate-pulse border border-[#E6DFD3]" />)}
             </div>
           ) : !searchQuery && selectedAuthor === 'all' ? (
-            <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-              {/* Library Statistics */}
-              <div className="flex items-center gap-4 px-2">
-                <p className="text-sm font-sans font-bold uppercase tracking-widest text-[#8C7654] mt-1">Library Overview</p>
-                <div className="h-px flex-1 bg-gradient-to-r from-[#E5DCCB] to-transparent" />
+            <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+              <div className="flex items-center gap-4">
+                <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#8A6A3A]">Library Overview</p>
+                <div className="h-px flex-1 bg-gradient-to-r from-[#E6DFD3] to-transparent" />
               </div>
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                {/* Total Snippets */}
-                <Card className="bg-[#2C241B] rounded-3xl border-0 overflow-hidden group hover:shadow-xl transition-all duration-300">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+                <Card className="luxury-header-band rounded-2xl border border-[#B08D57]/30 overflow-hidden shadow-luxury-md">
                   <div className="p-6">
                     <div className="flex items-center gap-3 mb-4">
-                      <div className="w-10 h-10 rounded-xl bg-[#C5A880]/20 flex items-center justify-center">
-                        <Code2 className="w-5 h-5 text-[#C5A880]" />
+                      <div className="w-10 h-10 rounded-xl bg-[#B08D57]/20 border border-[#B08D57]/30 flex items-center justify-center">
+                        <Code2 className="w-5 h-5 text-[#DFC9A6]" />
                       </div>
-                      <span className="text-[10px] font-sans font-bold uppercase tracking-[0.2em] text-[#C5A880]/70">Total Snippets</span>
+                      <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#DFC9A6]/80">Total Snippets</span>
                     </div>
-                    <div className="text-4xl font-sans font-bold text-[#EFEAE2]" >{totalCount}</div>
+                    <div className="text-4xl font-semibold tabular-nums text-[#F9F7F3]">{totalCount}</div>
                   </div>
                 </Card>
 
-                {/* Contributors */}
-                <Card className="bg-[#FDFDFB] rounded-3xl border border-[#E5DCCB] overflow-hidden group hover:shadow-xl hover:border-[#C5A880]/50 transition-all duration-300">
-                  <div className="p-6">
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className="w-10 h-10 rounded-xl bg-[#C5A880]/10 flex items-center justify-center">
-                        <Users className="w-5 h-5 text-[#8C7654]" />
-                      </div>
-                      <span className="text-[10px] font-sans font-bold uppercase tracking-[0.2em] text-[#A59582]">Contributors</span>
+                <Card className="luxury-card-hover p-6">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-10 h-10 rounded-xl bg-[#F5EFE4] border border-[#E6DFD3] flex items-center justify-center">
+                      <Users className="w-5 h-5 text-[#8A6A3A]" />
                     </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {contributorsData.slice(0, 6).map((contributor: any) => {
-                        const name = contributor?.profiles?.full_name || contributor?.profiles?.email?.split('@')[0] || 'Unknown';
-                        return (
-                          <Badge
-                            key={contributor.author_id}
-                            className="bg-[#C5A880]/15 text-[#8C7654] border-none px-2.5 py-0.5 rounded-full text-[8px] font-sans font-bold tracking-wider"
-                          >
-                            {name}
-                          </Badge>
-                        );
-                      })}
-                      {contributorsData.length > 6 && (
-                        <Badge className="bg-[#FAF9F5] text-[#A59582] border border-[#E5DCCB] px-2.5 py-0.5 rounded-full text-[9px] font-sans font-bold tracking-wider">
-                          +{contributorsData.length - 4} more
+                    <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8E857B]">Contributors</span>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {contributorsData.slice(0, 6).map((contributor: any) => {
+                      const name = contributor?.profiles?.full_name || contributor?.profiles?.email?.split('@')[0] || 'Unknown';
+                      return (
+                        <Badge
+                          key={contributor.author_id}
+                          variant="brass"
+                          className="px-2.5 py-0.5 text-[10px] font-semibold"
+                        >
+                          {name}
                         </Badge>
-                      )}
-                    </div>
+                      );
+                    })}
+                    {contributorsData.length > 6 && (
+                      <Badge variant="outline" className="px-2.5 py-0.5 text-[10px]">
+                        +{contributorsData.length - 6} more
+                      </Badge>
+                    )}
                   </div>
                 </Card>
 
-                {/* Quick Actions */}
-                <Card className="bg-gradient-to-br from-[#C5A880]/10 to-[#A8896A]/10 rounded-3xl border border-[#C5A880]/30 overflow-hidden group hover:shadow-xl hover:border-[#C5A880]/60 transition-all duration-300">
-                  <div className="p-6">
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className="w-10 h-10 rounded-xl bg-[#C5A880]/20 flex items-center justify-center">
-                        <GiFire className="w-5 h-5 text-[#8C7654]" />
-                      </div>
-                      <span className="text-[10px] font-sans font-bold uppercase tracking-[0.2em] text-[#A59582]">Quick Actions</span>
+                <Card className="luxury-card-hover p-6 bg-gradient-to-br from-[#FDFCFA] to-[#F5EFE4]/70 sm:col-span-2 md:col-span-1">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-10 h-10 rounded-xl bg-[#F5EFE4] border border-[#DFC9A6]/70 flex items-center justify-center">
+                      <GiFire className="w-5 h-5 text-[#8A6A3A]" />
                     </div>
-                    <div className="flex gap-2">
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="h-8 px-3 rounded-lg bg-white/50 text-[#8C7654] hover:bg-white hover:text-[#2C241B] text-[10px] font-sans font-bold uppercase tracking-wider"
-                        onClick={() => setIsAddDialogOpen(true)}
-                      >
-                        <Plus className="w-3.5 h-3.5 mr-1.5" />
-                        New
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="h-8 px-3 rounded-lg bg-white/50 text-[#8C7654] hover:bg-white hover:text-[#2C241B] text-[10px] font-sans font-bold uppercase tracking-wider"
-                        onClick={() => document.querySelector('input')?.focus()}
-                      >
-                        <Search className="w-3.5 h-3.5 mr-1.5" />
-                        Search
-                      </Button>
-                    </div>
+                    <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8E857B]">Quick Actions</span>
+                  </div>
+                  <div className="flex gap-2.5">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="h-9 px-4 rounded-xl text-xs font-semibold"
+                      onClick={() => setIsAddDialogOpen(true)}
+                    >
+                      <Plus className="w-3.5 h-3.5 mr-1 text-[#B08D57]" />
+                      New Snippet
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="h-9 px-4 rounded-xl text-xs font-semibold"
+                      onClick={() => document.querySelector('input')?.focus()}
+                    >
+                      <Search className="w-3.5 h-3.5 mr-1 text-[#B08D57]" />
+                      Search
+                    </Button>
                   </div>
                 </Card>
               </div>
             </div>
           ) : snippets.length === 0 ? (
-            <Card className="bg-[#FAF9F5] border border-dashed border-[#E5DCCB] rounded-[2.5rem] shadow-none">
-              <CardContent className="py-24 text-center">
-                <div className="bg-[#C5A880]/10 border border-[#E5DCCB] w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <Search className="h-10 w-10 text-[#C5A880]" />
+            <Card className="bg-[#FDFCFA] border border-dashed border-[#E6DFD3] rounded-2xl shadow-none">
+              <CardContent className="py-20 text-center">
+                <div className="bg-[#F5EFE4] border border-[#E6DFD3] w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-5">
+                  <Search className="h-7 w-7 text-[#B08D57]" />
                 </div>
-                <h3 className="text-2xl font-inter font-semibold tracking-wide text-[#2C241B] mb-2">Void in the Archive</h3>
-                <p className="text-[#7A6E5D] font-serif italic text-lg max-w-sm mx-auto">
+                <h3 className="text-xl font-semibold text-[#181512] mb-1.5">Void in the Archive</h3>
+                <p className="text-[#575049] font-serif italic text-lg max-w-sm mx-auto">
                   {totalCount === 0
                     ? "We couldn't find any logic units matching your current parameters."
                     : "There are no architectural blueprints on this page."}
                 </p>
                 {(searchQuery || selectedAuthor !== 'all') && (
-                  <Button variant="link" onClick={() => { setSearchQuery(''); setSelectedAuthor('all'); }} className="mt-6 text-[#8C7654] font-sans font-bold uppercase tracking-widest text-[10px] hover:text-[#2C241B]">
+                  <Button variant="link" onClick={() => { setSearchQuery(''); setSelectedAuthor('all'); }} className="mt-5 text-xs font-bold uppercase tracking-widest">
                     Clear Search Parameters
                   </Button>
                 )}
@@ -716,54 +704,55 @@ const CodeLibrary = () => {
           ) : (
             <div className="space-y-6 w-full min-w-0">
               {searchQuery && (
-                <div className="flex items-center gap-3 px-4  py-3 rounded-[2.5rem] bg-[#C5A880]/10 border border-[#C5A880]/20 animate-in fade-in duration-300 ">
-                  <div className="h-2 w-2 rounded-full bg-[#C5A880] animate-pulse" />
-                  <span className="text-xs font-sans font-bold uppercase tracking-widest text-[#8C7654]">
+                <div className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#F5EFE4]/80 border border-[#DFC9A6]/60 w-fit">
+                  <div className="h-2 w-2 rounded-full bg-[#B08D57] animate-pulse" />
+                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8A6A3A]">
                     {totalCount} matching snippets found
                   </span>
                 </div>
               )}
               {snippets.map((snippet) => (
-                <Card key={snippet.id} className="w-full min-w-0 bg-[#FDFDFB] rounded-[2.5rem] border-[#E5DCCB] hover:border-[#C5A880]/50 transition-all duration-500 hover:shadow-2xl hover:shadow-[#C5A880]/10 group overflow-hidden">
-                  <CardHeader className="p-8 pb-4">
-                    <div className="flex items-start justify-between gap-6">
+                <Card key={snippet.id} className="w-full min-w-0 luxury-card-hover group overflow-hidden">
+                  <CardHeader className="p-6 sm:p-8 pb-4">
+                    <div className="flex items-start justify-between gap-4">
                       <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-3 mb-3">
-                          <Badge className="bg-[#C5A880]/15 text-[#8C7654] border-none px-3.5 py-1 rounded-full text-[9px] font-sans font-bold tracking-[0.2em] uppercase">
+                        <div className="flex items-center gap-2.5 mb-2.5">
+                          <Badge variant="brass" className="px-3 py-0.5 text-[10px] font-bold tracking-[0.16em] uppercase">
                             {snippet.language}
                           </Badge>
-                          <div className="h-1 w-1 rounded-full bg-[#E5DCCB]" />
-                          <span className="text-[10px] font-sans font-bold text-[#A59582] uppercase tracking-[0.15em]">
+                          <div className="h-1 w-1 rounded-full bg-[#E6DFD3]" />
+                          <span className="text-xs font-medium text-[#8E857B]">
                             {format(snippet.created_at, 'MMMM d, yyyy')}
                           </span>
                         </div>
-                        <CardTitle className="text-3xl md:text-4xl font-sans font-semibold  text-[#2C241B] mb-3 group-hover:text-[#94764D] transition-colors">
+                        <CardTitle className="text-2xl sm:text-3xl font-semibold text-[#181512] mb-2 group-hover:text-[#8A6A3A] transition-colors">
                           {snippet.title}
                         </CardTitle>
                         {snippet.description && (
-                          <CardDescription className="text-lg font-sans text-[#7A6E5D] leading-relaxed line-clamp-2">
+                          <CardDescription className="text-sm sm:text-base text-[#575049] leading-relaxed line-clamp-2">
                             {snippet.description}
                           </CardDescription>
                         )}
                       </div>
-                      <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                        <Button size="icon" variant="ghost" className="rounded-full h-11 w-11 bg-[#FAF9F5] border border-[#E5DCCB]/60 text-[#8C7654] hover:bg-[#C5A880]/15 hover:text-[#2C241B]" onClick={() => handleCopy(snippet.code)}>
-                          <Copy className="h-4 w-4" />
+                      <div className="flex gap-1.5 opacity-80 group-hover:opacity-100 transition-opacity">
+                        <Button size="icon" variant="outline" className="rounded-full h-9 w-9" onClick={() => handleCopy(snippet.code)} title="Copy Code">
+                          <Copy className="h-4 w-4 text-[#8A6A3A]" />
                         </Button>
-                        <Button size="icon" variant="ghost" className="rounded-full h-11 w-11 bg-[#FAF9F5] border border-[#E5DCCB]/60 text-[#8C7654] hover:bg-[#C5A880]/15 hover:text-[#2C241B]" onClick={() => handleShare(snippet)}>
-                          <Share2 className="h-4 w-4" />
+                        <Button size="icon" variant="outline" className="rounded-full h-9 w-9" onClick={() => handleShare(snippet)} title="Share Link">
+                          <Share2 className="h-4 w-4 text-[#8A6A3A]" />
                         </Button>
                         {canEdit(snippet) && (
                           <>
-                            <Button size="icon" variant="ghost" className="rounded-full h-11 w-11 bg-[#FAF9F5] border border-[#E5DCCB]/60 text-[#8C7654] hover:bg-[#C5A880]/15 hover:text-[#2C241B]" onClick={() => handleEdit(snippet)}>
-                              <Edit className="h-4 w-4" />
+                            <Button size="icon" variant="outline" className="rounded-full h-9 w-9" onClick={() => handleEdit(snippet)} title="Edit">
+                              <Edit className="h-4 w-4 text-[#8A6A3A]" />
                             </Button>
                             <Button
                               size="icon"
-                              variant="ghost"
-                              className="rounded-full h-11 w-11 bg-[#FAF9F5] border border-[#E5DCCB]/60 text-[#8C2B2B]/70 hover:bg-[#8C2B2B]/10 hover:text-[#8C2B2B]"
+                              variant="outline"
+                              className="rounded-full h-9 w-9 text-[#B53636] hover:bg-[#FDF0F0] hover:text-[#B53636] hover:border-[#B53636]/40"
                               onClick={() => handleDelete(snippet.id)}
                               disabled={actionLoading === snippet.id}
+                              title="Delete"
                             >
                               {actionLoading === snippet.id ? (
                                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -775,21 +764,18 @@ const CodeLibrary = () => {
                         )}
                       </div>
                     </div>
-                    <div className="flex flex-wrap gap-2 mt-6">
-                      {snippet.tags.map((tag) => (
-                        <Badge key={tag} variant="outline" className="rounded-full px-4 py-1.5 text-[9px] font-sans font-bold uppercase tracking-widest border-[#E5DCCB] bg-[#FAF9F5] text-[#8C7654]">
-                          #{tag}
-                        </Badge>
-                      ))}
-                    </div>
-                  </CardHeader>
-                  <CardContent className="p-8 pt-4">
-                    <div className="relative rounded-md overflow-hidden bg-white border border-[#E5DCCB]/60">
-                      <div className="absolute top-4 right-4 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <Badge className="bg-[#FAF9F5]/80 backdrop-blur-md text-[#8C7654] border border-[#E5DCCB]/50 shadow-sm uppercase text-[8px] font-sans font-bold tracking-widest">
-                          {snippet.language}
-                        </Badge>
+                    {snippet.tags.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 mt-4">
+                        {snippet.tags.map((tag) => (
+                          <Badge key={tag} variant="outline" className="px-3 py-0.5 text-[10px] font-medium bg-[#F5F2EB]/60 text-[#575049]">
+                            #{tag}
+                          </Badge>
+                        ))}
                       </div>
+                    )}
+                  </CardHeader>
+                  <CardContent className="p-6 sm:p-8 pt-2">
+                    <div className="relative rounded-xl overflow-hidden bg-white border border-[#E6DFD3]">
                       <SyntaxHighlighter
                         language={snippet.language}
                         style={oneLight}
@@ -798,8 +784,9 @@ const CodeLibrary = () => {
                         wrapLongLines={true}
                         customStyle={{
                           margin: 0,
-                          padding: '1.5rem',
-                          fontSize: '0.875rem',
+                          padding: '1.25rem',
+                          fontSize: '0.84rem',
+                          fontFamily: "'JetBrains Mono', monospace",
                           background: 'transparent',
                           maxHeight: '400px',
                           overflowY: 'auto',
@@ -809,29 +796,29 @@ const CodeLibrary = () => {
                         {snippet.code}
                       </SyntaxHighlighter>
                     </div>
-                    <div className="mt-6 flex items-center justify-between">
+                    <div className="mt-5 flex items-center justify-between">
                       <div className="flex items-center gap-3">
-                        <div className="h-10 w-10 rounded-full bg-gradient-to-br from-[#E2D4BF] to-[#997C53] flex items-center justify-center border border-[#F0E6D2] overflow-hidden p-[1px]">
-                          <div className="w-full h-full bg-[#FDFDFB] rounded-full overflow-hidden flex items-center justify-center">
+                        <div className="h-9 w-9 rounded-full bg-gradient-to-br from-[#DFC9A6] to-[#8A6A3A] flex items-center justify-center p-[1.5px] overflow-hidden">
+                          <div className="w-full h-full bg-[#FDFCFA] rounded-full overflow-hidden flex items-center justify-center">
                             {snippet.profiles?.avatar ? (
                               <img src={snippet.profiles.avatar} alt="Avatar" className="w-full h-full object-cover" />
                             ) : (
-                              <CircleUser className="h-6 w-6 text-[#C5A880]" />
+                              <CircleUser className="h-5 w-5 text-[#B08D57]" />
                             )}
                           </div>
                         </div>
                         <div className="flex flex-col">
-                          <span className="text-sm font-sans font-bold text-[#2C241B] tracking-wide">
+                          <span className="text-xs font-semibold text-[#181512]">
                             {snippet.profiles?.full_name || snippet.profiles?.email || 'Unknown Architect'}
                           </span>
-                          <span className="text-[9px] font-sans font-bold text-[#A59582] uppercase tracking-[0.2em] mt-0.5">
+                          <span className="text-[10px] font-medium text-[#8E857B] uppercase tracking-[0.14em]">
                             Contributor
                           </span>
                         </div>
                       </div>
                       {snippet.updated_at !== snippet.created_at && (
-                        <span className="text-[10px] font-sans font-bold text-[#A59582] uppercase tracking-widest flex items-center">
-                          <Diff className="h-3.5 w-3.5 mr-1.5 text-[#C5A880]" />
+                        <span className="text-[11px] font-medium text-[#8E857B] flex items-center">
+                          <Diff className="h-3.5 w-3.5 mr-1.5 text-[#B08D57]" />
                           Refined {format(snippet.updated_at, 'MMM d')}
                         </span>
                       )}
@@ -843,34 +830,19 @@ const CodeLibrary = () => {
           )}
         </div>
 
-        {/* {totalPages > 1 && (
-          <div className="pt-10 flex justify-center">
-            <Pagination className="bg-[#FDFDFB] rounded-full p-2 w-auto border border-[#E5DCCB] shadow-lg">
-              <PaginationContent>
-                <PaginationItem>
-                  <PaginationPrevious href="#" onClick={(e) => { e.preventDefault(); setCurrentPage((p) => Math.max(1, p - 1)); }} />
-                </PaginationItem>
-                <PaginationItem>
-                  <PaginationNext href="#" onClick={(e) => { e.preventDefault(); setCurrentPage((p) => Math.min(totalPages, p + 1)); }} />
-                </PaginationItem>
-              </PaginationContent>
-            </Pagination>
-          </div>
-        )} */}
-
         <Dialog modal={false} open={isDeleteDialogOpen} onOpenChange={(open) => { setIsDeleteDialogOpen(open); if (!open) setSnippetToDeleteId(null); }}>
-          <DialogContent className="bg-[#FDFDFB] border border-[#E5DCCB] rounded-[2.5rem] p-8 shadow-2xl">
+          <DialogContent className="bg-[#FDFCFA] border border-[#E6DFD3] rounded-2xl p-8 shadow-luxury-lg">
             <DialogHeader>
-              <DialogTitle className="text-3xl font-sans font-semibold tracking-wide text-[#2C241B]">Erase Blueprint</DialogTitle>
-              <DialogDescription className="text-sm font-sans italic text-[#7A6E5D] mt-2">
-                Are you sure you want to delete this snippet? This action <span className="text-[#8C2B2B] font-bold underline">cannot be undone</span> and will permanently remove the logic unit from the sanctuary.
+              <DialogTitle className="text-2xl font-semibold text-[#181512]">Erase Blueprint</DialogTitle>
+              <DialogDescription className="text-sm text-[#575049] mt-2 leading-relaxed">
+                Are you sure you want to delete this snippet? This action <span className="text-[#B53636] font-semibold">cannot be undone</span> and will permanently remove the logic unit from the sanctuary.
               </DialogDescription>
             </DialogHeader>
-            <DialogFooter className="gap-4 mt-8">
-              <Button variant="ghost" className="rounded-full px-8 h-12 font-sans font-bold uppercase text-[10px] tracking-[0.15em] text-[#8C7654] hover:text-[#2C241B] hover:bg-[#E5DCCB]/30 transition-all" onClick={() => setIsDeleteDialogOpen(false)}>
+            <DialogFooter className="gap-3 mt-6">
+              <Button variant="outline" className="rounded-xl px-6 h-10 text-xs font-semibold uppercase tracking-[0.14em]" onClick={() => setIsDeleteDialogOpen(false)}>
                 Cancel
               </Button>
-              <Button className="rounded-full px-8 h-12 bg-[#8C2B2B] hover:bg-[#722121] text-white font-sans font-bold uppercase text-[10px] tracking-[0.15em] shadow-lg transition-all" onClick={confirmDelete} disabled={!!actionLoading}>
+              <Button variant="destructive" className="rounded-xl px-6 h-10 text-xs font-semibold uppercase tracking-[0.14em]" onClick={confirmDelete} disabled={!!actionLoading}>
                 {actionLoading === snippetToDeleteId && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Confirm Deletion
               </Button>

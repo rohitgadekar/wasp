@@ -467,14 +467,14 @@ const DailyStatus = () => {
     }, [filteredTaskStatuses]);
 
     const CHART_COLORS = [
-        '#C5A059', // Primary Gold
-        '#8E7036', // Bronze
-        '#c5ac73ff', // Champagne
-        '#b6a582ff', // Silver
-        '#5A5342', // Slate Gold
-        '#424040ff', // Obsidian
-        '#7A6632', // Dark Bronze
-        '#b8a770ff', // Pale Gold
+        '#B08D57', // Burnished Brass
+        '#181512', // Espresso Obsidian
+        '#1F7A5A', // Deep Emerald
+        '#2D5D8A', // Slate Sapphire
+        '#8A6A3A', // Deep Bronze
+        '#A46836', // Terracotta Brass
+        '#575049', // Warm Slate
+        '#DFC9A6', // Champagne
     ];
 
     const trendChartData = useMemo(() => {
@@ -845,118 +845,96 @@ const DailyStatus = () => {
         });
     };
 
-    const inputClasses = "h-12 pl-4 pr-4 bg-white/40 border border-[#E3DAC9] rounded-md font-sans text-sm text-[#2C241B] placeholder:text-[#A59582]/30 focus-visible:ring-0 focus-visible:border-2 focus-visible:border-[#C5A880] transition-all w-full";
-    const labelClasses = "text-[9px] font-sans font-bold uppercase tracking-[0.2em] text-[#8C7654] ml-1 mb-1.5 block";
+    const inputClasses = "h-11 pl-4 pr-4 luxury-input rounded-xl text-sm w-full";
+    const labelClasses = "text-[10px] font-bold uppercase tracking-[0.18em] text-[#8A6A3A] mb-1.5 block";
 
     return (
         <div className="relative min-h-screen">
 
             {/* Floating Actions Hub */}
             {isOwner && !isOffDay && (
-                <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 flex flex-wrap items-center gap-2 backdrop-blur-2xl px-2 py-2 rounded-full shadow-[0_20px_50px_rgba(197,168,128,0.15)] animate-in slide-in-from-top-8 duration-700">
-                    <Button variant="ghost" className="rounded-full px-4 h-10 font-sans font-bold text-[9px] uppercase tracking-wider text-[#8C7654] hover:bg-[#C5A880]/10 hover:text-[#2C241B] transition-all" onClick={exportToPDF}>
-                        <FileDown className="w-2 h-2 mr-2 text-[#C5A880]" /> PDF
+                <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex flex-wrap items-center gap-1 bg-[#FDFCFA]/95 backdrop-blur-2xl border border-[#E6DFD3] px-2.5 py-1.5 rounded-full shadow-luxury-lg animate-in slide-in-from-bottom-6 duration-500">
+                    <Button variant="ghost" className="rounded-full px-3.5 h-9 text-[10px] font-semibold uppercase tracking-[0.14em]" onClick={exportToPDF}>
+                        <FileDown className="w-3.5 h-3.5 mr-1.5 text-[#B08D57]" /> PDF
                     </Button>
-                    <div className="w-px h-5 bg-[#E5DCCB] mx-1" />
-                    <Button variant="ghost" className="rounded-full px-4 h-10 font-sans font-bold text-[9px] uppercase tracking-wider text-[#8C7654] hover:bg-[#C5A880]/10 hover:text-[#2C241B] transition-all" onClick={exportToPNG}>
-                        <Image className="w-2 h-2 mr-2 text-[#C5A880]" /> PNG
+                    <div className="w-px h-4 bg-[#E6DFD3]" />
+                    <Button variant="ghost" className="rounded-full px-3.5 h-9 text-[10px] font-semibold uppercase tracking-[0.14em]" onClick={exportToPNG}>
+                        <Image className="w-3.5 h-3.5 mr-1.5 text-[#B08D57]" /> PNG
                     </Button>
-                    <div className="w-px h-5 bg-[#E5DCCB] mx-1" />
-                    <Button variant="ghost" className="rounded-full px-4 h-10 font-sans font-bold text-[9px] uppercase tracking-wider text-[#8C7654] hover:bg-[#C5A880]/10 hover:text-[#2C241B] transition-all" onClick={exportToExcel}>
-                        <FileSpreadsheet className="w-2 h-2 mr-2 text-[#C5A880]" /> Excel
+                    <div className="w-px h-4 bg-[#E6DFD3]" />
+                    <Button variant="ghost" className="rounded-full px-3.5 h-9 text-[10px] font-semibold uppercase tracking-[0.14em]" onClick={exportToExcel}>
+                        <FileSpreadsheet className="w-3.5 h-3.5 mr-1.5 text-[#B08D57]" /> Excel
                     </Button>
-                    <div className="w-px h-5 bg-[#E5DCCB] mx-1" />
-                    <Button className="rounded-full px-6 h-10 font-sans font-bold text-[9px] uppercase tracking-wider bg-[#2C241B] hover:bg-[#38322D] text-[#EFEAE2] shadow-md transition-all hover:scale-102 active:scale-95" onClick={sendEmailStatus}>
-                        <Mail className="w-2 h-2 mr-2 text-[#C5A880]" /> Mail
+                    <div className="w-px h-4 bg-[#E6DFD3]" />
+                    <Button className="rounded-full px-4 h-9 text-[10px] font-semibold uppercase tracking-[0.14em] luxury-btn-primary" onClick={sendEmailStatus}>
+                        <Mail className="w-3.5 h-3.5 mr-1.5 text-[#DFC9A6]" /> Mail
                     </Button>
-                    <Button variant="outline" className="rounded-full px-6 h-10 font-sans font-bold text-[9px] uppercase tracking-wider border-[#E5DCCB] text-[#8C7654] hover:bg-[#C5A880]/10 hover:text-[#2C241B] transition-all" onClick={() => {
+                    <Button variant="outline" className="rounded-full px-4 h-9 text-[10px] font-semibold uppercase tracking-[0.14em]" onClick={() => {
                         const url = `${window.location.origin}/p${window.location.pathname}?date=${dateStr}`;
                         navigator.clipboard.writeText(url);
                         toast({ title: 'Share link copied to clipboard!' });
                     }}>
-                        <Share2 className="w-2 h-2 mr-2 text-[#C5A880]" /> Share
+                        <Share2 className="w-3.5 h-3.5 mr-1.5 text-[#B08D57]" /> Share
                     </Button>
                 </div>
             )}
 
-            <div ref={exportRef} className="relative z-10 transition-all duration-500">
-                <div className="space-y-12 mx-auto p-6 max-w-7xl pt-10">
+            <div ref={exportRef} className="relative z-10 transition-all duration-300">
+                <div className="space-y-8 mx-auto py-8 sm:py-10 max-w-[1400px]">
                     {/* Branding Header */}
-                    <div className="flex items-center justify-between border-b border-[#E5DCCB]/60 pb-8 mb-2">
+                    <div className="flex items-center justify-between border-b border-[#E6DFD3] pb-6">
                         <div className="flex items-center gap-4">
-                            <div id="wasp-logo-export" className="w-14 h-14 bg-gradient-to-br from-[#E2D4BF] to-[#997C53] rounded-full flex items-center justify-center shadow-xl border border-[#F0E6D2] transform -rotate-6 transition-transform duration-500">
-                                <SiChinaeasternairlines className="w-8 h-8 text-white" />
+                            <div id="wasp-logo-export" className="w-12 h-12 bg-gradient-to-br from-[#DFC9A6] via-[#B08D57] to-[#8A6A3A] rounded-full flex items-center justify-center shadow-luxury-brass border border-[#F3E9D7]">
+                                <SiChinaeasternairlines className="w-6 h-6 text-white" />
                             </div>
                             <div>
-                                <h2 className="text-2xl font-cinzel font-bold tracking-wide text-[#2C241B] flex items-center gap-2">
-                                    WASP <span className="w-1.5 h-1.5 rounded-full bg-[#C5A880]/40" /> <span className="text-[#A59582] font-sans font-normal uppercase text-lg tracking-normal">Analytics</span>
+                                <h2 className="text-xl font-cinzel font-semibold tracking-[0.1em] text-[#181512] flex items-center gap-2">
+                                    WASP <span className="w-1.5 h-1.5 rounded-full bg-[#B08D57]" /> <span className="text-[#8E857B] font-sans font-medium uppercase text-sm tracking-[0.18em]">Analytics</span>
                                 </h2>
-                                <p className="text-[10px] font-sans font-bold tracking-[0.3em] text-[#C5A880] uppercase mb-0.5">Powered by Eagle Labs</p>
+                                <p className="text-[10px] font-semibold tracking-[0.26em] text-[#8A6A3A] uppercase mt-0.5">Powered by Eagle Labs</p>
                             </div>
                         </div>
                         <div className="text-right hidden md:block">
-                            <p className="text-[10px] font-sans font-bold uppercase tracking-[0.2em] text-[#A59582] mb-1">System Status Report</p>
-                            <p className="text-xs font-mono font-bold text-[#C5A880] tracking-wider uppercase whitespace-nowrap">
+                            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8E857B] mb-0.5">System Status Report</p>
+                            <p className="text-xs font-mono font-semibold text-[#8A6A3A] tracking-wider uppercase whitespace-nowrap">
                                 {format(selectedDate, 'yyyyMMdd')}-{(Math.random() * 1000).toFixed(0)}
                             </p>
                         </div>
                     </div>
 
-                    {/* {holidays[dateStr] && (
-                        <div className="p-6 rounded-[2.5rem] bg-[#C5A880]/10 border border-[#E5DCCB] flex flex-col md:flex-row items-center justify-between gap-6 shadow-md animate-in fade-in slide-in-from-top-4 duration-700">
-                            <div className="flex items-center gap-6">
-                                <div className="w-14 h-14 rounded-full bg-[#C5A880]/20 flex items-center justify-center text-[#8C7654] border border-[#E5DCCB]">
-                                    <TrendingUp className="w-6 h-6 text-[#C5A880]" />
-                                </div>
-                                <div>
-                                    <p className="font-cinzel font-semibold text-lg text-[#2C241B] uppercase tracking-wider flex items-center gap-2">
-                                        System Protocol: HOLIDAY
-                                    </p>
-                                    <p className="text-sm font-serif italic text-[#8C7654]">{holidays[dateStr]}</p>
-                                </div>
-                            </div>
-                            <div className="flex items-center gap-3">
-                                <div className="h-px w-12 bg-[#E5DCCB] hidden md:block" />
-                                <Badge className="bg-[#8C7654] text-white border-none rounded-full px-6 py-2 font-sans font-bold uppercase tracking-widest text-[9px]">
-                                    Operations Suspended
-                                </Badge>
-                            </div>
-                        </div>
-                    )} */}
-
                     {/* Header */}
-                    <div className="space-y-2">
-                        <h1 className="text-4xl md:text-5xl  font-bold font-heading text-[#2C241B]">
+                    <div className="space-y-1.5">
+                        <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#181512]">
                             {format(selectedDate, 'EEEE, MMMM do, yyyy')}
                         </h1>
-                        <p className="text-md text-[#8C7654] font-sans flex items-center gap-2">
-                            <span className="w-8 h-[2px] bg-[#C5A880] rounded-full" />
-                            SE MAPPERS • {format(selectedDate, 'yyyy')}
+                        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8A6A3A] flex items-center gap-2.5">
+                            <span className="w-6 h-[2px] bg-[#B08D57] rounded-full" />
+                            SE MAPPERS &bull; {format(selectedDate, 'yyyy')}
                         </p>
                     </div>
 
                     {/* Attendance / Presence Metrics */}
                     {!isOffDay && (
-                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5">
                             {['Total Team', unreportedUsers.length > 0 ? 'Reported / Unreported' : 'Reported', 'Working', 'On Leave'].map((label, index) => {
                                 const isLoad = index === 0 ? loadingProfiles : (loadingTable || loadingProfiles);
                                 return (
-                                    <Card key={label} className="bg-[#FDFDFB] rounded-[2rem] border border-[#E5DCCB] p-6 flex flex-col items-center justify-center text-center group hover:border-[#C5A880]/50 hover:shadow-lg transition-all duration-300">
-                                        <span className="text-[9px] font-sans font-bold uppercase tracking-[0.2em] text-[#8C7654] mb-2">{label}</span>
+                                    <Card key={label} className="luxury-card-hover p-5 sm:p-6 flex flex-col items-center justify-center text-center">
+                                        <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8A6A3A] mb-2">{label}</span>
                                         {isLoad ? (
-                                            <Skeleton className="h-9 w-12 rounded-lg bg-[#E5DCCB]/20" />
+                                            <Skeleton className="h-9 w-12 rounded-lg" />
                                         ) : index === 1 ? (
                                             <div className="flex items-baseline justify-center gap-1.5">
-                                                <span className="text-3xl font-sans font-semibold text-[#2C241B]">{presenceStats.totalReported}</span>
+                                                <span className="text-3xl font-mono font-semibold tabular-nums text-[#181512]">{presenceStats.totalReported}</span>
                                                 {unreportedUsers.length > 0 && (
-                                                    <><span className="text-xl font-sans text-[#A59582]/60 font-light">/</span>
-                                                        <span className={cn("text-3xl font-sans font-semibold", unreportedUsers.length > 0 ? "text-[#8C2B2B]" : "text-[#8C7654]")}>
+                                                    <><span className="text-xl text-[#8E857B]/60 font-light">/</span>
+                                                        <span className={cn("text-3xl font-mono font-semibold tabular-nums", unreportedUsers.length > 0 ? "text-[#B53636]" : "text-[#8A6A3A]")}>
                                                             {unreportedUsers.length}
                                                         </span></>
                                                 )}
                                             </div>
                                         ) : (
-                                            <span className="text-3xl font-sans font-semibold text-[#2C241B]">
+                                            <span className="text-3xl font-mono font-semibold tabular-nums text-[#181512]">
                                                 {index === 0 ? presenceStats.totalTeam : index === 2 ? presenceStats.working : presenceStats.onLeave}
                                             </span>
                                         )}
@@ -967,22 +945,22 @@ const DailyStatus = () => {
                     )}
 
                     {/* Calendar + Chart Grid */}
-                    <div className="grid gap-8 lg:grid-cols-2">
-                        <Card className="bg-[#FDFDFB] rounded-[2.5rem] border border-[#E5DCCB] hover:border-[#C5A880]/50 hover:shadow-xl transition-all duration-500 overflow-hidden group">
-                            <CardHeader className="p-8 pb-4">
+                    <div className="grid gap-6 lg:grid-cols-2">
+                        <Card className="luxury-card-hover overflow-hidden">
+                            <CardHeader className="px-6 sm:px-8 pt-6 pb-3 border-b border-[#E6DFD3]">
                                 <div className="flex items-center justify-between">
-                                    <CardTitle className="text-2xl font-bold  text-[#2C241B]">Calendar</CardTitle>
+                                    <CardTitle className="text-xl font-semibold text-[#181512]">Calendar</CardTitle>
                                     {isSuperUser && (
                                         <Button
-                                            variant="ghost"
+                                            variant="outline"
                                             size="sm"
                                             onClick={toggleHoliday}
                                             data-export-hide
                                             className={cn(
-                                                "rounded-full font-sans font-bold text-[10px] uppercase tracking-widest transition-colors",
+                                                "rounded-xl text-[10px] font-bold uppercase tracking-[0.14em]",
                                                 holidays[format(selectedDate, 'yyyy-MM-dd')]
-                                                    ? "text-[#8C2B2B] bg-[#8C2B2B]/10 hover:bg-[#8C2B2B]/20"
-                                                    : "text-[#8C7654] hover:bg-[#C5A880]/15 hover:text-[#2C241B]"
+                                                    ? "text-[#B53636] border-[#B53636]/30 bg-[#FDF0F0] hover:bg-[#FDF0F0]"
+                                                    : ""
                                             )}
                                         >
                                             {holidays[format(selectedDate, 'yyyy-MM-dd')] ? "Unmark Holiday" : "Mark Holiday"}
@@ -990,7 +968,7 @@ const DailyStatus = () => {
                                     )}
                                 </div>
                             </CardHeader>
-                            <CardContent className="p-8 pt-4 flex justify-center">
+                            <CardContent className="p-6 flex justify-center">
                                 <CalendarWithDots
                                     selected={selectedDate}
                                     onSelect={d => {
@@ -1007,84 +985,83 @@ const DailyStatus = () => {
                         </Card>
 
                         {isOffDay ? (
-                            /* Company Holiday / Weekend Card matching Team Velocity size */
-                            <Card className="bg-[#FDFDFB] rounded-[2.5rem] border border-[#E5DCCB] hover:border-[#C5A880]/50 hover:shadow-xl transition-all duration-500 overflow-hidden group flex flex-col justify-between">
-                                <CardHeader className="p-8 pb-4">
+                            <Card className="luxury-card-hover overflow-hidden flex flex-col justify-between">
+                                <CardHeader className="px-6 sm:px-8 pt-6 pb-3 border-b border-[#E6DFD3]">
                                     <div className="flex items-center justify-between">
-                                        <CardTitle className="text-2xl font-bold text-[#2C241B]">
+                                        <CardTitle className="text-xl font-semibold text-[#181512]">
                                             {isHoliday ? 'Declared Holiday' : 'Weekend Break'}
                                         </CardTitle>
-                                        <Badge className="bg-[#C5A880]/15 text-[#8C7654] border-none rounded-full px-4 py-1.5 text-[9px] font-sans font-bold uppercase tracking-widest">
+                                        <Badge variant="brass" className="px-3 py-1 text-[10px] uppercase tracking-widest">
                                             {isHoliday ? 'Company Holiday' : 'Weekend Break'}
                                         </Badge>
                                     </div>
-                                    <p className="text-sm font-sans text-[#8C7654] mt-1">{format(selectedDate, 'EEEE, MMMM do, yyyy')}</p>
+                                    <p className="text-xs text-[#8E857B] mt-1">{format(selectedDate, 'EEEE, MMMM do, yyyy')}</p>
                                 </CardHeader>
-                                <CardContent className="p-8 pt-0 flex-1 flex flex-col items-center justify-center text-center my-auto min-h-[320px]">
-                                    <div className="w-20 h-20 rounded-full bg-[#C5A880]/15 border border-[#E5DCCB] flex items-center justify-center text-[#8C7654] mb-6 shadow-md">
-                                        <TentTree className="w-9 h-9 text-[#C5A880]" />
+                                <CardContent className="p-8 flex-1 flex flex-col items-center justify-center text-center min-h-[300px]">
+                                    <div className="w-16 h-16 rounded-full bg-[#F5EFE4] border border-[#E6DFD3] flex items-center justify-center mb-5 shadow-xs">
+                                        <TentTree className="w-7 h-7 text-[#B08D57]" />
                                     </div>
-                                    <h3 className="text-2xl font-semibold text-[#2C241B] tracking-wide">
+                                    <h3 className="text-2xl font-semibold text-[#181512]">
                                         {holidays[dateStr] || (isWeekend ? `${format(selectedDate, 'EEEE')} Break` : 'Company Holiday')}
                                     </h3>
-                                    <p className="text-sm font-serif italic text-[#8C7654] mt-2 max-w-sm">
+                                    <p className="text-sm font-serif italic text-[#575049] mt-2 max-w-sm">
                                         {isHoliday
                                             ? 'Engineering operations are paused for today. Enjoy the celebration!'
                                             : 'Engineering operations are paused for the weekend. Enjoy the break!'}
                                     </p>
-                                    <div className="mt-6 flex items-center gap-2">
-                                        <div className="h-1.5 w-1.5 rounded-full bg-[#C5A880] animate-pulse" />
-                                        <span className="text-[10px] font-sans font-bold tracking-[0.2em] uppercase text-[#A59582]">
+                                    <div className="mt-5 flex items-center gap-2">
+                                        <div className="h-1.5 w-1.5 rounded-full bg-[#B08D57] animate-pulse" />
+                                        <span className="text-[10px] font-bold tracking-[0.18em] uppercase text-[#8E857B]">
                                             Operations Suspended
                                         </span>
                                     </div>
                                 </CardContent>
                             </Card>
                         ) : (
-                            <Card className="bg-[#FDFDFB] rounded-[2.5rem] border border-[#E5DCCB] hover:border-[#C5A880]/50 hover:shadow-xl transition-all duration-500 overflow-hidden group">
-                                <CardHeader className="p-8 pb-4">
-                                    <CardTitle className="text-2xl font-bold text-[#2C241B]">Team Velocity</CardTitle>
-                                    <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-3  border-[#E5DCCB]/60">
-                                        <span className="flex items-center gap-2 text-xs font-sans font-bold text-[#C5A880] uppercase tracking-wider">
-                                            <div className="w-2.5 h-2.5 rounded-full bg-[#C5A880]" />
+                            <Card className="luxury-card-hover overflow-hidden">
+                                <CardHeader className="px-6 sm:px-8 pt-6 pb-3 border-b border-[#E6DFD3]">
+                                    <CardTitle className="text-xl font-semibold text-[#181512]">Team Velocity</CardTitle>
+                                    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2">
+                                        <span className="flex items-center gap-2 text-xs font-semibold text-[#8A6A3A] uppercase tracking-wider">
+                                            <div className="w-2.5 h-2.5 rounded-full bg-[#B08D57]" />
                                             {dayStats.new_dev} New Dev
                                         </span>
-                                        <span className="flex items-center gap-2 text-xs font-sans font-bold text-[#8C7654] uppercase tracking-wider">
-                                            <div className="w-2.5 h-2.5 rounded-full bg-[#8C7654]" />
+                                        <span className="flex items-center gap-2 text-xs font-semibold text-[#575049] uppercase tracking-wider">
+                                            <div className="w-2.5 h-2.5 rounded-full bg-[#8A6A3A]" />
                                             {dayStats.updates} Updates
                                         </span>
-                                        <span className="flex items-center gap-2 text-xs font-sans font-bold text-[#2C241B] uppercase tracking-wider">
-                                            <div className="w-2.5 h-2.5 rounded-full bg-[#2C241B]" />
+                                        <span className="flex items-center gap-2 text-xs font-semibold text-[#181512] uppercase tracking-wider">
+                                            <div className="w-2.5 h-2.5 rounded-full bg-[#181512]" />
                                             {dayStats.total} Total Cases
                                         </span>
                                     </div>
                                 </CardHeader>
-                                <CardContent className="pb-0">
+                                <CardContent className="pb-2">
                                     {loadingChart ? (
-                                        <Skeleton className="h-96 w-full rounded-lg bg-[#E5DCCB]/20" />
+                                        <Skeleton className="h-80 w-full rounded-xl" />
                                     ) : dayStats.total === 0 ? (
-                                        <div className="h-96 flex flex-col items-center justify-center text-[#A59582] font-serif italic text-lg">
-                                            <div className="text-4xl mb-4">🍂</div>
+                                        <div className="h-80 flex flex-col items-center justify-center text-[#8E857B] font-serif italic text-lg">
+                                            <div className="text-3xl mb-3">🍂</div>
                                             {selectedDate.getDay() === 0 || selectedDate.getDay() === 6 ? 'Weekend Break' : 'No activity reported'}
                                         </div>
                                     ) : (
-                                        <div className="w-full h-96 relative">
+                                        <div className="w-full h-80 relative">
                                             <ResponsiveContainer width="100%" height="100%">
                                                 <RadialBarChart
                                                     cx="50%"
                                                     cy="50%"
                                                     innerRadius="30%"
                                                     outerRadius="100%"
-                                                    barSize={32}
+                                                    barSize={28}
                                                     data={[
-                                                        { name: 'TOTAL', value: dayStats.total, fill: '#2C241B' },
-                                                        { name: 'UPDATES', value: dayStats.updates, fill: '#8C7654' },
-                                                        { name: 'NEW DEV', value: dayStats.new_dev, fill: '#C5A880' }
+                                                        { name: 'TOTAL', value: dayStats.total, fill: '#181512' },
+                                                        { name: 'UPDATES', value: dayStats.updates, fill: '#8A6A3A' },
+                                                        { name: 'NEW DEV', value: dayStats.new_dev, fill: '#B08D57' }
                                                     ]}
                                                 >
                                                     <RadialBar
                                                         label={{ position: 'insideStart', fill: '#fff', fontWeight: 'bold' }}
-                                                        background={{ fill: '#FAF9F5' }}
+                                                        background={{ fill: '#F5F2EB' }}
                                                         dataKey="value"
                                                         cornerRadius={30}
                                                     />
@@ -1096,21 +1073,21 @@ const DailyStatus = () => {
                                                         align="right"
                                                         wrapperStyle={{
                                                             fontSize: '11px',
-                                                            fontWeight: 'bold',
+                                                            fontWeight: '600',
                                                             textTransform: 'uppercase',
                                                             letterSpacing: '0.1em',
-                                                            color: '#2C241B'
+                                                            color: '#181512'
                                                         }}
                                                     />
                                                     <Tooltip content={({ active, payload }) => {
                                                         if (active && payload && payload.length) {
                                                             const data = payload[0].payload;
                                                             return (
-                                                                <div className="rounded-2xl bg-[#FDFDFB] border border-[#E5DCCB] p-4 shadow-xl">
-                                                                    <div className="flex items-center gap-3">
+                                                                <div className="rounded-xl bg-[#FDFCFA] border border-[#E6DFD3] px-4 py-3 shadow-luxury-md">
+                                                                    <div className="flex items-center gap-2.5">
                                                                         <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: data.fill }} />
-                                                                        <span className="font-sans font-bold text-xs uppercase tracking-widest text-[#8C7654]">{data.name} : </span>
-                                                                        <span className="font-sans font-semibold text-lg" style={{ color: data.fill }}>{data.value}</span>
+                                                                        <span className="font-bold text-xs uppercase tracking-widest text-[#575049]">{data.name}:</span>
+                                                                        <span className="font-mono font-semibold text-base" style={{ color: data.fill }}>{data.value}</span>
                                                                     </div>
                                                                 </div>
                                                             );
@@ -1126,89 +1103,88 @@ const DailyStatus = () => {
                         )}
 
                         {!isOffDay && (
-                            /* Trend Analysis Chart */
-                            <Card className="lg:col-span-2 bg-[#FDFDFB] rounded-[2.5rem] border border-[#E5DCCB] hover:border-[#C5A880]/50 hover:shadow-xl transition-all duration-500 overflow-hidden group">
-                                <CardHeader className="p-8 pb-4">
+                            <Card className="lg:col-span-2 luxury-card-hover overflow-hidden">
+                                <CardHeader className="px-6 sm:px-8 pt-6 pb-3 border-b border-[#E6DFD3]">
                                     <div className="flex items-center justify-between">
-                                        <div className="space-y-1">
-                                            <CardTitle className="text-2xl font-bold  text-[#2C241B]">Trend Analysis</CardTitle>
-                                            <p className="text-sm font-sans text-[#8C7654]">Historical velocity overview</p>
+                                        <div>
+                                            <CardTitle className="text-xl font-semibold text-[#181512]">Trend Analysis</CardTitle>
+                                            <p className="text-xs text-[#8E857B] mt-0.5">Historical velocity overview</p>
                                         </div>
                                         <DropdownMenu modal={false}>
                                             <DropdownMenuTrigger asChild>
-                                                <Button className="w-[160px] h-10 rounded-xl border border-[#E5DCCB] bg-[#FDFDFB] hover:border-[#C5A880] focus:ring-0 outline-none px-4 text-xs font-sans font-bold text-[#2C241B] transition-all flex items-center justify-between">
+                                                <Button variant="outline" className="w-[155px] h-9 rounded-xl px-4 text-xs font-semibold flex items-center justify-between">
                                                     <span>{trendRange === 'week' ? 'Last 7 Days' : 'Last 30 Days'}</span>
-                                                    <span className="w-1.5 h-1.5 rounded-full bg-[#C5A880] ml-2 inline-block shrink-0" />
+                                                    <span className="w-1.5 h-1.5 rounded-full bg-[#B08D57] ml-2 shrink-0" />
                                                 </Button>
                                             </DropdownMenuTrigger>
-                                            <DropdownMenuContent className="bg-[#FDFDFB] border border-[#E5DCCB] rounded-xl shadow-xl p-1 w-[160px]">
-                                                <DropdownMenuItem onClick={() => setTrendRange('week')} className="cursor-pointer rounded-lg text-xs font-sans font-bold text-[#2C241B] focus:bg-[#C5A880]/10 focus:text-[#2C241B] flex items-center justify-between">
+                                            <DropdownMenuContent className="rounded-xl p-1 w-[155px]">
+                                                <DropdownMenuItem onClick={() => setTrendRange('week')} className="cursor-pointer rounded-lg text-xs font-semibold flex items-center justify-between">
                                                     <span>Last 7 Days</span>
-                                                    {trendRange === 'week' && <span className="w-1 h-1 rounded-full bg-[#C5A880]" />}
+                                                    {trendRange === 'week' && <span className="w-1.5 h-1.5 rounded-full bg-[#B08D57]" />}
                                                 </DropdownMenuItem>
-                                                <DropdownMenuItem onClick={() => setTrendRange('month')} className="cursor-pointer rounded-lg text-xs font-sans font-bold text-[#2C241B] focus:bg-[#C5A880]/10 focus:text-[#2C241B] flex items-center justify-between">
+                                                <DropdownMenuItem onClick={() => setTrendRange('month')} className="cursor-pointer rounded-lg text-xs font-semibold flex items-center justify-between">
                                                     <span>Last 30 Days</span>
-                                                    {trendRange === 'month' && <span className="w-1 h-1 rounded-full bg-[#C5A880]" />}
+                                                    {trendRange === 'month' && <span className="w-1.5 h-1.5 rounded-full bg-[#B08D57]" />}
                                                 </DropdownMenuItem>
                                             </DropdownMenuContent>
                                         </DropdownMenu>
                                     </div>
                                 </CardHeader>
-                                <CardContent className="p-8 pt-0">
+                                <CardContent className="p-6 sm:p-8 pt-4">
                                     {loadingChart ? (
-                                        <Skeleton className="h-96 w-full rounded-lg bg-[#E5DCCB]/20" />
+                                        <Skeleton className="h-80 w-full rounded-xl" />
                                     ) : (
-                                        <div className="w-full h-96 mt-4">
+                                        <div className="w-full h-80 mt-2">
                                             <ResponsiveContainer width="100%" height="100%">
                                                 <AreaChart data={trendChartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                                                     <defs>
                                                         <linearGradient id="colorTotal" x1="0" y1="0" x2="0" y2="1">
-                                                            <stop offset="5%" stopColor="#2C241B" stopOpacity={0.1} />
-                                                            <stop offset="95%" stopColor="#2C241B" stopOpacity={0} />
+                                                            <stop offset="5%" stopColor="#181512" stopOpacity={0.12} />
+                                                            <stop offset="95%" stopColor="#181512" stopOpacity={0} />
                                                         </linearGradient>
                                                         <linearGradient id="colorNewDev" x1="0" y1="0" x2="0" y2="1">
-                                                            <stop offset="5%" stopColor="#C5A880" stopOpacity={0.2} />
-                                                            <stop offset="95%" stopColor="#C5A880" stopOpacity={0} />
+                                                            <stop offset="5%" stopColor="#B08D57" stopOpacity={0.22} />
+                                                            <stop offset="95%" stopColor="#B08D57" stopOpacity={0} />
                                                         </linearGradient>
                                                         <linearGradient id="colorUpdates" x1="0" y1="0" x2="0" y2="1">
-                                                            <stop offset="5%" stopColor="#8C7654" stopOpacity={0.2} />
-                                                            <stop offset="95%" stopColor="#8C7654" stopOpacity={0} />
+                                                            <stop offset="5%" stopColor="#8A6A3A" stopOpacity={0.18} />
+                                                            <stop offset="95%" stopColor="#8A6A3A" stopOpacity={0} />
                                                         </linearGradient>
                                                     </defs>
-                                                    <CartesianGrid strokeDasharray="3 3" stroke="#E5DCCB" vertical={true} />
+                                                    <CartesianGrid strokeDasharray="3 3" stroke="#E6DFD3" vertical={true} />
                                                     <XAxis
                                                         dataKey="displayDate"
-                                                        tick={{ fontSize: 11, fontWeight: 700, fill: '#8C7654' }}
+                                                        tick={{ fontSize: 11, fontWeight: 600, fill: '#8A6A3A' }}
                                                         tickLine={false}
                                                         axisLine={false}
                                                     />
-                                                    <YAxis tick={{ fontSize: 10, fill: '#8C7654' }} tickLine={false} axisLine={false} />
+                                                    <YAxis tick={{ fontSize: 10, fill: '#8E857B' }} tickLine={false} axisLine={false} />
                                                     <Tooltip content={({ active, payload }) => {
                                                         if (active && payload && payload.length) {
                                                             const data = payload[0].payload;
                                                             return (
-                                                                <div className="rounded-2xl bg-[#FDFDFB] border border-[#E5DCCB] p-4 shadow-xl">
-                                                                    <div className="flex items-center justify-between mb-2 border-b border-[#E5DCCB]/60 pb-1.5">
-                                                                        <p className="font-sans font-semibold text-sm text-[#2C241B]">{format(parseISO(data.date), 'PPPP')}</p>
+                                                                <div className="rounded-xl bg-[#FDFCFA] border border-[#E6DFD3] p-3.5 shadow-luxury-md">
+                                                                    <div className="flex items-center justify-between mb-2 border-b border-[#E6DFD3] pb-1.5">
+                                                                        <p className="font-semibold text-xs text-[#181512]">{format(parseISO(data.date), 'PPPP')}</p>
                                                                         {data.isWeekend && (
-                                                                            <Badge className="bg-[#C5A880]/15 text-[#8C7654] border-none rounded-full ml-4 font-sans font-bold text-[9px] uppercase tracking-wider px-2 py-0.5">
+                                                                            <Badge variant="brass" className="ml-3 text-[9px] uppercase px-2 py-0.5">
                                                                                 WEEK OFF
                                                                             </Badge>
                                                                         )}
                                                                     </div>
                                                                     {!data.isWeekend && data.total > 0 && (
-                                                                        <div className="space-y-1">
+                                                                        <div className="space-y-1 text-xs">
                                                                             <div className="flex items-center justify-between gap-4">
-                                                                                <span className="text-xs font-sans font-bold text-[#C5A880] uppercase tracking-wider">New Dev</span>
-                                                                                <span className="font-sans font-semibold text-sm text-[#C5A880]">{data.new_dev}</span>
+                                                                                <span className="font-semibold text-[#B08D57] uppercase">New Dev</span>
+                                                                                <span className="font-mono font-semibold text-[#181512]">{data.new_dev}</span>
                                                                             </div>
                                                                             <div className="flex items-center justify-between gap-4">
-                                                                                <span className="text-xs font-sans font-bold text-[#8C7654] uppercase tracking-wider">Updates</span>
-                                                                                <span className="font-sans font-semibold text-sm text-[#8C7654]">{data.updates}</span>
+                                                                                <span className="font-semibold text-[#8A6A3A] uppercase">Updates</span>
+                                                                                <span className="font-mono font-semibold text-[#181512]">{data.updates}</span>
                                                                             </div>
-                                                                            <div className="pt-2 mt-2 border-t border-[#E5DCCB]/60 flex items-center justify-between gap-4">
-                                                                                <span className="text-xs font-sans font-bold text-[#2C241B] uppercase tracking-wider">Total</span>
-                                                                                <span className="font-sans font-semibold text-sm text-[#2C241B]">{data.total}</span>
+                                                                            <div className="pt-1.5 mt-1.5 border-t border-[#E6DFD3] flex items-center justify-between gap-4">
+                                                                                <span className="font-bold text-[#181512] uppercase">Total</span>
+                                                                                <span className="font-mono font-bold text-[#181512]">{data.total}</span>
                                                                             </div>
                                                                         </div>
                                                                     )}
@@ -1217,9 +1193,9 @@ const DailyStatus = () => {
                                                         }
                                                         return null;
                                                     }} />
-                                                    <Area name="TOTAL" type="monotone" dataKey="total" stroke="#2C241B" strokeWidth={2} dot={trendRange === 'week'} fillOpacity={1} fill="url(#colorTotal)" />
-                                                    <Area name="NEW DEV" type="monotone" dataKey="new_dev" stroke="#C5A880" strokeWidth={2} dot={trendRange === 'week'} fillOpacity={1} fill="url(#colorNewDev)" />
-                                                    <Area name="UPDATES" type="monotone" dataKey="updates" stroke="#8C7654" strokeWidth={2} dot={trendRange === 'week'} fillOpacity={1} fill="url(#colorUpdates)" />
+                                                    <Area name="TOTAL" type="monotone" dataKey="total" stroke="#181512" strokeWidth={2} dot={trendRange === 'week'} fillOpacity={1} fill="url(#colorTotal)" />
+                                                    <Area name="NEW DEV" type="monotone" dataKey="new_dev" stroke="#B08D57" strokeWidth={2} dot={trendRange === 'week'} fillOpacity={1} fill="url(#colorNewDev)" />
+                                                    <Area name="UPDATES" type="monotone" dataKey="updates" stroke="#8A6A3A" strokeWidth={2} dot={trendRange === 'week'} fillOpacity={1} fill="url(#colorUpdates)" />
                                                     <Legend
                                                         iconType="circle"
                                                         verticalAlign="top"
@@ -1227,10 +1203,10 @@ const DailyStatus = () => {
                                                         height={36}
                                                         wrapperStyle={{
                                                             fontSize: '11px',
-                                                            fontWeight: 'bold',
+                                                            fontWeight: '600',
                                                             textTransform: 'uppercase',
-                                                            letterSpacing: '0.05em',
-                                                            color: '#8C7654'
+                                                            letterSpacing: '0.06em',
+                                                            color: '#8A6A3A'
                                                         }}
                                                     />
                                                 </AreaChart>
@@ -1242,65 +1218,63 @@ const DailyStatus = () => {
                         )}
                     </div>
 
-
                     {!isOffDay && (
                         <>
-                            {/* New Individual Charts Section */}
                             {dayStats.total > 0 && (
-                                <div className="space-y-8">
-                                    <Card className="bg-[#FDFDFB] rounded-[2.5rem] border border-[#E5DCCB] hover:border-[#C5A880]/50 hover:shadow-xl transition-all duration-500 overflow-hidden group">
-                                        <CardHeader className="p-8 pb-4">
-                                            <CardTitle className="text-2xl font-bold text-[#2C241B]">Individual Performance</CardTitle>
-                                            <p className="text-sm font-sans text-[#8C7654] mt-1 mb-4">Cases delivered by team members as of {format(selectedDate, 'EEEE, MMMM do, yyyy')}</p>
-                                            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 border-[#E5DCCB]/60">
-                                                <span className="flex items-center gap-2 text-xs font-sans font-bold text-[#8C7654] uppercase tracking-wider">
-                                                    <div className="w-2.5 h-2.5 rounded-full bg-[#8C7654]" />
+                                <div className="space-y-6">
+                                    <Card className="luxury-card-hover overflow-hidden">
+                                        <CardHeader className="px-6 sm:px-8 pt-6 pb-3 border-b border-[#E6DFD3]">
+                                            <CardTitle className="text-xl font-semibold text-[#181512]">Individual Performance</CardTitle>
+                                            <p className="text-xs text-[#8E857B] mt-0.5 mb-2">Cases delivered by team members as of {format(selectedDate, 'EEEE, MMMM do, yyyy')}</p>
+                                            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1">
+                                                <span className="flex items-center gap-2 text-xs font-semibold text-[#8A6A3A] uppercase tracking-wider">
+                                                    <div className="w-2.5 h-2.5 rounded-full bg-[#8A6A3A]" />
                                                     {individualData.reduce((acc, curr) => acc + curr.updates, 0)} Updates
                                                 </span>
-                                                <span className="flex items-center gap-2 text-xs font-sans font-bold text-[#C5A880] uppercase tracking-wider">
-                                                    <div className="w-2.5 h-2.5 rounded-full bg-[#C5A880]" />
+                                                <span className="flex items-center gap-2 text-xs font-semibold text-[#B08D57] uppercase tracking-wider">
+                                                    <div className="w-2.5 h-2.5 rounded-full bg-[#B08D57]" />
                                                     {individualData.reduce((acc, curr) => acc + curr.new_dev, 0)} New Dev
                                                 </span>
                                             </div>
                                         </CardHeader>
-                                        <CardContent className="p-8 pt-0">
+                                        <CardContent className="p-6 sm:p-8 pt-4">
                                             {loadingTable ? (
-                                                <Skeleton className="h-96 w-full rounded-lg bg-[#E5DCCB]/20" />
+                                                <Skeleton className="h-80 w-full rounded-xl" />
                                             ) : individualData.length === 0 ? (
-                                                <div className="h-96 flex items-center justify-center text-[#A59582] font-serif italic text-lg">No individual data</div>
+                                                <div className="h-80 flex items-center justify-center text-[#8E857B] font-serif italic text-lg">No individual data</div>
                                             ) : (
-                                                <div className="w-full h-96">
+                                                <div className="w-full h-80">
                                                     <ResponsiveContainer width="100%" height="100%">
-                                                        <BarChart data={individualData} margin={{ top: 20, right: 30, left: -20, bottom: 20 }}>
-                                                            <CartesianGrid strokeDasharray="3 3" stroke="#E5DCCB" vertical={true} />
+                                                        <BarChart data={individualData} margin={{ top: 20, right: 20, left: -20, bottom: 20 }}>
+                                                            <CartesianGrid strokeDasharray="3 3" stroke="#E6DFD3" vertical={true} />
                                                             <XAxis
                                                                 dataKey="name"
-                                                                tick={{ fontSize: 11, fontWeight: 700, fill: '#8C7654' }}
+                                                                tick={{ fontSize: 11, fontWeight: 600, fill: '#8A6A3A' }}
                                                                 tickLine={false}
                                                                 axisLine={true}
                                                             />
-                                                            <YAxis tick={{ fontSize: 10, fill: '#8C7654' }} tickLine={true} axisLine={true} />
+                                                            <YAxis tick={{ fontSize: 10, fill: '#8E857B' }} tickLine={true} axisLine={true} />
                                                             <Tooltip content={({ active, payload }) => {
                                                                 if (active && payload && payload.length) {
                                                                     const data = payload[0].payload;
                                                                     return (
-                                                                        <div className="rounded-2xl bg-[#FDFDFB] border border-[#E5DCCB] p-4 shadow-xl">
-                                                                            <p className="font-sans font-semibold text-sm text-[#2C241B] mb-2">{data.fullName}</p>
-                                                                            <div className="space-y-1">
+                                                                        <div className="rounded-xl bg-[#FDFCFA] border border-[#E6DFD3] p-3.5 shadow-luxury-md">
+                                                                            <p className="font-semibold text-xs text-[#181512] mb-2">{data.fullName}</p>
+                                                                            <div className="space-y-1 text-xs">
                                                                                 {data.new_dev > 0 && (
                                                                                     <div className="flex items-center justify-between gap-4">
-                                                                                        <span className="text-xs font-sans font-bold text-[#C5A880] uppercase tracking-wider">New Dev</span>
-                                                                                        <span className="font-sans font-semibold text-sm text-[#C5A880]">{data.new_dev}</span>
+                                                                                        <span className="font-semibold text-[#B08D57] uppercase">New Dev</span>
+                                                                                        <span className="font-mono font-semibold text-[#181512]">{data.new_dev}</span>
                                                                                     </div>)}
                                                                                 {data.updates > 0 && (
                                                                                     <div className="flex items-center justify-between gap-4">
-                                                                                        <span className="text-xs font-sans font-bold text-[#8C7654] uppercase tracking-wider">Updates</span>
-                                                                                        <span className="font-sans font-semibold text-sm text-[#8C7654]">{data.updates}</span>
+                                                                                        <span className="font-semibold text-[#8A6A3A] uppercase">Updates</span>
+                                                                                        <span className="font-mono font-semibold text-[#181512]">{data.updates}</span>
                                                                                     </div>
                                                                                 )}
-                                                                                <div className="pt-2 mt-2 border-t border-[#E5DCCB]/60 flex items-center justify-between gap-4">
-                                                                                    <span className="text-xs font-sans font-bold text-[#2C241B] uppercase tracking-wider">Total Cases</span>
-                                                                                    <span className="font-sans font-semibold text-sm text-[#2C241B]">{data.total}</span>
+                                                                                <div className="pt-1.5 mt-1.5 border-t border-[#E6DFD3] flex items-center justify-between gap-4">
+                                                                                    <span className="font-bold text-[#181512] uppercase">Total Cases</span>
+                                                                                    <span className="font-mono font-bold text-[#181512]">{data.total}</span>
                                                                                 </div>
                                                                             </div>
                                                                         </div>
@@ -1322,8 +1296,8 @@ const DailyStatus = () => {
                                                                 };
                                                                 return (
                                                                     <>
-                                                                        <Bar name="NEW DEV" dataKey="new_dev" stackId="a" fill="#C5A880" shape={renderRoundedBar} maxBarSize={48} />
-                                                                        <Bar name="UPDATES" dataKey="updates" stackId="a" fill="#8C7654" shape={renderRoundedBar} maxBarSize={48} />
+                                                                        <Bar name="NEW DEV" dataKey="new_dev" stackId="a" fill="#B08D57" shape={renderRoundedBar} maxBarSize={44} />
+                                                                        <Bar name="UPDATES" dataKey="updates" stackId="a" fill="#8A6A3A" shape={renderRoundedBar} maxBarSize={44} />
                                                                     </>
                                                                 );
                                                             })()}
@@ -1334,26 +1308,26 @@ const DailyStatus = () => {
                                         </CardContent>
                                     </Card>
 
-                                    <div className="grid gap-8 lg:grid-cols-2">
-                                        <Card className="bg-[#FDFDFB] rounded-[2.5rem] border border-[#E5DCCB] hover:border-[#C5A880]/50 hover:shadow-xl transition-all duration-500 overflow-hidden group">
-                                            <CardHeader className="p-8 pb-4 text-center">
-                                                <CardTitle className="text-2xl font-bold text-[#2C241B]">Team Status Mix</CardTitle>
-                                                <p className="text-sm font-sans text-[#8C7654] mt-1">Ratio of New Dev vs Updates</p>
+                                    <div className="grid gap-6 lg:grid-cols-2">
+                                        <Card className="luxury-card-hover overflow-hidden">
+                                            <CardHeader className="px-6 sm:px-8 pt-6 pb-3 text-center border-b border-[#E6DFD3]">
+                                                <CardTitle className="text-xl font-semibold text-[#181512]">Team Status Mix</CardTitle>
+                                                <p className="text-xs text-[#8E857B] mt-0.5">Ratio of New Dev vs Updates</p>
                                             </CardHeader>
-                                            <CardContent className="flex flex-col items-center justify-center p-8 pt-0">
+                                            <CardContent className="flex flex-col items-center justify-center p-6 pt-4">
                                                 {dayStats.total === 0 ? (
-                                                    <div className="h-72 flex items-center justify-center text-[#A59582] font-serif italic text-sm">No distribution data</div>
+                                                    <div className="h-64 flex items-center justify-center text-[#8E857B] font-serif italic text-sm">No distribution data</div>
                                                 ) : (
                                                     <>
-                                                        <div className="w-full h-72">
+                                                        <div className="w-full h-64">
                                                             <ResponsiveContainer width="100%" height="100%">
                                                                 <PieChart>
                                                                     <Pie
                                                                         data={distributionData}
                                                                         cx="50%"
                                                                         cy="50%"
-                                                                        innerRadius={70}
-                                                                        outerRadius={95}
+                                                                        innerRadius={64}
+                                                                        outerRadius={90}
                                                                         paddingAngle={2}
                                                                         dataKey="value"
                                                                     >
@@ -1365,11 +1339,11 @@ const DailyStatus = () => {
                                                                         if (active && payload && payload.length) {
                                                                             const data = payload[0].payload;
                                                                             return (
-                                                                                <div className="rounded-2xl bg-[#FDFDFB] border border-[#E5DCCB] p-4 shadow-xl">
-                                                                                    <div className="flex items-center gap-3">
+                                                                                <div className="rounded-xl bg-[#FDFCFA] border border-[#E6DFD3] px-3.5 py-2.5 shadow-luxury-md">
+                                                                                    <div className="flex items-center gap-2.5 text-xs">
                                                                                         <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: data.color }} />
-                                                                                        <span className="text-xs font-sans font-bold uppercase tracking-wider" style={{ color: data.color }}>{data.name}  </span>
-                                                                                        <span className="font-sans font-semibold text-sm" style={{ color: data.color }}>{data.value}</span>
+                                                                                        <span className="font-bold uppercase tracking-wider" style={{ color: data.color }}>{data.name}</span>
+                                                                                        <span className="font-mono font-semibold text-[#181512]">{data.value}</span>
                                                                                     </div>
                                                                                 </div>
                                                                             );
@@ -1379,15 +1353,15 @@ const DailyStatus = () => {
                                                                 </PieChart>
                                                             </ResponsiveContainer>
                                                         </div>
-                                                        <div className="flex flex-wrap justify-center gap-6 mt-6">
+                                                        <div className="flex flex-wrap justify-center gap-4 mt-4">
                                                             {distributionData.map((item, i) => (
-                                                                <div key={i} className="flex flex-col items-center px-8 py-4 rounded-[2rem] min-w-[140px] ">
-                                                                    <div className="flex items-center gap-2 mb-2">
-                                                                        <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: item.color }} />
-                                                                        <span className="text-xs font-sans font-bold uppercase tracking-wider" style={{ color: item.color }}>{item.name}</span>
+                                                                <div key={i} className="flex flex-col items-center px-6 py-3 rounded-2xl border border-[#E6DFD3] bg-[#F5F2EB]/60 min-w-[130px]">
+                                                                    <div className="flex items-center gap-2 mb-1">
+                                                                        <div className="w-2 h-2 rounded-full" style={{ backgroundColor: item.color }} />
+                                                                        <span className="text-[10px] font-bold uppercase tracking-wider" style={{ color: item.color }}>{item.name}</span>
                                                                     </div>
-                                                                    <span className="text-2xl font-sans font-semibold tracking-tight" style={{ color: item.color }}>{Math.round((item.value / dayStats.total) * 100)}%</span>
-                                                                    <span className="text-xs font-sans font-bold text-[#8C7654]" style={{ color: item.color }}>{item.value} {item.value === 1 ? 'case' : 'cases'}</span>
+                                                                    <span className="text-2xl font-mono font-semibold" style={{ color: item.color }}>{Math.round((item.value / dayStats.total) * 100)}%</span>
+                                                                    <span className="text-[11px] font-medium text-[#575049]">{item.value} {item.value === 1 ? 'case' : 'cases'}</span>
                                                                 </div>
                                                             ))}
                                                         </div>
@@ -1396,25 +1370,25 @@ const DailyStatus = () => {
                                             </CardContent>
                                         </Card>
 
-                                        <Card className="bg-[#FDFDFB] rounded-[2.5rem] border border-[#E5DCCB] hover:border-[#C5A880]/50 hover:shadow-xl transition-all duration-500 overflow-hidden group">
-                                            <CardHeader className="p-8 pb-4 text-center">
-                                                <CardTitle className="text-2xl font-bold text-[#2C241B]">Contribution Share</CardTitle>
-                                                <p className="text-sm font-sans text-[#8C7654] mt-1">Output share per team member</p>
+                                        <Card className="luxury-card-hover overflow-hidden">
+                                            <CardHeader className="px-6 sm:px-8 pt-6 pb-3 text-center border-b border-[#E6DFD3]">
+                                                <CardTitle className="text-xl font-semibold text-[#181512]">Contribution Share</CardTitle>
+                                                <p className="text-xs text-[#8E857B] mt-0.5">Output share per team member</p>
                                             </CardHeader>
-                                            <CardContent className="flex flex-col items-center justify-center p-8 pt-0">
+                                            <CardContent className="flex flex-col items-center justify-center p-6 pt-4">
                                                 {memberContributionData.length === 0 ? (
-                                                    <div className="h-72 flex items-center justify-center text-[#A59582] font-serif italic text-sm">No contribution data</div>
+                                                    <div className="h-64 flex items-center justify-center text-[#8E857B] font-serif italic text-sm">No contribution data</div>
                                                 ) : (
                                                     <>
-                                                        <div className="w-full h-72">
+                                                        <div className="w-full h-64">
                                                             <ResponsiveContainer width="100%" height="100%">
                                                                 <PieChart>
                                                                     <Pie
                                                                         data={memberContributionData}
                                                                         cx="50%"
                                                                         cy="50%"
-                                                                        innerRadius={70}
-                                                                        outerRadius={95}
+                                                                        innerRadius={64}
+                                                                        outerRadius={90}
                                                                         paddingAngle={2}
                                                                         dataKey="value"
                                                                     >
@@ -1427,11 +1401,11 @@ const DailyStatus = () => {
                                                                             const data = payload[0].payload;
                                                                             const color = payload[0].color || payload[0].payload.fill;
                                                                             return (
-                                                                                <div className="rounded-2xl bg-[#FDFDFB] border border-[#E5DCCB] p-4 shadow-xl">
-                                                                                    <div className="flex items-center gap-2">
+                                                                                <div className="rounded-xl bg-[#FDFCFA] border border-[#E6DFD3] px-3.5 py-2.5 shadow-luxury-md">
+                                                                                    <div className="flex items-center gap-2 text-xs">
                                                                                         <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: color }} />
-                                                                                        <span className="font-sans font-semibold text-sm" style={{ color: color }}>{data.fullName}</span>
-                                                                                        <span className="font-sans font-semibold text-sm ml-2" style={{ color: color }}>{data.value}</span>
+                                                                                        <span className="font-semibold text-[#181512]">{data.fullName}</span>
+                                                                                        <span className="font-mono font-semibold ml-1" style={{ color }}>{data.value}</span>
                                                                                     </div>
                                                                                 </div>
                                                                             );
@@ -1441,12 +1415,12 @@ const DailyStatus = () => {
                                                                 </PieChart>
                                                             </ResponsiveContainer>
                                                         </div>
-                                                        <div className="flex flex-wrap justify-center gap-3 mt-8 max-w-2xl mx-auto">
+                                                        <div className="flex flex-wrap justify-center gap-2.5 mt-4 max-w-xl mx-auto">
                                                             {memberContributionData.map((item, i) => (
-                                                                <div key={i} className="flex items-center gap-1.5 px-4 py-2 rounded-full">
-                                                                    <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: CHART_COLORS[i % CHART_COLORS.length] }} />
-                                                                    <span className="text-[10px] font-sans font-bold uppercase tracking-wider" style={{ color: CHART_COLORS[i % CHART_COLORS.length] }}>{item.name}</span>
-                                                                    <span className="text-xs font-sans font-semibold" style={{ color: CHART_COLORS[i % CHART_COLORS.length] }}>{Math.round((item.value / dayStats.total) * 100)}%</span>
+                                                                <div key={i} className="flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#E6DFD3] bg-[#F5F2EB]/60">
+                                                                    <div className="w-2 h-2 rounded-full" style={{ backgroundColor: CHART_COLORS[i % CHART_COLORS.length] }} />
+                                                                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#181512]">{item.name}</span>
+                                                                    <span className="text-[11px] font-mono font-semibold" style={{ color: CHART_COLORS[i % CHART_COLORS.length] }}>{Math.round((item.value / dayStats.total) * 100)}%</span>
                                                                 </div>
                                                             ))}
                                                         </div>
@@ -1458,42 +1432,42 @@ const DailyStatus = () => {
                                 </div>
                             )}
 
-                            {/* Premium Form - Ivory & Gold Royale Box */}
-                            <Card data-export-hide className="bg-[#FDFDFB] rounded-[2.5rem] border border-[#E5DCCB] hover:border-[#C5A880]/50 transition-all duration-500 overflow-hidden shadow-xl relative">
-                                <CardHeader className="p-10 pb-4">
-                                    <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
+                            {/* Report Input Form */}
+                            <Card data-export-hide className="luxury-card overflow-hidden">
+                                <CardHeader className="px-6 sm:px-8 pt-7 pb-5 border-b border-[#E6DFD3]">
+                                    <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
                                         <div className="space-y-2">
-                                            <Badge className="bg-[#C5A880]/10 text-[#8C7654] border border-[#E5DCCB] rounded-full px-4 py-1.5 uppercase tracking-[0.2em] text-[9px] font-sans font-bold">
+                                            <Badge variant="brass" className="px-3 py-0.5 uppercase tracking-[0.18em] text-[10px]">
                                                 Log Cases
                                             </Badge>
-                                            <CardTitle className="text-3xl  font-bold text-[#2C241B]">
+                                            <CardTitle className="text-2xl font-semibold text-[#181512]">
                                                 {selectedUserId === user?.id ? (userEntry ? 'Refine Your Day' : 'Report Activities') : `Syncing for ${allProfiles.find(p => p.id === selectedUserId)?.full_name || 'Team member'}`}
                                             </CardTitle>
-                                            <p className="text-sm font-sans  text-[#8C7654]">Capture your metrics for {format(selectedDate, 'PPP')}</p>
+                                            <p className="text-xs text-[#8E857B]">Capture your metrics for {format(selectedDate, 'PPP')}</p>
                                         </div>
                                         {(isOwner || isManager) && (
-                                            <div className="w-full md:w-80 space-y-2">
+                                            <div className="w-full md:w-72">
                                                 <Label className={labelClasses}>Switch User Identity</Label>
                                                 <DropdownMenu modal={false}>
                                                     <DropdownMenuTrigger asChild>
-                                                        <Button className="w-full h-12 rounded-xl border border-[#E3DAC9] bg-white/40  focus:ring-0 outline-none px-4 text-sm font-sans text-[#2C241B] transition-all focus:border-[#C5A880] flex items-center justify-between">
+                                                        <Button variant="outline" className="w-full h-11 rounded-xl px-4 text-sm font-medium flex items-center justify-between">
                                                             <span className="truncate">
                                                                 {allProfiles.find(p => p.id === selectedUserId)?.full_name || 'Select user'}
                                                             </span>
-                                                            <span className="w-1.5 h-1.5 rounded-full bg-[#C5A880] ml-2 inline-block shrink-0" />
+                                                            <span className="w-1.5 h-1.5 rounded-full bg-[#B08D57] ml-2 shrink-0" />
                                                         </Button>
                                                     </DropdownMenuTrigger>
-                                                    <DropdownMenuContent className="bg-[#FDFDFB] border border-[#E5DCCB] rounded-xl shadow-xl p-1 max-h-[300px] overflow-y-auto custom-scrollbar w-80">
+                                                    <DropdownMenuContent className="rounded-2xl p-1.5 max-h-[280px] overflow-y-auto custom-scrollbar w-72">
                                                         {allProfiles
                                                             .filter((p) => !EXCLUDED_EMAILS.includes(p.email?.toLowerCase() || ''))
                                                             .map((p) => (
                                                                 <DropdownMenuItem
                                                                     key={p.id}
                                                                     onClick={() => setSelectedUserId(p.id)}
-                                                                    className="cursor-pointer rounded-lg text-xs font-sans font-bold text-[#2C241B] focus:bg-[#C5A880]/10 focus:text-[#2C241B] m-0.5 flex items-center justify-between"
+                                                                    className="cursor-pointer rounded-xl text-xs font-semibold flex items-center justify-between"
                                                                 >
                                                                     <span>{p.full_name || 'Unnamed User'} {p.id === user?.id ? '(You)' : ''}</span>
-                                                                    {selectedUserId === p.id && <span className="w-1 h-1 rounded-full bg-[#C5A880]" />}
+                                                                    {selectedUserId === p.id && <span className="w-1.5 h-1.5 rounded-full bg-[#B08D57]" />}
                                                                 </DropdownMenuItem>
                                                             ))}
                                                     </DropdownMenuContent>
@@ -1502,42 +1476,34 @@ const DailyStatus = () => {
                                         )}
                                     </div>
                                 </CardHeader>
-                                <CardContent className="p-10 pt-4 space-y-10">
-                                    <div className="grid md:grid-cols-2 gap-10">
-                                        <div className="space-y-6">
-                                            <div>
-                                                <Label className={labelClasses}>New Development References</Label>
-                                                <div className="space-y-4">
-                                                    <Textarea
-                                                        placeholder="e.g. 121004, 121005"
-                                                        value={newDevText}
-                                                        onChange={e => setNewDevText(e.target.value)}
-                                                        className="pl-4 pr-4 py-3 rounded-xl border border-[#E3DAC9] bg-white/40 focus-visible:ring-0 focus-visible:border-2 focus-visible:border-[#C5A880] font-sans text-sm text-[#2C241B] placeholder:text-[#A59582]/30 leading-relaxed resize-none transition-all min-h-[120px]"
-                                                    />
-                                                </div>
-                                            </div>
+                                <CardContent className="p-6 sm:p-8 space-y-6">
+                                    <div className="grid md:grid-cols-2 gap-6">
+                                        <div>
+                                            <Label className={labelClasses}>New Development References</Label>
+                                            <Textarea
+                                                placeholder="e.g. 121004, 121005"
+                                                value={newDevText}
+                                                onChange={e => setNewDevText(e.target.value)}
+                                                className="luxury-input rounded-xl p-4 min-h-[120px] font-mono text-sm"
+                                            />
                                         </div>
 
-                                        <div className="space-y-6">
-                                            <div>
-                                                <Label className={labelClasses}>Update & Maintenance References</Label>
-                                                <div className="space-y-4">
-                                                    <Textarea
-                                                        placeholder="e.g. 121004, 121005"
-                                                        value={updateText}
-                                                        onChange={e => setUpdateText(e.target.value)}
-                                                        className="pl-4 pr-4 py-3 rounded-xl border border-[#E3DAC9] bg-white/40 focus-visible:ring-0 focus-visible:border-2 focus-visible:border-[#C5A880] font-sans text-sm text-[#2C241B] placeholder:text-[#A59582]/30 leading-relaxed resize-none transition-all min-h-[120px]"
-                                                    />
-                                                </div>
-                                            </div>
+                                        <div>
+                                            <Label className={labelClasses}>Update &amp; Maintenance References</Label>
+                                            <Textarea
+                                                placeholder="e.g. 121004, 121005"
+                                                value={updateText}
+                                                onChange={e => setUpdateText(e.target.value)}
+                                                className="luxury-input rounded-xl p-4 min-h-[120px] font-mono text-sm"
+                                            />
                                         </div>
                                     </div>
 
-                                    <div className="pt-6 border-t border-[#E5DCCB]/60">
+                                    <div className="pt-4 border-t border-[#E6DFD3]">
                                         <Button
                                             onClick={handleSave}
                                             disabled={saving}
-                                            className="rounded-full px-12 h-12 text-xs font-sans font-bold uppercase tracking-widest bg-[#2C241B] hover:bg-[#38322D] text-[#EFEAE2] shadow-md transition-all hover:scale-105 active:scale-95"
+                                            className="rounded-xl px-8 h-11 text-xs font-semibold uppercase tracking-[0.16em] luxury-btn-primary"
                                         >
                                             {saving ? 'Syncing...' : userEntry ? 'Sync Changes' : 'Publish Report'}
                                         </Button>
@@ -1546,46 +1512,41 @@ const DailyStatus = () => {
                             </Card>
 
                             {/* Report Summary Table */}
-                            <Card className="bg-[#FDFDFB] rounded-[2.5rem] border border-[#E5DCCB] hover:border-[#C5A880]/50 hover:shadow-xl transition-all duration-500 overflow-hidden shadow-2xl">
-                                <CardHeader className="p-10 pb-4">
+                            <Card className="luxury-card overflow-hidden">
+                                <CardHeader className="px-6 sm:px-8 pt-6 pb-4 border-b border-[#E6DFD3]">
                                     <div className="flex items-center justify-between gap-4">
-                                        <div className="space-y-1">
-                                            <CardTitle className="text-3xl font-bold text-[#2C241B]">Performance Summary</CardTitle>
-                                            <p className="text-sm font-sans  text-[#8C7654]">{format(selectedDate, 'EEEE, MMMM do, yyyy')}</p>
+                                        <div>
+                                            <CardTitle className="text-2xl font-semibold text-[#181512]">Performance Summary</CardTitle>
+                                            <p className="text-xs text-[#8E857B] mt-0.5">{format(selectedDate, 'EEEE, MMMM do, yyyy')}</p>
                                         </div>
                                         {dayStats.total > 0 && (
-                                            <div className="hidden md:flex flex-col items-end">
-                                                <Badge className="bg-[#C5A880]/15 text-[#8C7654] border-none rounded-full px-6 py-2 text-sm font-sans font-semibold">
-                                                    {dayStats.total} {dayStats.total === 1 ? 'CASE' : 'CASES'}
-                                                </Badge>
-                                            </div>
+                                            <Badge variant="brass" className="px-4 py-1.5 text-xs font-mono font-semibold">
+                                                {dayStats.total} {dayStats.total === 1 ? 'CASE' : 'CASES'}
+                                            </Badge>
                                         )}
                                     </div>
                                 </CardHeader>
-                                <CardContent className="p-10 pt-4">
+                                <CardContent className="p-6 sm:p-8">
                                     {loadingTable || loadingProfiles ? (
-                                        <div className="space-y-6">
-                                            {[...Array(3)].map((_, i) => <Skeleton key={i} className="h-32 w-full rounded-2xl bg-[#E5DCCB]/20 animate-pulse" />)}
+                                        <div className="space-y-4">
+                                            {[...Array(3)].map((_, i) => <Skeleton key={i} className="h-24 w-full rounded-xl" />)}
                                         </div>
                                     ) : (separatedStatuses.active.length === 0 && unreportedUsers.length === 0) ? (
-                                        <div className="text-center py-24 bg-[#FAF9F5] border border-dashed border-[#E5DCCB] rounded-[2.5rem]">
-                                            <GiAvoidance className="w-16 h-16 mx-auto mb-6 text-[#A59582]/30" />
-                                            <h3 className="text-xl font-sans font-bold text-[#2C241B]">No data synchronized yet</h3>
-                                            <p className="text-sm font-sans text-[#8C7654] mt-2">Be the first to report your cases for today!</p>
+                                        <div className="text-center py-20 bg-[#F5F2EB]/60 border border-dashed border-[#E6DFD3] rounded-2xl">
+                                            <GiAvoidance className="w-12 h-12 mx-auto mb-4 text-[#8E857B]/50" />
+                                            <h3 className="text-lg font-semibold text-[#181512]">No data synchronized yet</h3>
+                                            <p className="text-xs text-[#8E857B] mt-1">Be the first to report your cases for today!</p>
                                         </div>
                                     ) : (
-                                        <div className="overflow-x-auto">
+                                        <div className="overflow-x-auto rounded-xl border border-[#E6DFD3]">
                                             <Table>
                                                 <TableHeader>
-                                                    <TableRow className="border-none bg-[#C5A880]/10">
-                                                        <TableHead className="text-[#8C7654] font-sans font-bold uppercase tracking-[0.2em] text-[10px] h-14 rounded-l-xl pl-8">Reporter</TableHead>
-                                                        <TableHead className="text-[#8C7654] font-sans font-bold uppercase tracking-[0.2em] text-[10px] h-14">New Development</TableHead>
-                                                        <TableHead className="text-[#8C7654] font-sans font-bold uppercase tracking-[0.2em] text-[10px] h-14">Updates & Maintenance</TableHead>
-                                                        <TableHead className={cn(
-                                                            "text-right text-[#8C7654] font-sans font-bold uppercase tracking-[0.2em] text-[10px] h-14",
-                                                            !isSuperUser && "rounded-r-xl pr-8"
-                                                        )}>Metrics</TableHead>
-                                                        {isSuperUser && <TableHead className="w-16 h-14 rounded-r-xl pr-8"></TableHead>}
+                                                    <TableRow>
+                                                        <TableHead className="pl-6">Reporter</TableHead>
+                                                        <TableHead>New Development</TableHead>
+                                                        <TableHead>Updates &amp; Maintenance</TableHead>
+                                                        <TableHead className={cn("text-right", !isSuperUser && "pr-6")}>Metrics</TableHead>
+                                                        {isSuperUser && <TableHead className="w-14 pr-6"></TableHead>}
                                                     </TableRow>
                                                 </TableHeader>
                                                 <TableBody>
@@ -1594,81 +1555,78 @@ const DailyStatus = () => {
                                                         const updates = (status.updates || []).filter(l => l.trim());
                                                         const total = newDev.filter(isValidCase).length + updates.filter(isValidCase).length;
                                                         return (
-                                                            <TableRow
-                                                                key={status.id}
-                                                                className="border-[#E5DCCB]/60 hover:bg-[#FAF9F5] transition-colors group/row"
-                                                            >
-                                                                <TableCell className="py-6 align-top pl-8">
+                                                            <TableRow key={status.id} className="group/row">
+                                                                <TableCell className="py-5 align-top pl-6">
                                                                     <div className="flex flex-col gap-1">
-                                                                        <span className="font-sans font-bold text-[#2C241B] text-base">
+                                                                        <span className="font-semibold text-[#181512] text-sm">
                                                                             {status.profiles?.full_name || 'Anonymous User'}
                                                                         </span>
-                                                                        <span className="text-[9px] font-sans font-bold text-[#A59582] uppercase tracking-widest">
+                                                                        <span className="text-[10px] font-mono text-[#8E857B] uppercase">
                                                                             X{status.user_id.split("-")[0]}
                                                                         </span>
                                                                         {status.user_id === user?.id && (
-                                                                            <Badge className="w-fit bg-[#C5A880]/15 text-[#8C7654] border-none rounded-full px-2 py-0.5 text-[8px] font-sans font-bold uppercase tracking-wider">
+                                                                            <Badge variant="brass" className="w-fit px-2 py-0 text-[9px] uppercase">
                                                                                 YOU
                                                                             </Badge>
                                                                         )}
                                                                     </div>
                                                                 </TableCell>
-                                                                <TableCell className="py-6 align-top">
+                                                                <TableCell className="py-5 align-top">
                                                                     <div className="space-y-1.5">
                                                                         {newDev.length > 0 ? newDev.map((l, i) => (
                                                                             l.toLowerCase().startsWith('http') ? (
                                                                                 <a key={i} href={l} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 group/link w-fit">
-                                                                                    <div className="w-1.5 h-1.5 rounded-full bg-[#C5A880] opacity-60 group-hover/link:opacity-100 transition-opacity" />
-                                                                                    <span className="text-sm font-sans font-medium text-[#C5A880] hover:underline underline-offset-2">
+                                                                                    <div className="w-1.5 h-1.5 rounded-full bg-[#B08D57]" />
+                                                                                    <span className="text-xs font-mono font-medium text-[#8A6A3A] hover:underline underline-offset-2">
                                                                                         {l.split('/browse/').pop()}
                                                                                     </span>
                                                                                 </a>
                                                                             ) : (
                                                                                 <div key={i} className="flex items-center gap-2">
-                                                                                    <div className="w-1.5 h-1.5 rounded-full bg-[#A59582]/40" />
-                                                                                    <span className="text-sm font-sans font-medium text-[#8C7654] italic">{l}</span>
+                                                                                    <div className="w-1.5 h-1.5 rounded-full bg-[#8E857B]/50" />
+                                                                                    <span className="text-xs text-[#575049] italic">{l}</span>
                                                                                 </div>
                                                                             )
-                                                                        )) : <span className="text-xs font-sans font-bold text-[#A59582]/30 uppercase tracking-wider">— No cases</span>}
+                                                                        )) : <span className="text-xs text-[#8E857B]/50">— No cases</span>}
                                                                     </div>
                                                                 </TableCell>
-                                                                <TableCell className="py-6 align-top">
+                                                                <TableCell className="py-5 align-top">
                                                                     <div className="space-y-1.5">
                                                                         {updates.length > 0 ? updates.map((l, i) => (
                                                                             l.toLowerCase().startsWith('http') ? (
                                                                                 <a key={i} href={l} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 group/link w-fit">
-                                                                                    <div className="w-1.5 h-1.5 rounded-full bg-[#8C7654] opacity-60 group-hover/link:opacity-100 transition-opacity" />
-                                                                                    <span className="text-sm font-sans font-medium text-[#8C7654] hover:underline underline-offset-2">
+                                                                                    <div className="w-1.5 h-1.5 rounded-full bg-[#8A6A3A]" />
+                                                                                    <span className="text-xs font-mono font-medium text-[#575049] hover:text-[#181512] hover:underline underline-offset-2">
                                                                                         {l.split('/browse/').pop()}
                                                                                     </span>
                                                                                 </a>
                                                                             ) : (
                                                                                 <div key={i} className="flex items-center gap-2">
-                                                                                    <div className="w-1.5 h-1.5 rounded-full bg-[#A59582]/40" />
-                                                                                    <span className="text-sm font-sans font-medium text-[#8C7654] italic">{l}</span>
+                                                                                    <div className="w-1.5 h-1.5 rounded-full bg-[#8E857B]/50" />
+                                                                                    <span className="text-xs text-[#575049] italic">{l}</span>
                                                                                 </div>
                                                                             )
-                                                                        )) : <span className="text-xs font-sans font-bold text-[#A59582]/30 uppercase tracking-wider">— No cases</span>}
+                                                                        )) : <span className="text-xs text-[#8E857B]/50">— No cases</span>}
                                                                     </div>
                                                                 </TableCell>
-                                                                <TableCell className="py-6 text-right align-top pr-8">
+                                                                <TableCell className="py-5 text-right align-top pr-6">
                                                                     <div className="flex flex-col items-end gap-1">
-                                                                        <Badge className="bg-[#C5A880]/15 text-[#8C7654] border-none rounded-md px-3 py-1 text-sm font-sans font-semibold">
+                                                                        <Badge variant="brass" className="px-2.5 py-0.5 font-mono text-xs font-semibold">
                                                                             {total}
                                                                         </Badge>
                                                                         {total > 0 && (
-                                                                            <div className="text-[9px] font-sans font-bold text-[#A59582] uppercase mt-1">
-                                                                                {newDev.filter(isValidCase).length}N • {updates.filter(isValidCase).length}U
+                                                                            <div className="text-[10px] font-mono text-[#8E857B] uppercase mt-0.5">
+                                                                                {newDev.filter(isValidCase).length}N &bull; {updates.filter(isValidCase).length}U
                                                                             </div>
                                                                         )}
                                                                     </div>
                                                                 </TableCell>
                                                                 {isSuperUser && (
-                                                                    <TableCell className="py-6 align-top pr-8">
+                                                                    <TableCell className="py-5 align-top pr-6">
                                                                         <Button
                                                                             variant="ghost"
                                                                             size="icon"
-                                                                            className="rounded-full h-8 w-8 text-[#8C2B2B]/60 hover:text-[#8C2B2B] hover:bg-[#8C2B2B]/10 opacity-0 group-hover/row:opacity-100 transition-all"
+                                                                            className="rounded-full h-8 w-8 text-[#B53636] hover:bg-[#FDF0F0] opacity-0 group-hover/row:opacity-100 transition-all"
                                                                             onClick={() => handleDeleteStatus(status.id)}
                                                                         >
                                                                             <Trash2 className="w-3.5 h-3.5" />
@@ -1680,49 +1638,40 @@ const DailyStatus = () => {
                                                     })}
 
                                                     {unreportedUsers.map((unreportedUser) => (
-                                                        <TableRow
-                                                            key={`unreported-${unreportedUser.id}`}
-                                                            className="border-[#E5DCCB]/60 hover:bg-[#FAF9F5] transition-colors group/row"
-                                                        >
-                                                            <TableCell className="py-6 align-top pl-8">
+                                                        <TableRow key={`unreported-${unreportedUser.id}`} className="group/row">
+                                                            <TableCell className="py-5 align-top pl-6">
                                                                 <div className="flex flex-col gap-1">
-                                                                    <span className="font-sans font-bold text-[#2C241B] text-base">
+                                                                    <span className="font-semibold text-[#181512] text-sm">
                                                                         {unreportedUser.full_name || 'Anonymous User'}
                                                                     </span>
-                                                                    <span className="text-[9px] font-sans font-bold text-[#A59582] uppercase tracking-widest">
+                                                                    <span className="text-[10px] font-mono text-[#8E857B] uppercase">
                                                                         X{unreportedUser.id.split("-")[0]}
                                                                     </span>
                                                                     {unreportedUser.id === user?.id && (
-                                                                        <Badge className="w-fit bg-[#C5A880]/15 text-[#8C7654] border-none rounded-full px-2 py-0.5 text-[8px] font-sans font-bold uppercase tracking-wider">
+                                                                        <Badge variant="brass" className="w-fit px-2 py-0 text-[9px] uppercase">
                                                                             YOU
                                                                         </Badge>
                                                                     )}
                                                                 </div>
                                                             </TableCell>
-                                                            <TableCell className="py-6 align-top">
-                                                                <div className="space-y-1.5">
-                                                                    <div className="flex items-center gap-2">
-                                                                        <div className="w-1.5 h-1.5 rounded-full bg-[#8C2B2B]/40" />
-                                                                        <span className="text-xs font-sans font-medium text-[#8C2B2B] uppercase">Unreported</span>
-                                                                    </div>
+                                                            <TableCell className="py-5 align-top">
+                                                                <div className="flex items-center gap-2">
+                                                                    <div className="w-1.5 h-1.5 rounded-full bg-[#B53636]/60" />
+                                                                    <span className="text-xs font-semibold text-[#B53636] uppercase">Unreported</span>
                                                                 </div>
                                                             </TableCell>
-                                                            <TableCell className="py-6 align-top">
-                                                                <div className="space-y-1.5">
-                                                                    <div className="flex items-center gap-2">
-                                                                        <div className="w-1.5 h-1.5 rounded-full bg-[#8C2B2B]/40" />
-                                                                        <span className="text-xs font-sans font-medium text-[#8C2B2B] uppercase">Unreported</span>
-                                                                    </div>
+                                                            <TableCell className="py-5 align-top">
+                                                                <div className="flex items-center gap-2">
+                                                                    <div className="w-1.5 h-1.5 rounded-full bg-[#B53636]/60" />
+                                                                    <span className="text-xs font-semibold text-[#B53636] uppercase">Unreported</span>
                                                                 </div>
                                                             </TableCell>
-                                                            <TableCell className="py-6 text-right align-top pr-8">
-                                                                <div className="flex flex-col items-end gap-1">
-                                                                    <Badge className="bg-[#C5A880]/15 text-[#8C7654] border-none rounded-md px-2 py-2 text-xs font-sans font-semibold">
-                                                                        NA
-                                                                    </Badge>
-                                                                </div>
+                                                            <TableCell className="py-5 text-right align-top pr-6">
+                                                                <Badge variant="outline" className="px-2.5 py-0.5 text-xs font-mono">
+                                                                    NA
+                                                                </Badge>
                                                             </TableCell>
-                                                            {isSuperUser && <TableCell className="py-6 align-top pr-8" />}
+                                                            {isSuperUser && <TableCell className="py-5 align-top pr-6" />}
                                                         </TableRow>
                                                     ))}
                                                 </TableBody>
@@ -1734,32 +1683,32 @@ const DailyStatus = () => {
 
                             {/* Personnel Absence Protocol Section */}
                             {separatedStatuses.onLeave.length > 0 && (
-                                <Card className="bg-[#FDFDFB] rounded-[2.5rem] border border-[#E5DCCB] hover:border-[#C5A880]/50 hover:shadow-xl transition-all duration-500 overflow-hidden shadow-2xl">
-                                    <CardHeader className="p-10 pb-4 flex flex-row items-center justify-between">
-                                        <div className="space-y-1">
-                                            <CardTitle className="text-2xl font-inter font-bold text-[#2C241B]">Personnel Absence Protocol</CardTitle>
-                                            <p className="text-sm font-inter  text-[#8C7654]">Team members on leave as of {format(selectedDate, 'EEEE, MMMM do, yyyy')}</p>
+                                <Card className="luxury-card overflow-hidden">
+                                    <CardHeader className="px-6 sm:px-8 pt-6 pb-4 border-b border-[#E6DFD3] flex flex-row items-center justify-between">
+                                        <div>
+                                            <CardTitle className="text-xl font-semibold text-[#181512]">Personnel Absence Protocol</CardTitle>
+                                            <p className="text-xs text-[#8E857B] mt-0.5">Team members on leave as of {format(selectedDate, 'EEEE, MMMM do, yyyy')}</p>
                                         </div>
-                                        <Badge className="bg-[#C5A880]/15 text-[#8C7654] border-none rounded-full px-4 py-1.5 text-[9px] font-sans font-bold uppercase tracking-widest">
+                                        <Badge variant="brass" className="px-3.5 py-1 text-[10px] uppercase tracking-widest">
                                             {separatedStatuses.onLeave.length} PERSONNEL
                                         </Badge>
                                     </CardHeader>
-                                    <CardContent className="p-10 pt-4">
-                                        <div className="flex flex-wrap gap-6">
+                                    <CardContent className="p-6 sm:p-8">
+                                        <div className="flex flex-wrap gap-4">
                                             {separatedStatuses.onLeave.map((status) => (
                                                 <div
                                                     key={status.id}
-                                                    className="group relative bg-[#FAF9F5] rounded-3xl p-6 hover:bg-[#C5A880]/10  border border-[#E5DCCB]/50 transition-all duration-300"
+                                                    className="bg-[#F5F2EB]/80 rounded-2xl p-5 border border-[#E6DFD3] hover:border-[#B08D57]/50 transition-all"
                                                 >
                                                     <div className="flex flex-col">
-                                                        <span className="font-inter font-semibold text-[#8C7654] text-lg">
+                                                        <span className="font-semibold text-[#181512] text-sm">
                                                             {status.profiles?.full_name || 'Anonymous User'}
                                                         </span>
-                                                        <div className="flex items-center gap-2">
-                                                            <Badge className="text-xs w-fit bg-[#C5A880]/15 text-[#8C7654] border-none rounded-md px-3 py-1 text-[8px] font-sans font-bold uppercase tracking-widest mt-2">
+                                                        <div className="flex items-center gap-2 mt-2">
+                                                            <Badge variant="outline" className="font-mono text-[10px] uppercase">
                                                                 X{status.user_id.split("-")[0]}
                                                             </Badge>
-                                                            <Badge className="text-xs w-fit bg-[#C5A880]/15 text-[#8C7654] border-none rounded-md px-3 py-1 text-[8px] font-sans font-bold uppercase tracking-widest mt-2">
+                                                            <Badge variant="brass" className="text-[10px] uppercase">
                                                                 {leaveTypeByUserId[status.user_id] || 'Leave'}
                                                             </Badge>
                                                         </div>
@@ -1771,49 +1720,47 @@ const DailyStatus = () => {
                                 </Card>
                             )}
 
-
-
                             {/* Upcoming Schedule Overview */}
-                            <Card className="relative bg-[#FDFDFB] rounded-[2.5rem] border border-[#E5DCCB] hover:border-[#C5A880]/50 hover:shadow-xl transition-all duration-500 overflow-hidden">
-                                <CardHeader className="relative z-10 p-8 pb-4 flex flex-row items-center justify-between gap-4">
-                                    <div className="space-y-1">
-                                        <CardTitle className="text-2xl font-bold text-[#2C241B]">Upcoming Leaves & Holidays</CardTitle>
-                                        <p className="text-sm font-inter text-[#8C7654]">
+                            <Card className="luxury-card overflow-hidden">
+                                <CardHeader className="px-6 sm:px-8 pt-6 pb-4 border-b border-[#E6DFD3] flex flex-row items-center justify-between gap-4">
+                                    <div>
+                                        <CardTitle className="text-xl font-semibold text-[#181512]">Upcoming Leaves &amp; Holidays</CardTitle>
+                                        <p className="text-xs text-[#8E857B] mt-0.5">
                                             Timeline for the next {UPCOMING_HORIZON_DAYS} days
                                         </p>
                                     </div>
                                     {(loadingUpcomingLeaves || loadingUpcomingHolidays) ? (
-                                        <Skeleton className="h-7 w-24 rounded-full bg-[#E5DCCB]/20" />
+                                        <Skeleton className="h-7 w-24 rounded-full" />
                                     ) : (
-                                        <Badge className="bg-[#C5A880]/15 text-[#8C7654] border-none rounded-full px-4 py-1.5 text-[9px] font-sans font-bold uppercase tracking-widest">
+                                        <Badge variant="brass" className="px-3.5 py-1 text-[10px] uppercase tracking-widest">
                                             {scheduleTimeline.length} EVENTS
                                         </Badge>
                                     )}
                                 </CardHeader>
-                                <CardContent className="relative z-10 p-8 pt-4">
+                                <CardContent className="p-6 sm:p-8">
                                     {(loadingUpcomingLeaves || loadingUpcomingHolidays) ? (
-                                        <div className="space-y-6">
+                                        <div className="space-y-5">
                                             {[0, 1, 2].map((row) => (
                                                 <div key={row} className="flex gap-4">
-                                                    <Skeleton className="h-12 w-12 rounded-2xl bg-[#E5DCCB]/20 flex-shrink-0" />
-                                                    <Skeleton className="h-10 w-48 rounded-2xl bg-[#E5DCCB]/20" />
+                                                    <Skeleton className="h-12 w-12 rounded-xl flex-shrink-0" />
+                                                    <Skeleton className="h-10 w-48 rounded-xl" />
                                                 </div>
                                             ))}
                                         </div>
                                     ) : !hasUpcomingSchedule ? (
-                                        <div className="rounded-3xl border border-dashed border-[#E5DCCB] bg-[#FAF9F5] px-6 py-10 text-center">
-                                            <p className="text-sm font-inter text-[#8C7654]">No upcoming leaves or holidays in the next {UPCOMING_HORIZON_DAYS} days.</p>
+                                        <div className="rounded-2xl border border-dashed border-[#E6DFD3] bg-[#F5F2EB]/60 px-6 py-10 text-center">
+                                            <p className="text-sm text-[#8E857B]">No upcoming leaves or holidays in the next {UPCOMING_HORIZON_DAYS} days.</p>
                                         </div>
                                     ) : (
                                         <div className="relative py-4">
                                             {scheduleTimeline.length > 1 && (
                                                 <div
-                                                    className="absolute left-1/2 top-7 bottom-7 w-0.5 -translate-x-1/2 bg-[#D4C4A8]/40"
+                                                    className="absolute left-1/2 top-7 bottom-7 w-0.5 -translate-x-1/2 bg-[#E6DFD3]"
                                                     aria-hidden
                                                 />
                                             )}
 
-                                            <div className="space-y-8">
+                                            <div className="space-y-7">
                                                 {scheduleTimeline.map((group, groupIdx) => {
                                                     const isEven = groupIdx % 2 === 0;
 
@@ -1822,13 +1769,12 @@ const DailyStatus = () => {
                                                             return (
                                                                 <div
                                                                     key={event.id}
-                                                                    className="inline-flex max-w-full items-center gap-2.5 rounded-2xl border border-[#E5DCCB]/30 bg-[#FAF9F5] px-3.5 py-2.5 transition-colors hover:bg-[#C5A880]/10 shadow-lg"
+                                                                    className="inline-flex max-w-full items-center gap-2.5 rounded-xl border border-[#E6DFD3] bg-[#FDFCFA] px-3.5 py-2 shadow-luxury-sm"
                                                                 >
-
-                                                                    <p className="font-inter text-sm font-semibold text-[#2C241B]">
-                                                                        {'Holiday'}
+                                                                    <p className="text-xs font-semibold text-[#181512]">
+                                                                        Holiday
                                                                     </p>
-                                                                    <Badge className="bg-[#C5A880]/30 text-[#8C7654] border-none rounded-md px-2 py-1 text-[7px] font-sans font-bold uppercase tracking-widest">
+                                                                    <Badge variant="brass" className="text-[9px] uppercase">
                                                                         {event.description}
                                                                     </Badge>
                                                                 </div>
@@ -1838,21 +1784,19 @@ const DailyStatus = () => {
                                                         return (
                                                             <div
                                                                 key={event.id}
-                                                                className="inline-flex max-w-full items-center gap-2.5 rounded-2xl border border-[#E5DCCB]/30 bg-[#FAF9F5] px-3.5 py-2.5 transition-colors hover:bg-[#C5A880]/10 shadow-lg"
+                                                                className="inline-flex max-w-full items-center gap-2.5 rounded-xl border border-[#E6DFD3] bg-[#FDFCFA] px-3.5 py-2 shadow-luxury-sm"
                                                             >
-                                                                <p className="truncate font-inter text-sm font-semibold text-[#2C241B]">
+                                                                <p className="truncate text-xs font-semibold text-[#181512]">
                                                                     {event.leave.profiles?.full_name || 'Team member'}
-
                                                                 </p>
 
-                                                                <div className="flex flex-shrink-0 flex-row items-center justify-center gap-2">
-
-                                                                    <Badge className="bg-[#C5A880]/30 text-[#8C7654] border-none rounded-md px-2 py-1 text-[7px] font-sans font-bold uppercase tracking-widest">
+                                                                <div className="flex flex-shrink-0 items-center gap-1.5">
+                                                                    <Badge variant="brass" className="text-[9px] uppercase">
                                                                         {event.leave.type || 'Leave'}
                                                                     </Badge>
                                                                     {format(group.date, 'yyyy-MM-dd') === format(new Date(), 'yyyy-MM-dd') && (
-                                                                        <span className="text-[7px] font-sans font-bold uppercase tracking-widest text-[#8C7654]">
-                                                                            |  TODAY
+                                                                        <span className="text-[9px] font-bold uppercase tracking-wider text-[#8A6A3A]">
+                                                                            &bull; TODAY
                                                                         </span>
                                                                     )}
                                                                 </div>
@@ -1862,27 +1806,24 @@ const DailyStatus = () => {
 
                                                     return (
                                                         <div key={group.date} className="grid grid-cols-[1fr,auto,1fr] items-center gap-3 sm:gap-6">
-                                                            {/* Left side events */}
                                                             <div className="flex flex-wrap items-center justify-end gap-2">
                                                                 {isEven && group.events.map(renderEventContent)}
                                                             </div>
 
-                                                            {/* Center date marker */}
                                                             <div className="relative z-10 flex flex-shrink-0 flex-col items-center">
-                                                                <div className="flex h-14 w-12 flex-col items-center justify-center rounded-2xl border border-[#E5DCCB]/40 bg-[#FAF9F5] shadow-lg">
-                                                                    <span className="text-[8px] font-sans font-bold uppercase tracking-wider text-[#C5A880]">
+                                                                <div className="flex h-14 w-12 flex-col items-center justify-center rounded-xl border border-[#E6DFD3] bg-[#FDFCFA] shadow-luxury-sm">
+                                                                    <span className="text-[9px] font-bold uppercase tracking-wider text-[#B08D57]">
                                                                         {formatScheduleDay(group.date)}
                                                                     </span>
-                                                                    <span className="text-sm font-inter font-bold leading-none text-[#2C241B]">
+                                                                    <span className="text-sm font-mono font-bold leading-none text-[#181512]">
                                                                         {formatScheduleDayNumber(group.date)}
                                                                     </span>
-                                                                    <span className="mt-0.5 text-[8px] font-sans font-bold uppercase tracking-wider text-[#A59582]">
+                                                                    <span className="mt-0.5 text-[9px] font-bold uppercase tracking-wider text-[#8E857B]">
                                                                         {formatScheduleMonth(group.date)}
                                                                     </span>
                                                                 </div>
                                                             </div>
 
-                                                            {/* Right side events */}
                                                             <div className="flex flex-wrap items-center justify-start gap-2">
                                                                 {!isEven && group.events.map(renderEventContent)}
                                                             </div>
@@ -1899,26 +1840,27 @@ const DailyStatus = () => {
                 </div>
             </div>
 
-            {/* Premium Delete Confirmation Dialog */}
+            {/* Delete Confirmation Dialog */}
             <Dialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
-                <DialogContent className="bg-[#FDFDFB] border border-[#E5DCCB] rounded-[2.5rem] p-8 shadow-2xl">
+                <DialogContent className="bg-[#FDFCFA] border border-[#E6DFD3] rounded-2xl p-8 shadow-luxury-lg">
                     <DialogHeader>
-                        <DialogTitle className="text-3xl font-cinzel font-semibold tracking-wide text-[#2C241B]">Delete status entry?</DialogTitle>
-                        <DialogDescription className="text-lg font-serif italic text-[#7A6E5D] mt-2">
-                            This will permanently remove this reporter's metrics from the daily logs. This action <span className="text-[#8C2B2B] font-bold underline">cannot be undone</span>.
+                        <DialogTitle className="text-2xl font-semibold text-[#181512]">Delete status entry?</DialogTitle>
+                        <DialogDescription className="text-sm text-[#575049] mt-2 leading-relaxed">
+                            This will permanently remove this reporter&apos;s metrics from the daily logs. This action <span className="text-[#B53636] font-semibold">cannot be undone</span>.
                         </DialogDescription>
                     </DialogHeader>
-                    <DialogFooter className="gap-4 mt-8">
+                    <DialogFooter className="gap-3 mt-6">
                         <Button
-                            variant="ghost"
-                            className="rounded-full px-8 h-12 font-sans font-bold uppercase text-[10px] tracking-[0.15em] text-[#8C7654] hover:text-[#2C241B] hover:bg-[#E5DCCB]/30 transition-all"
+                            variant="outline"
+                            className="rounded-xl px-6 h-10 text-xs font-semibold uppercase tracking-[0.14em]"
                             onClick={() => setIsDeleteDialogOpen(false)}
                             disabled={actionLoading}
                         >
                             Cancel
                         </Button>
                         <Button
-                            className="rounded-full px-8 h-12 bg-[#8C2B2B] hover:bg-[#722121] text-white font-sans font-bold uppercase text-[10px] tracking-[0.15em] shadow-lg transition-all"
+                            variant="destructive"
+                            className="rounded-xl px-6 h-10 text-xs font-semibold uppercase tracking-[0.14em]"
                             onClick={confirmDelete}
                             disabled={actionLoading}
                         >

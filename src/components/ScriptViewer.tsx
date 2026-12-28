@@ -155,14 +155,14 @@ const ScriptViewer = () => {
 
     if (error || !script) {
         return (
-            <div className="min-h-screen flex items-center justify-center bg-[#FAF9F5] p-6">
-                <Card className="max-w-md border-0 rounded-[2.5rem] overflow-hidden shadow-xl" style={{ background: '#FDFDFB', boxShadow: '0 8px 40px rgba(44,36,27,0.10), 0 1px 0 #E3DAC9' }}>
+            <div className="min-h-screen flex items-center justify-center bg-[#F7F5F0] p-6">
+                <Card className="luxury-card max-w-md rounded-3xl overflow-hidden shadow-luxury-lg">
                     <CardHeader className="p-10 text-center">
-                        <div className="w-20 h-20 rounded-full bg-[#FAF9F5] flex items-center justify-center mx-auto mb-6 border" style={{ borderColor: '#E3DAC9' }}>
-                            <AlertCircle className="h-10 w-10 text-[#C0392B]" />
+                        <div className="w-16 h-16 rounded-full bg-[#FDF0F0] flex items-center justify-center mx-auto mb-5 border border-[#B53636]/25">
+                            <AlertCircle className="h-8 w-8 text-[#B53636]" />
                         </div>
-                        <CardTitle className="text-3xl font-bold tracking-tight text-[#2C241B]">Protocol Inaccessible</CardTitle>
-                        <CardDescription className="text-base font-bold text-[#8C7654] mt-4 leading-relaxed uppercase tracking-widest text-[10px]">
+                        <CardTitle className="text-2xl font-semibold text-[#181512]">Protocol Inaccessible</CardTitle>
+                        <CardDescription className="text-[11px] font-bold text-[#8A6A3A] mt-3 leading-relaxed uppercase tracking-widest">
                             The Requested Automation Node May Have Been De-indexed Or The Access Protocol Is Invalid.
                         </CardDescription>
                     </CardHeader>
@@ -172,34 +172,34 @@ const ScriptViewer = () => {
     }
 
     return (
-        <div className="min-h-screen relative bg-gradient-to-tr from-[#FAF9F5] via-[#FDFDFB] to-[#F3EEE3] overflow-x-hidden select-none">
-            <div className="mx-auto max-w-6xl relative space-y-16 px-6 py-20">
-                {/* Centered Editorial Header */}
-                <div className="flex flex-col items-center text-center space-y-6">
-                    <Badge className="bg-[#C5A880]/10 text-[#8C7654] border border-[#E5DCCB] rounded-full px-6 py-1.5 uppercase tracking-[0.2em] text-[10px] font-sans font-bold shadow-sm">
+        <div className="min-h-screen relative bg-[#F7F5F0] overflow-x-hidden select-none">
+            <div className="mx-auto max-w-6xl relative space-y-12 px-6 py-16">
+                <div className="flex flex-col items-center text-center space-y-5">
+                    <div className="luxury-eyebrow">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#B08D57]" />
                         Node Authenticated
-                    </Badge>
+                    </div>
                     <div className="space-y-4">
-                        <h1 className="text-5xl md:text-7xl font-normal tracking-tighter text-[#2C241B] leading-tight">
+                        <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight text-[#181512] leading-tight">
                             {script.title}
                         </h1>
-                        <div className="flex flex-wrap items-center justify-center gap-4 mt-6">
-                            <div className="flex items-center gap-2 bg-[#FDFDFB] px-4 py-2 rounded-xl border border-[#E3DAC9]">
-                                <CircleUser className="h-4 w-4 text-[#C5A880]" />
-                                <span className="text-[11px] font-bold uppercase tracking-tight text-[#2C241B]">
+                        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                            <div className="flex items-center gap-2 bg-[#FDFCFA] px-4 py-2 rounded-full border border-[#E6DFD3] shadow-xs">
+                                <CircleUser className="h-4 w-4 text-[#B08D57]" />
+                                <span className="text-xs font-semibold text-[#181512]">
                                     {script.profiles?.full_name || 'Anonymous Contributor'}
                                 </span>
                             </div>
-                            <div className="flex items-center gap-2 bg-[#FDFDFB] px-4 py-2 rounded-xl border border-[#E3DAC9]">
-                                <Plus className="h-4 w-4 text-[#C5A880]" />
-                                <span className="text-[11px] font-bold uppercase tracking-tight text-[#2C241B]">
+                            <div className="flex items-center gap-2 bg-[#FDFCFA] px-4 py-2 rounded-full border border-[#E6DFD3] shadow-xs">
+                                <Plus className="h-4 w-4 text-[#B08D57]" />
+                                <span className="text-xs font-semibold text-[#181512]">
                                     {format(new Date(script.created_at), 'MMMM do, yyyy')}
                                 </span>
                             </div>
                             {script.updated_at !== script.created_at && (
-                                <div className="flex items-center gap-2 bg-[#FDFDFB] px-4 py-2 rounded-xl border border-[#E3DAC9]">
-                                    <Diff className="h-4 w-4 text-[#C5A880]" />
-                                    <span className="text-[11px] font-bold uppercase tracking-tight text-[#2C241B]">
+                                <div className="flex items-center gap-2 bg-[#FDFCFA] px-4 py-2 rounded-full border border-[#E6DFD3] shadow-xs">
+                                    <Diff className="h-4 w-4 text-[#B08D57]" />
+                                    <span className="text-xs font-semibold text-[#181512]">
                                         REV {format(new Date(script.updated_at), 'MMMM do, yyyy')}
                                     </span>
                                 </div>
@@ -208,29 +208,27 @@ const ScriptViewer = () => {
                     </div>
                 </div>
 
-                <div className="relative group">
-                    <Card className="border-0 overflow-hidden shadow-xl animate-in fade-in duration-500  relative" style={{ background: '#FDFDFB', boxShadow: '0 8px 40px rgba(44,36,27,0.10), 0 1px 0 #E3DAC9' }}>
-                        <div className="bg-[#FAF9F5] px-8 py-4 border-b flex items-center justify-between" style={{ borderColor: '#E3DAC9' }}>
-                            <div className="flex items-center gap-3">
-                                <Binary className="h-4 w-4 text-[#C5A880]" />
-                                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8C7654]">Automation Payload</span>
-                            </div>
-                            <div className="flex gap-1.5">
-                                <div className="w-2 h-2 rounded-full bg-[#E5DCCB]" />
-                                <div className="w-2 h-2 rounded-full bg-[#E5DCCB]" />
-                                <div className="w-2 h-2 rounded-full bg-[#E5DCCB]" />
-                            </div>
+                <Card className="luxury-card overflow-hidden">
+                    <div className="bg-[#F5F2EB] px-6 sm:px-8 py-4 border-b border-[#E6DFD3] flex items-center justify-between">
+                        <div className="flex items-center gap-2.5">
+                            <Binary className="h-4 w-4 text-[#B08D57]" />
+                            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8A6A3A]">Automation Payload</span>
                         </div>
-                        <CardContent className="p-10 pt-12">
-                            <div data-color-mode="light" className="markdown-container">
-                                <MDEditor.Markdown
-                                    source={script.content}
-                                    className="!bg-transparent text-[#2C241B] font-medium leading-relaxed tracking-tight"
-                                />
-                            </div>
-                        </CardContent>
-                    </Card>
-                </div>
+                        <div className="flex gap-1.5">
+                            <div className="w-2 h-2 rounded-full bg-[#B53636]/40" />
+                            <div className="w-2 h-2 rounded-full bg-[#B08D57]/50" />
+                            <div className="w-2 h-2 rounded-full bg-[#1F7A5A]/40" />
+                        </div>
+                    </div>
+                    <CardContent className="p-8 sm:p-10">
+                        <div data-color-mode="light" className="markdown-container">
+                            <MDEditor.Markdown
+                                source={script.content}
+                                className="!bg-transparent text-[#181512] font-medium leading-relaxed"
+                            />
+                        </div>
+                    </CardContent>
+                </Card>
             </div>
         </div>
     );

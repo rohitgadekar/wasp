@@ -98,12 +98,12 @@ const ChatMessage = memo(({ message, user, onRetry, isLoading }: ChatMessageProp
 
           {/* Message Bubble */}
           <div className={cn(
-            "relative group/bubble px-6 py-4 rounded-[2em] text-[15.5px] leading-relaxed shadow-2xl backdrop-blur-2xl break-words w-full select-text cursor-auto",
+            "relative group/bubble px-5 py-3.5 rounded-2xl text-[15px] leading-relaxed break-words w-full select-text cursor-auto",
             message.role === 'user'
-              ? "bg-[#2C241B]/80 text-primary-foreground shadow-primary/20"
+              ? "bg-[#181512] text-[#F9F7F3] border border-[#B08D57]/30 shadow-luxury-md"
               : message.isError
-                ? "bg-rose-50/90 dark:bg-rose-950/20 border border-rose-300/40 dark:border-rose-900/40 text-foreground shadow-rose-500/5"
-                : "bg-white/80 dark:bg-zinc-900/80 backdrop-blur-3xl border border-black/5 dark:border-white/5 text-foreground shadow-black/5 dark:shadow-black/20"
+                ? "bg-[#FDF0F0] border border-[#B53636]/30 text-[#181512] shadow-luxury-sm"
+                : "bg-[#FDFCFA] border border-[#E6DFD3] text-[#181512] shadow-luxury-sm"
           )}>
             <div className="prose prose-sm dark:prose-invert max-w-none break-words select-text cursor-text">
               <ReactMarkdown

@@ -18,7 +18,6 @@ export const OnlineUsers = () => {
   const { user } = useAuth();
   const panelRef = useRef<HTMLDivElement>(null);
 
-  // Close when clicking outside or pressing Escape
   useEffect(() => {
     if (!isOpen) return;
 
@@ -43,7 +42,6 @@ export const OnlineUsers = () => {
     };
   }, [isOpen]);
 
-  // Supabase Realtime Presence
   useEffect(() => {
     if (!user) return;
 
@@ -55,7 +53,6 @@ export const OnlineUsers = () => {
       .on('presence', { event: 'sync' }, () => {
         const state = channel.presenceState();
 
-        // Deduplicate users by taking the first presence object for each unique state key
         const users = Object.values(state)
           .map((presences: any) => presences[0])
           .filter(Boolean)
@@ -101,37 +98,36 @@ export const OnlineUsers = () => {
   if (!user) return null;
 
   return (
-    <div className="fixed bottom-[12rem] right-6 z-50 select-none">
-      {/* Floating Button / Hub Trigger */}
+    <div className="fixed bottom-[10rem] right-6 z-50 select-none">
       {!isOpen ? (
         <div className="relative group">
-          <div className="absolute inset-0 bg-primary/20 rounded-full blur-xl group-hover:bg-primary/40 transition-all duration-500 animate-pulse" />
           <Button
             onClick={() => setIsOpen(true)}
-            className="h-16 w-16 rounded-full glass-card border-white/20 dark:border-white/10 shadow-2xl relative flex items-center justify-center group-hover:scale-110 active:scale-95 transition-all duration-500"
+            variant="outline"
+            className="h-12 w-12 rounded-full border-[#E6DFD3] bg-[#FDFCFA]/95 backdrop-blur-xl shadow-luxury-md relative flex items-center justify-center hover:border-[#B08D57]"
             size="icon"
           >
-            <Users className="h-7 w-7 text-primary group-hover:rotate-12 transition-transform duration-500" />
+            <Users className="h-5 w-5 text-[#B08D57]" />
             {onlineUsers.length > 0 && (
-              <span className="absolute -top-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full bg-primary text-[10px] font-black tracking-tighter text-primary-foreground shadow-lg shadow-primary/30 border-2 border-background animate-in zoom-in duration-500">
+              <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#181512] text-[9px] font-bold text-[#F9F7F3] border-2 border-[#FDFCFA]">
                 {onlineUsers.length}
               </span>
             )}
           </Button>
         </div>
       ) : (
-        /* Active Nodes Panel */
-        <div ref={panelRef} className="animate-in slide-in-from-bottom-10 fade-in duration-500">
-          <Card className="w-80 glass-card border-white/20 dark:border-white/10 overflow-hidden rounded-[2.5rem] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.2)] backdrop-blur-3xl">
-            <div className="flex items-center justify-between border-b border-white/10 p-6 bg-primary/5">
-              <div className="flex items-center gap-3">
-                <div className="relative">
-                  <div className="absolute inset-0 bg-primary/20 rounded-full blur-md animate-pulse" />
-                  <Users className="h-5 w-5 text-primary relative" />
+        <div ref={panelRef} className="animate-in slide-in-from-bottom-6 fade-in duration-300">
+          <Card className="w-80 border border-[#E6DFD3] bg-[#FDFCFA]/95 backdrop-blur-2xl overflow-hidden rounded-2xl shadow-luxury-lg">
+            <div className="flex items-center justify-between border-b border-[#E6DFD3] px-5 py-4 bg-[#F5F2EB]/80">
+              <div className="flex items-center gap-2.5">
+                <div className="h-8 w-8 rounded-xl bg-[#181512] flex items-center justify-center">
+                  <Users className="h-4 w-4 text-[#DFC9A6]" />
                 </div>
                 <div className="flex flex-col">
-                  <h1 className="font-black text-sm tracking-[0.1em] uppercase text-foreground/90">Operational Nodes</h1>
-                  <span className="text-[10px] font-bold text-primary/60 tracking-widest uppercase">
+                  <h1 className="font-semibold text-xs tracking-[0.12em] uppercase text-[#181512]">
+                    Operational Nodes
+                  </h1>
+                  <span className="text-[10px] font-medium text-[#8A6A3A]">
                     Network Status: Verified
                   </span>
                 </div>
@@ -140,43 +136,47 @@ export const OnlineUsers = () => {
                 variant="ghost"
                 size="icon"
                 onClick={() => setIsOpen(false)}
-                className="h-10 w-10 rounded-full hover:bg-black/5 dark:hover:bg-white/5 active:scale-90 transition-all"
+                className="h-7 w-7 rounded-full text-[#8E857B] hover:text-[#181512] hover:bg-[#E6DFD3]/50"
               >
-                <X className="h-4 w-4 text-muted-foreground" />
+                <X className="h-3.5 w-3.5" />
               </Button>
             </div>
 
-            <div className="max-h-[28rem] overflow-y-auto p-4 custom-scrollbar">
+            <div className="max-h-[24rem] overflow-y-auto p-3 custom-scrollbar">
               {onlineUsers.length === 0 ? (
-                <div className="flex flex-col items-center justify-center py-12 space-y-4 opacity-40">
-                  <Users className="h-10 w-10 text-muted-foreground font-light" />
-                  <p className="text-[10px] font-black uppercase tracking-[0.2em]">Node Isolation Active</p>
+                <div className="flex flex-col items-center justify-center py-10 space-y-2 opacity-60">
+                  <Users className="h-8 w-8 text-[#8E857B]" />
+                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8E857B]">
+                    No Active Nodes
+                  </p>
                 </div>
               ) : (
-                <div className="space-y-2">
+                <div className="space-y-1.5">
                   {onlineUsers.map((onlineUser) => (
                     <div
                       key={onlineUser.user_id}
-                      className="group flex items-center gap-4 rounded-2xl p-3 hover:bg-primary/5 transition-all duration-300 cursor-default"
+                      className="group flex items-center gap-3 rounded-xl p-2.5 hover:bg-[#F5F2EB] transition-colors"
                     >
                       <div className="relative">
-                        <Avatar className="h-12 w-12 border-2 border-white/10 shadow-lg group-hover:scale-105 transition-transform duration-500">
-                          <AvatarFallback className="bg-gradient-to-br from-primary/20 to-primary/5 text-primary text-xs font-black">
+                        <Avatar className="h-10 w-10 border border-[#E6DFD3]">
+                          <AvatarFallback className="bg-[#F5EFE4] text-[#8A6A3A] text-xs font-bold">
                             {getInitials(onlineUser.full_name)}
                           </AvatarFallback>
                         </Avatar>
-                        <span className="absolute bottom-0.5 right-0.5 h-3.5 w-3.5 rounded-full bg-emerald-500 ring-4 ring-card animate-pulse shadow-[0_0_10px_rgba(16,185,129,0.5)]" />
+                        <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-[#1F7A5A] ring-2 ring-[#FDFCFA]" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2">
-                          <p className="text-sm font-black tracking-tight text-foreground/90 truncate">
+                          <p className="text-xs font-semibold text-[#181512] truncate">
                             {onlineUser.full_name}
                           </p>
                           {onlineUser.user_id === user?.id && (
-                            <span className="text-[8px] font-black bg-primary/10 text-primary px-2 py-0.5 rounded-full uppercase tracking-tighter">Self</span>
+                            <span className="text-[9px] font-bold bg-[#F5EFE4] text-[#8A6A3A] px-1.5 py-0.5 rounded-full uppercase">
+                              Self
+                            </span>
                           )}
                         </div>
-                        <p className="text-[10px] font-bold text-muted-foreground/60 truncate tracking-tight">
+                        <p className="text-[10px] text-[#8E857B] truncate">
                           {onlineUser.email.toLowerCase()}
                         </p>
                       </div>
@@ -186,11 +186,11 @@ export const OnlineUsers = () => {
               )}
             </div>
 
-            <div className="p-4 bg-primary/5 border-t border-white/10">
-              <div className="flex items-center justify-center gap-2 py-1">
-                <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-[10px] font-black tracking-[0.1em] uppercase text-muted-foreground/50">
-                  {onlineUsers.length} Active Synchronization {onlineUsers.length === 1 ? 'Node' : 'Nodes'}
+            <div className="px-4 py-3 bg-[#F5F2EB]/60 border-t border-[#E6DFD3]">
+              <div className="flex items-center justify-center gap-2">
+                <div className="h-1.5 w-1.5 rounded-full bg-[#1F7A5A] animate-pulse" />
+                <span className="text-[10px] font-semibold tracking-[0.14em] uppercase text-[#8A6A3A]">
+                  {onlineUsers.length} Active {onlineUsers.length === 1 ? 'Node' : 'Nodes'}
                 </span>
               </div>
             </div>

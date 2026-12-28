@@ -1,6 +1,7 @@
 import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
+import { ArrowLeft } from "lucide-react";
 
 interface NotFoundProps {
   title?: string;
@@ -12,7 +13,7 @@ interface NotFoundProps {
 
 const NotFound = ({
   title = "This blueprint was never drawn.",
-  description = "The page you're looking for isn't in the archive. It may have been moved, renamed, or it never existed at all.",
+  description = "The page you're looking for isn't in the archive. It may have been moved, renamed, or never existed.",
   cta = "Return to the Archive",
   href = "/",
   className = "",
@@ -26,89 +27,57 @@ const NotFound = ({
     );
   }, [location.pathname]);
 
-
   return (
-    <div
-      className={`relative grid min-h-screen w-full place-items-center px-4 py-16 ${className}`}
+    <div className={`relative grid min-h-screen w-full place-items-center px-4 py-16 bg-[#F7F5F0] ${className}`}>
+      <div className="relative w-full max-w-lg animate-in fade-in slide-in-from-bottom-4 duration-500">
+        <div className="luxury-card px-8 py-12 text-center sm:px-12 sm:py-14 rounded-3xl">
+          <div className="mx-auto mb-7 h-3 w-3 rotate-45 border border-[#B08D57] bg-[#F5EFE4]" />
 
-    >
-      <div className="relative w-full max-w-lg motion-safe:animate-[fadeIn_0.6s_ease-out]">
-
-        <div className="border border-[#B08D57]/30 bg-[#101315]/90 px-8 py-12 text-center backdrop-blur-sm sm:px-14 sm:py-16 rounded-[2em]">
-          {/* diamond mark */}
-          <div className="mx-auto mb-8 h-3 w-3 rotate-45 border border-[#B08D57]" />
-
-          <p
-            className="mb-3 text-[11px] font-medium uppercase tracking-[0.35em] text-[#B08D57]"
-            style={{ fontFamily: "'IBM Plex Mono', ui-monospace, monospace" }}
-          >
+          <p className="mb-3 font-mono text-[10px] font-semibold uppercase tracking-[0.32em] text-[#8A6A3A]">
             Drawing Not On File
           </p>
 
-          <div
-            className="mb-6 text-7xl font-medium tracking-tight text-[#EDE7DC] sm:text-8xl"
-            style={{ fontFamily: "'Cormorant Garamond', ui-serif, Georgia, serif" }}
-          >
+          <div className="mb-4 text-7xl font-serif font-medium tracking-tight text-[#181512] sm:text-8xl">
             404
           </div>
 
-          <h1
-            className="mb-4 text-2xl italic text-[#EDE7DC] sm:text-3xl"
-            style={{ fontFamily: "'Cormorant Garamond', ui-serif, Georgia, serif" }}
-          >
+          <h1 className="mb-3 text-2xl font-serif italic text-[#181512] sm:text-3xl">
             {title}
           </h1>
 
-          <p
-            className="mx-auto mb-10 max-w-sm text-sm leading-relaxed text-[#8B8F92]"
-            style={{ fontFamily: "'Inter', ui-sans-serif, system-ui" }}
-          >
+          <p className="mx-auto mb-8 max-w-sm text-sm leading-relaxed text-[#575049]">
             {description}
           </p>
 
           <a href={href} className="inline-block">
-            <Button
-              variant="default"
-              className=" border-[#B08D57] bg-transparent px-8 py-5 text-xs font-medium uppercase tracking-[0.2em] text-[#EDE7DC] transition-colors duration-300 hover:bg-[#B08D57] hover:text-[#0B0D0C] focus-visible:ring-2 focus-visible:ring-[#B08D57] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0D0C] motion-reduce:transition-none"
-              style={{ fontFamily: "'Inter', ui-sans-serif, system-ui" }}
-            >
+            <Button className="luxury-btn-primary px-6 h-11 rounded-xl text-xs uppercase tracking-[0.18em]">
+              <ArrowLeft className="h-4 w-4 mr-1.5 text-[#DFC9A6]" />
               {cta}
             </Button>
           </a>
 
-          {/* title block footer */}
-          <div
-            className="mt-12 grid grid-cols-2 gap-y-4 border-t border-[#B08D57]/20 pt-5 text-left text-[10px] uppercase tracking-wider sm:grid-cols-4"
-            style={{ fontFamily: "'IBM Plex Mono', ui-monospace, monospace" }}
-          >
+          <div className="mt-10 grid grid-cols-2 gap-y-4 border-t border-[#E6DFD3] pt-5 text-left font-mono text-[10px] uppercase tracking-wider sm:grid-cols-4">
             <div>
-              <div className="text-[#5C5F61]">Sheet</div>
-              <div className="text-[#B08D57]">A-404</div>
+              <div className="text-[#8E857B]">Sheet</div>
+              <div className="text-[#8A6A3A] font-semibold">A-404</div>
             </div>
             <div>
-              <div className="text-[#5C5F61]">Status</div>
-              <div className="text-[#B08D57]">Not Found</div>
+              <div className="text-[#8E857B]">Status</div>
+              <div className="text-[#8A6A3A] font-semibold">Not Found</div>
             </div>
             <div className="col-span-2 sm:col-span-1">
-              <div className="text-[#5C5F61]">Requested</div>
-              <div className="truncate text-[#B08D57]" title={location.pathname}>
+              <div className="text-[#8E857B]">Requested</div>
+              <div className="truncate text-[#181512] font-semibold" title={location.pathname}>
                 {location.pathname}
               </div>
             </div>
             <div>
-              <div className="text-[#5C5F61]">Scale</div>
-              <div className="text-[#B08D57]">N/A</div>
+              <div className="text-[#8E857B]">Scale</div>
+              <div className="text-[#8A6A3A] font-semibold">N/A</div>
             </div>
           </div>
         </div>
       </div>
-
-      <style>{`
-        @keyframes fadeIn {
-          from { opacity: 0; transform: translateY(6px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-      `}</style>
     </div>
   );
 };

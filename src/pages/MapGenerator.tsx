@@ -431,67 +431,65 @@ const MapGenerator = () => {
 
     return (
         <div className="relative min-h-screen">
-            <div className="relative space-y-10 mx-auto p-6 md:p-10 max-w-5xl pb-20 z-10">
+            <div className="relative space-y-8 mx-auto py-8 sm:py-12 max-w-5xl z-10">
 
-                {/* Page Header */}
-                <div className="flex justify-center">
-                    <Badge className="bg-[#C5A880]/10 text-[#8C7654] border border-[#E5DCCB] rounded-full px-6 py-1.5 uppercase tracking-[0.3em] text-[10px] font-sans font-bold shadow-sm">
+                <div className="text-center flex flex-col items-center justify-center space-y-3">
+                    <div className="luxury-eyebrow">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#B08D57]" />
                         Map Name Generator
-                    </Badge>
+                    </div>
+                    <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#181512]">
+                        Architecture <span className="font-serif italic font-medium text-[#8A6A3A]">Nomenclature</span>
+                    </h1>
+                    <p className="text-sm text-[#575049]">
+                        Standardized naming engine for OSR and Format map deployments.
+                    </p>
                 </div>
 
-                <div className="grid gap-8">
-                    {/* Generated Result */}
+                <div className="grid gap-6">
                     {generatedMap && (
-                        <Card className="border-0 overflow-hidden shadow-xl rounded-3xl border border-[#E3DAC9] animate-in fade-in duration-500" >
-                            <CardHeader className="px-8 pt-6 pb-3">
+                        <Card className="luxury-card overflow-hidden animate-in fade-in duration-300 border-[#B08D57]/50">
+                            <CardHeader className="px-6 sm:px-8 pt-6 pb-4 border-b border-[#E6DFD3]">
                                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                                    <div className="flex items-center gap-4">
-                                        <div>
-                                            <h2 className="text-2xl font-bold" style={{ color: '#2C241B' }}>Generated Identity</h2>
-                                            <p className="text-[10px] font-medium mt-0.5" style={{ color: '#A59582' }}>Ready for system deployment</p>
-                                        </div>
+                                    <div>
+                                        <h2 className="text-xl font-semibold text-[#181512]">Generated Identity</h2>
+                                        <p className="text-xs text-[#8E857B] mt-0.5">Ready for system deployment</p>
                                     </div>
-                                    <Button onClick={copyToClipboard} className="rounded-full px-6 h-10 text-xs font-bold uppercase tracking-widest border-0 shadow-md transition-all hover:scale-105" >
+                                    <Button onClick={copyToClipboard} className="rounded-xl px-5 h-10 luxury-btn-primary text-xs font-semibold uppercase tracking-[0.14em]">
                                         Copy Name
                                     </Button>
                                 </div>
                             </CardHeader>
-                            <div className="mx-8 h-px" style={{ background: 'linear-gradient(to right, transparent, #E3DAC9, transparent)' }} />
-                            <CardContent className="px-8 pb-8 pt-5">
-                                <div className="rounded-xl p-6 relative" style={{ background: 'rgba(44,36,27,0.02)', border: '1px solid #E3DAC9' }}>
-                                    <p className="text-[9px] font-bold uppercase tracking-widest mb-3" style={{ color: '#A59582' }}>System Identifier</p>
-                                    <p className="font-mono text-base md:text-lg font-bold break-all" style={{ color: '#2C241B' }}>{generatedMap}</p>
+                            <CardContent className="p-6 sm:p-8">
+                                <div className="rounded-xl p-5 bg-[#F5F2EB]/80 border border-[#E6DFD3]">
+                                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8A6A3A] mb-2">System Identifier</p>
+                                    <p className="font-mono text-base md:text-lg font-semibold break-all text-[#181512]">{generatedMap}</p>
                                 </div>
                             </CardContent>
                         </Card>
                     )}
 
-                    {/* Generator Configuration */}
-                    <Card className=" overflow-hidden shadow-xl rounded-3xl border border-[#E3DAC9]">
-                        <CardHeader className="px-8 pt-6 pb-3">
+                    <Card className="luxury-card overflow-hidden">
+                        <CardHeader className="px-6 sm:px-8 pt-6 pb-4 border-b border-[#E6DFD3]">
                             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                                 <div>
-                                    <h2 className="text-2xl font-bold" style={{ color: '#2C241B' }}>Configuration</h2>
-                                    <p className="text-[10px] font-medium mt-0.5" style={{ color: '#A59582' }}>Define architectural parameters for name generation</p>
+                                    <h2 className="text-xl font-semibold text-[#181512]">Configuration</h2>
+                                    <p className="text-xs text-[#8E857B] mt-0.5">Define architectural parameters for name generation</p>
                                 </div>
-                                <div className="flex items-center gap-3">
-
-                                    <Button onClick={resetForm} className="rounded-full px-6 h-9 text-xs font-bold uppercase tracking-widest border-0 shadow-md transition-all hover:scale-105" >
+                                <div className="flex items-center gap-2.5">
+                                    <Button variant="outline" onClick={resetForm} className="rounded-xl px-5 h-9 text-xs font-semibold uppercase tracking-[0.12em]">
                                         Reset
                                     </Button>
-                                    <Button onClick={generateMapName} className="rounded-full px-6 h-9 text-xs font-bold uppercase tracking-widest border-0 shadow-md transition-all hover:scale-105" >
+                                    <Button onClick={generateMapName} className="rounded-xl px-6 h-9 luxury-btn-primary text-xs font-semibold uppercase tracking-[0.12em]">
                                         Generate
                                     </Button>
                                 </div>
                             </div>
                         </CardHeader>
-                        <div className="mx-8 h-px" style={{ background: 'linear-gradient(to right, transparent, #E3DAC9, transparent)' }} />
-                        <CardContent className="px-8 pb-8 pt-6">
-                            <div className="grid gap-8">
-                                {/* Map Type */}
-                                <div className="space-y-3">
-                                    <Label className={labelClasses}>Map Architecture</Label>
+                        <CardContent className="p-6 sm:p-8">
+                            <div className="grid gap-7">
+                                <div className="space-y-2.5">
+                                    <Label className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8A6A3A]">Map Architecture</Label>
                                     <RadioGroup
                                         value={mapType}
                                         onValueChange={(value: 'osr' | 'formats') => { setMapType(value); setGeneratedMap(''); }}
@@ -499,11 +497,11 @@ const MapGenerator = () => {
                                     >
                                         {(['osr', 'formats'] as const).map(v => (
                                             <div key={v} className={cn(
-                                                "flex items-center gap-2.5 rounded-full border px-5 py-3 cursor-pointer transition-all",
-                                                mapType === v ? "shadow-sm" : ""
-                                            )} style={mapType === v ? { background: 'rgba(197,168,128,0.1)', borderColor: '#C5A880' } : { background: '#FDFDFB', borderColor: '#E3DAC9' }}>
-                                                <RadioGroupItem value={v} id={v} className="border-[#C5A880] text-[#C5A880]" />
-                                                <Label htmlFor={v} className="cursor-pointer font-semibold text-sm" style={{ color: '#2C241B' }}>
+                                                "flex items-center gap-2.5 rounded-xl border px-5 py-2.5 cursor-pointer transition-all",
+                                                mapType === v ? "bg-[#F5EFE4] border-[#B08D57] shadow-xs" : "bg-[#FDFCFA] border-[#E6DFD3]"
+                                            )}>
+                                                <RadioGroupItem value={v} id={v} className="border-[#B08D57] text-[#B08D57]" />
+                                                <Label htmlFor={v} className="cursor-pointer font-semibold text-sm text-[#181512]">
                                                     {v === 'osr' ? 'OSR' : 'Formats'}
                                                 </Label>
                                             </div>
@@ -511,102 +509,94 @@ const MapGenerator = () => {
                                     </RadioGroup>
                                 </div>
 
-                                <div className="grid gap-8 md:grid-cols-2">
-                                    {/* Hub ID & Vendor & Document */}
-                                    <div className="space-y-5">
+                                <div className="grid gap-7 md:grid-cols-2">
+                                    <div className="space-y-4">
                                         {mapType === 'osr' && (
                                             <div className="space-y-1.5">
-                                                <Label htmlFor="hubId" className={labelClasses}>Hub Blueprint ID</Label>
-                                                <div className="relative group/field">
-                                                    <Database className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#A59582] group-focus-within/field:text-[#8C7654] transition-colors" />
+                                                <Label htmlFor="hubId" className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8A6A3A]">Hub Blueprint ID</Label>
+                                                <div className="relative">
+                                                    <Database className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8E857B]" />
                                                     <Input id="hubId" value={hubId} onChange={(e) => setHubId(e.target.value)} placeholder="e.g., HUB001"
-                                                        className="pl-11 pr-4 h-11 rounded-md border bg-white/40 focus-visible:ring-0 focus-visible:border-[#C5A880] font-medium text-sm"
-                                                        style={{ borderColor: '#E3DAC9', color: '#2C241B' }} />
+                                                        className="pl-10 pr-4 h-11 rounded-xl luxury-input" />
                                                 </div>
                                             </div>
                                         )}
                                         <div className="space-y-1.5">
-                                            <Label htmlFor="vendorName" className={labelClasses}>Vendor Entity</Label>
-                                            <div className="relative group/field">
-                                                <FolderPen className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#A59582] group-focus-within/field:text-[#8C7654] transition-colors" />
+                                            <Label htmlFor="vendorName" className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8A6A3A]">Vendor Entity</Label>
+                                            <div className="relative">
+                                                <FolderPen className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8E857B]" />
                                                 <Input id="vendorName" value={vendorName} onChange={(e) => setVendorName(e.target.value)} placeholder="e.g., AmazonInc"
-                                                    className="pl-11 pr-4 h-11 rounded-md border bg-white/40 focus-visible:ring-0 focus-visible:border-[#C5A880] font-medium text-sm"
-                                                    style={{ borderColor: '#E3DAC9', color: '#2C241B' }} />
+                                                    className="pl-10 pr-4 h-11 rounded-xl luxury-input" />
                                             </div>
                                         </div>
                                         <div className="space-y-1.5">
-                                            <Label htmlFor="customSchema" className={labelClasses}>Custom Schema (Optional)</Label>
-                                            <div className="relative group/field">
-                                                <FileCode className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#A59582] group-focus-within/field:text-[#8C7654] transition-colors" />
+                                            <Label htmlFor="customSchema" className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8A6A3A]">Custom Schema (Optional)</Label>
+                                            <div className="relative">
+                                                <FileCode className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8E857B]" />
                                                 <Input id="customSchema" value={customSchema} onChange={(e) => setCustomSchema(e.target.value)} placeholder="e.g., DELVRY02"
-                                                    className="pl-11 pr-4 h-11 rounded-md border bg-white/40 focus-visible:ring-0 focus-visible:border-[#C5A880] font-medium text-sm"
-                                                    style={{ borderColor: '#E3DAC9', color: '#2C241B' }} />
+                                                    className="pl-10 pr-4 h-11 rounded-xl luxury-input" />
                                             </div>
                                         </div>
-                                        <div className="flex items-center gap-3 pt-1">
-
-                                            <Label htmlFor="includeSAP" className="text-sm font-medium cursor-pointer" style={{ color: '#2C241B' }}>
-                                                SAP
-                                            </Label>
+                                        <div className="flex items-center gap-2.5 pt-1">
                                             <Checkbox
                                                 id="includeSAP"
                                                 checked={includeSAP}
                                                 onCheckedChange={(checked) => setIncludeSAP(checked as boolean)}
-                                                className="border-[#C5A880] data-[state=checked]:bg-[#C5A880] data-[state=checked]:border-[#C5A880]"
+                                                className="border-[#B08D57] data-[state=checked]:bg-[#181512] data-[state=checked]:border-[#181512]"
                                             />
+                                            <Label htmlFor="includeSAP" className="text-sm font-medium cursor-pointer text-[#181512]">
+                                                SAP
+                                            </Label>
                                         </div>
                                         <div className="space-y-1.5">
-                                            <Label className={labelClasses}>Document Structure</Label>
+                                            <Label className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8A6A3A]">Document Structure</Label>
                                             <DropdownMenu modal={false} onOpenChange={(open) => { if (!open) setDocumentSearch(''); }}>
                                                 <DropdownMenuTrigger asChild>
-                                                    <button className="w-full flex items-center justify-between pl-4 pr-3 h-11 rounded-md border text-sm font-medium transition-all focus:outline-none focus:border-[#C5A880]"
-                                                        style={{ background: 'white', borderColor: '#E3DAC9', color: documentType ? '#2C241B' : '#A59582' }}>
+                                                    <button className={cn(
+                                                        "w-full flex items-center justify-between pl-4 pr-3 h-11 rounded-xl border border-[#E6DFD3] bg-[#FDFCFA] text-sm font-medium transition-all focus:outline-none focus:border-[#B08D57]",
+                                                        documentType ? "text-[#181512]" : "text-[#8E857B]/80"
+                                                    )}>
                                                         <span>{DOCUMENT_TYPES.find(d => d.value === documentType)?.label || 'Select document protocol'}</span>
-                                                        <ChevronDown className="w-4 h-4 ml-2 flex-shrink-0" style={{ color: '#A59582' }} />
+                                                        <ChevronDown className="w-4 h-4 ml-2 flex-shrink-0 text-[#8E857B]" />
                                                     </button>
                                                 </DropdownMenuTrigger>
-                                                <DropdownMenuContent className="w-[var(--radix-dropdown-menu-trigger-width)] max-h-80 overflow-hidden border shadow-xl rounded-xl p-0" style={{ borderColor: '#E3DAC9', background: '#FFFDF9' }}>
-                                                    {/* Search Input */}
-                                                    <div className="p-2 border-b" style={{ borderColor: '#E3DAC9' }}>
+                                                <DropdownMenuContent className="w-[var(--radix-dropdown-menu-trigger-width)] max-h-80 overflow-hidden rounded-2xl p-0">
+                                                    <div className="p-2 border-b border-[#E6DFD3]">
                                                         <div className="relative">
-                                                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#A59582]" />
+                                                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8E857B]" />
                                                             <input
                                                                 type="text"
                                                                 placeholder="Search documents..."
                                                                 value={documentSearch}
                                                                 onChange={(e) => setDocumentSearch(e.target.value)}
-                                                                className="w-full pl-9 pr-8 h-9 rounded-lg border text-sm focus:outline-none focus:border-[#C5A880]"
-                                                                style={{ background: 'white', borderColor: '#E3DAC9', color: '#2C241B' }}
+                                                                className="w-full pl-9 pr-8 h-9 rounded-lg border border-[#E6DFD3] bg-white text-sm text-[#181512] focus:outline-none focus:border-[#B08D57]"
                                                                 onClick={(e) => e.stopPropagation()}
                                                             />
                                                             {documentSearch && (
                                                                 <button
                                                                     onClick={(e) => { e.stopPropagation(); setDocumentSearch(''); }}
-                                                                    className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded hover:bg-[#E3DAC9]/50 transition-colors"
+                                                                    className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded hover:bg-[#EFECE4]"
                                                                 >
-                                                                    <X className="w-3.5 h-3.5 text-[#A59582]" />
+                                                                    <X className="w-3.5 h-3.5 text-[#8E857B]" />
                                                                 </button>
                                                             )}
                                                         </div>
                                                     </div>
-                                                    {/* Document List */}
-                                                    <div className="max-h-56 overflow-y-auto">
+                                                    <div className="max-h-56 overflow-y-auto p-1">
                                                         {filteredDocuments.length > 0 ? (
                                                             filteredDocuments.map((doc) => (
                                                                 <DropdownMenuItem
                                                                     key={doc.value}
                                                                     onClick={() => { setDocumentType(doc.value); setDocumentSearch(''); }}
-                                                                    className="flex items-center justify-between px-3 py-2.5 cursor-pointer text-sm focus:bg-[#C5A880]/10 focus:text-[#2C241B] mx-1 rounded-lg"
-                                                                    style={{ color: '#2C241B' }}
+                                                                    className="flex items-center justify-between px-3 py-2 cursor-pointer text-sm rounded-xl"
                                                                 >
                                                                     <span className="truncate">{doc.label}</span>
-                                                                    {documentType === doc.value && <Check className="w-3.5 h-3.5 flex-shrink-0 ml-2" style={{ color: '#C5A880' }} />}
+                                                                    {documentType === doc.value && <Check className="w-3.5 h-3.5 flex-shrink-0 ml-2 text-[#B08D57]" />}
                                                                 </DropdownMenuItem>
                                                             ))
                                                         ) : (
-                                                            <div className="px-3 py-6 text-center">
-                                                                <p className="text-sm text-[#A59582]">No documents found</p>
-                                                                <p className="text-xs text-[#A59582]/60 mt-1">Try a different search term</p>
+                                                            <div className="px-3 py-6 text-center text-xs text-[#8E857B]">
+                                                                No documents found
                                                             </div>
                                                         )}
                                                     </div>
@@ -615,49 +605,52 @@ const MapGenerator = () => {
                                         </div>
                                     </div>
 
-                                    {/* Flow Direction */}
-                                    <div className="space-y-5 rounded-xl p-6" style={{ background: 'rgba(197,168,128,0.04)', border: '1px solid #E3DAC9' }}>
+                                    <div className="space-y-4 rounded-2xl p-6 bg-[#F5F2EB]/70 border border-[#E6DFD3]">
                                         <div className="flex items-center gap-2">
-                                            <ArrowRightLeft className="w-4 h-4" style={{ color: '#C5A880' }} />
-                                            <span className="text-[10px] font-bold uppercase tracking-[0.2em]" style={{ color: '#8C7654' }}>Flow Direction</span>
+                                            <ArrowRightLeft className="w-4 h-4 text-[#B08D57]" />
+                                            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8A6A3A]">Flow Direction</span>
                                         </div>
                                         <div className="space-y-1.5">
-                                            <Label className={labelClasses}>Source Origin</Label>
+                                            <Label className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8A6A3A]">Source Origin</Label>
                                             <DropdownMenu modal={false}>
                                                 <DropdownMenuTrigger asChild>
-                                                    <button className="w-full flex items-center justify-between pl-4 pr-3 h-11 rounded-md border text-sm font-mono transition-all focus:outline-none focus:border-[#C5A880]"
-                                                        style={{ background: 'white', borderColor: '#E3DAC9', color: fromFlow ? '#2C241B' : '#A59582' }}>
+                                                    <button className={cn(
+                                                        "w-full flex items-center justify-between pl-4 pr-3 h-11 rounded-xl border border-[#E6DFD3] bg-[#FDFCFA] text-sm font-mono transition-all focus:outline-none focus:border-[#B08D57]",
+                                                        fromFlow ? "text-[#181512]" : "text-[#8E857B]/80"
+                                                    )}>
                                                         <span>{fromFlow || 'Select source flow'}</span>
-                                                        <ChevronDown className="w-4 h-4 ml-2 flex-shrink-0" style={{ color: '#A59582' }} />
+                                                        <ChevronDown className="w-4 h-4 ml-2 flex-shrink-0 text-[#8E857B]" />
                                                     </button>
                                                 </DropdownMenuTrigger>
-                                                <DropdownMenuContent className="w-[var(--radix-dropdown-menu-trigger-width)] max-h-64 overflow-y-auto border shadow-xl rounded-xl p-1" style={{ borderColor: '#E3DAC9', background: '#FFFDF9' }}>
+                                                <DropdownMenuContent className="w-[var(--radix-dropdown-menu-trigger-width)] max-h-64 overflow-y-auto rounded-2xl p-1">
                                                     {FLOW_TYPES.map((flow) => (
                                                         <DropdownMenuItem key={flow} onClick={() => setFromFlow(flow)}
-                                                            className="flex items-center justify-between px-3 py-2 rounded-lg cursor-pointer text-sm font-mono focus:bg-[#C5A880]/10 focus:text-[#2C241B]" style={{ color: '#2C241B' }}>
+                                                            className="flex items-center justify-between px-3 py-2 rounded-xl cursor-pointer text-sm font-mono">
                                                             {flow}
-                                                            {fromFlow === flow && <Check className="w-3.5 h-3.5" style={{ color: '#C5A880' }} />}
+                                                            {fromFlow === flow && <Check className="w-3.5 h-3.5 text-[#B08D57]" />}
                                                         </DropdownMenuItem>
                                                     ))}
                                                 </DropdownMenuContent>
                                             </DropdownMenu>
                                         </div>
                                         <div className="space-y-1.5">
-                                            <Label className={labelClasses}>Target Destination</Label>
+                                            <Label className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8A6A3A]">Target Destination</Label>
                                             <DropdownMenu modal={false}>
                                                 <DropdownMenuTrigger asChild>
-                                                    <button className="w-full flex items-center justify-between pl-4 pr-3 h-11 rounded-md border text-sm font-mono transition-all focus:outline-none focus:border-[#C5A880]"
-                                                        style={{ background: 'white', borderColor: '#E3DAC9', color: toFlow ? '#2C241B' : '#A59582' }}>
+                                                    <button className={cn(
+                                                        "w-full flex items-center justify-between pl-4 pr-3 h-11 rounded-xl border border-[#E6DFD3] bg-[#FDFCFA] text-sm font-mono transition-all focus:outline-none focus:border-[#B08D57]",
+                                                        toFlow ? "text-[#181512]" : "text-[#8E857B]/80"
+                                                    )}>
                                                         <span>{toFlow || 'Select target flow'}</span>
-                                                        <ChevronDown className="w-4 h-4 ml-2 flex-shrink-0" style={{ color: '#A59582' }} />
+                                                        <ChevronDown className="w-4 h-4 ml-2 flex-shrink-0 text-[#8E857B]" />
                                                     </button>
                                                 </DropdownMenuTrigger>
-                                                <DropdownMenuContent className="w-[var(--radix-dropdown-menu-trigger-width)] max-h-64 overflow-y-auto border shadow-xl rounded-xl p-1" style={{ borderColor: '#E3DAC9', background: '#FFFDF9' }}>
+                                                <DropdownMenuContent className="w-[var(--radix-dropdown-menu-trigger-width)] max-h-64 overflow-y-auto rounded-2xl p-1">
                                                     {FLOW_TYPES.map((flow) => (
                                                         <DropdownMenuItem key={flow} onClick={() => setToFlow(flow)}
-                                                            className="flex items-center justify-between px-3 py-2 rounded-lg cursor-pointer text-sm font-mono focus:bg-[#C5A880]/10 focus:text-[#2C241B]" style={{ color: '#2C241B' }}>
+                                                            className="flex items-center justify-between px-3 py-2 rounded-xl cursor-pointer text-sm font-mono">
                                                             {flow}
-                                                            {toFlow === flow && <Check className="w-3.5 h-3.5" style={{ color: '#C5A880' }} />}
+                                                            {toFlow === flow && <Check className="w-3.5 h-3.5 text-[#B08D57]" />}
                                                         </DropdownMenuItem>
                                                     ))}
                                                 </DropdownMenuContent>

@@ -328,48 +328,51 @@ const DocumentFinder = () => {
 
     return (
         <div className="relative min-h-screen">
-            <div className="relative space-y-10 mx-auto p-6 md:p-10 max-w-4xl pb-20 z-10">
+            <div className="relative space-y-8 mx-auto py-8 sm:py-12 max-w-4xl z-10">
 
-                {/* Page Header */}
-                <div className="flex justify-center">
-                    <Badge className="bg-[#C5A880]/10 text-[#8C7654] border border-[#E5DCCB] rounded-full px-6 py-1.5 uppercase tracking-[0.3em] text-[10px] font-sans font-bold shadow-sm">
-                        Document Finder
-                    </Badge>
+                <div className="text-center flex flex-col items-center justify-center space-y-3">
+                    <div className="luxury-eyebrow">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#B08D57]" />
+                        X12 EDI Reference
+                    </div>
+                    <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#181512]">
+                        Document <span className="font-serif italic font-medium text-[#8A6A3A]">Finder</span>
+                    </h1>
+                    <p className="text-sm text-[#575049]">
+                        Instant lookup for X12 transaction codes, functional IDs, and descriptions.
+                    </p>
                 </div>
 
-                {/* Search */}
-                <div className="relative group/search">
-                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 transition-colors group-focus-within/search:text-[#8C7654]" style={{ color: '#A59582' }} />
+                <div className="relative rounded-2xl bg-[#FDFCFA] border border-[#E6DFD3] shadow-luxury-sm transition-all duration-200 focus-within:border-[#B08D57] focus-within:shadow-luxury-md overflow-hidden">
+                    <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8E857B]" />
                     <Input
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        placeholder="Enter EDI Code (e.g., 850, 810)..."
-                        className="h-14 pl-12 pr-6 text-lg font-semibold rounded-3xl border focus-visible:ring-0 focus-visible:border-[#C5A880] transition-all placeholder:font-normal"
-                        style={{ borderColor: '#E3DAC9', background: 'rgba(44,36,27,0.02)', color: '#2C241B' }}
+                        placeholder="Enter EDI Code, ID, or Description (e.g., 850, PO, Invoice)..."
+                        className="h-14 pl-12 pr-6 text-base font-medium border-none bg-transparent focus-visible:ring-0"
                     />
                 </div>
 
-                {/* Results */}
                 <div className="space-y-6">
                     {exactMatch ? (
-                        <div className="animate-in fade-in slide-in-from-bottom-3 duration-400">
-                            <p className="text-[10px] font-bold uppercase tracking-[0.25em] mb-3" style={{ color: '#8C7654' }}>Primary Match</p>
-                            <Card className="border-0 overflow-hidden shadow-xl rounded-3xl border ">
-                                <CardContent className="p-8 flex flex-col md:flex-row items-center gap-8">
-                                    <div className="shrink-0 w-28 h-28 rounded-2xl flex flex-col items-center justify-center shadow-lg" style={{ background: 'linear-gradient(135deg, #C5A880, #A8896A)' }}>
-                                        <Hash className="w-5 h-5 mb-1" style={{ color: 'rgba(255,255,255,0.6)' }} />
-                                        <span className="text-3xl font-bold leading-none" style={{ color: 'rgba(255,255,255,0.6)' }}>{exactMatch.code}</span>
+                        <div className="animate-in fade-in slide-in-from-bottom-3 duration-300">
+                            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#8A6A3A] mb-2.5">Primary Match</p>
+                            <Card className="luxury-card overflow-hidden">
+                                <CardContent className="p-7 flex flex-col md:flex-row items-center gap-6">
+                                    <div className="shrink-0 w-24 h-24 rounded-2xl luxury-header-band border border-[#B08D57]/40 flex flex-col items-center justify-center shadow-luxury-md">
+                                        <Hash className="w-4 h-4 mb-1 text-[#DFC9A6]/70" />
+                                        <span className="text-3xl font-mono font-bold leading-none text-[#F9F7F3]">{exactMatch.code}</span>
                                     </div>
-                                    <div className="flex-1 text-center md:text-left space-y-3">
-                                        <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
-                                            <span className="text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-full" style={{ background: 'rgba(197,168,128,0.12)', color: '#8C7654', border: '1px solid rgba(197,168,128,0.3)' }}>
+                                    <div className="flex-1 text-center md:text-left space-y-2.5">
+                                        <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
+                                            <Badge variant="brass" className="text-[10px] uppercase tracking-wider font-mono">
                                                 ID: {exactMatch.id || 'N/A'}
-                                            </span>
-                                            <span className="text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-full" style={{ background: 'rgba(44,36,27,0.05)', color: '#A59582', border: '1px solid #E3DAC9' }}>
+                                            </Badge>
+                                            <Badge variant="outline" className="text-[10px] uppercase tracking-wider">
                                                 X12 STANDARD
-                                            </span>
+                                            </Badge>
                                         </div>
-                                        <h3 className="text-2xl md:text-3xl font-bold leading-tight" style={{ color: '#2C241B' }}>
+                                        <h3 className="text-2xl font-semibold text-[#181512]">
                                             {exactMatch.description}
                                         </h3>
                                     </div>
@@ -377,20 +380,21 @@ const DocumentFinder = () => {
                             </Card>
                         </div>
                     ) : search.length > 0 && filteredDocs.length === 0 ? (
-                        <div className="text-center py-16 space-y-4">
-                            <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto" style={{ background: 'rgba(197,168,128,0.08)', border: '1px solid #E3DAC9' }}>
-                                <Info className="w-7 h-7" style={{ color: '#C5A880' }} />
+                        <div className="text-center py-16 space-y-3">
+                            <div className="w-14 h-14 rounded-full flex items-center justify-center mx-auto bg-[#F5EFE4] border border-[#E6DFD3]">
+                                <Info className="w-6 h-6 text-[#B08D57]" />
                             </div>
-                            <p className="text-base font-medium" style={{ color: '#A59582' }}>No document matches "{search}"</p>
+                            <p className="text-sm font-medium text-[#575049]">No document matches "{search}"</p>
                         </div>
                     ) : null}
 
-                    {/* Suggestions Grid */}
                     {filteredDocs.length > 0 && (
-                        <div className="space-y-4">
-                            <p className="text-[10px] font-bold uppercase tracking-[0.25em]" style={{ color: '#A59582' }}>
-                                {exactMatch ? '' : 'Potential Matches'}
-                            </p>
+                        <div className="space-y-3">
+                            {!exactMatch && (
+                                <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#8E857B]">
+                                    Potential Matches
+                                </p>
+                            )}
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                                 {filteredDocs
                                     .filter(d => d.code !== exactMatch?.code)
@@ -399,17 +403,16 @@ const DocumentFinder = () => {
                                         <div
                                             key={doc.code}
                                             onClick={() => setSearch(doc.code)}
-                                            className="flex items-center gap-5 p-4 rounded-3xl border cursor-pointer group/item transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
-                                            style={{ background: '#FDFDFB', borderColor: '#E3DAC9' }}
+                                            className="luxury-card-hover flex items-center gap-4 p-4 cursor-pointer group/item"
                                         >
-                                            <div className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 transition-all group-hover/item:shadow-sm" style={{ background: 'rgba(197,168,128,0.08)', border: '1px solid #E3DAC9' }}>
-                                                <span className="text-base font-bold transition-colors group-hover/item:text-[#8C7654]" style={{ color: '#C5A880' }}>
+                                            <div className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 bg-[#F5EFE4] border border-[#E6DFD3] group-hover/item:bg-[#181512] transition-colors">
+                                                <span className="text-sm font-mono font-bold text-[#8A6A3A] group-hover/item:text-[#DFC9A6] transition-colors">
                                                     {doc.code}
                                                 </span>
                                             </div>
                                             <div className="flex-1 min-w-0">
-                                                <p className="text-[9px] font-bold uppercase tracking-widest mb-0.5" style={{ color: '#C5A880' }}>{doc.id}</p>
-                                                <h4 className="font-semibold text-sm truncate transition-colors group-hover/item:text-[#8C7654]" style={{ color: '#2C241B' }}>
+                                                <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#B08D57]">{doc.id || 'EDI'}</p>
+                                                <h4 className="font-semibold text-sm truncate text-[#181512] group-hover/item:text-[#8A6A3A] transition-colors">
                                                     {doc.description}
                                                 </h4>
                                             </div>
@@ -420,20 +423,18 @@ const DocumentFinder = () => {
                     )}
                 </div>
 
-                {/* Popular Tags */}
-                <div className="pt-6 border-t" style={{ borderColor: '#E3DAC9' }}>
-                    <div className="flex items-center gap-4 mb-5">
-                        <div className="h-px flex-1" style={{ background: 'linear-gradient(to right, transparent, #E3DAC9)' }} />
-                        <p className="text-[10px] font-bold uppercase tracking-[0.25em]" style={{ color: '#A59582' }}>Popular Searches</p>
-                        <div className="h-px flex-1" style={{ background: 'linear-gradient(to left, transparent, #E3DAC9)' }} />
+                <div className="pt-6 border-t border-[#E6DFD3]">
+                    <div className="flex items-center gap-4 mb-4">
+                        <div className="h-px flex-1 bg-gradient-to-r from-transparent to-[#E6DFD3]" />
+                        <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#8E857B]">Popular Codes</p>
+                        <div className="h-px flex-1 bg-gradient-to-l from-transparent to-[#E6DFD3]" />
                     </div>
                     <div className="flex flex-wrap justify-center gap-2">
                         {['850', '810', '855', '856', '820', '830', '997'].map(tag => (
                             <button
                                 key={tag}
                                 onClick={() => setSearch(tag)}
-                                className="px-5 py-2 rounded-full text-xs font-bold uppercase tracking-widest border transition-all hover:scale-105"
-                                style={{ background: '#FDFDFB', borderColor: '#E3DAC9', color: '#8C7654' }}
+                                className="px-4 py-1.5 rounded-full text-xs font-mono font-semibold border border-[#E6DFD3] bg-[#FDFCFA] text-[#8A6A3A] hover:bg-[#181512] hover:text-[#DFC9A6] hover:border-[#181512] transition-all"
                             >
                                 {tag}
                             </button>

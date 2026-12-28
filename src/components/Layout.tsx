@@ -1,20 +1,37 @@
-import { ReactNode, useState, useRef } from 'react';
+import { ReactNode, useState, useMemo, useRef, useEffect, ComponentType } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/lib/auth';
-import { Code2, TrendingUp, Users, BookOpen, ChevronDown, ChevronRight, ChevronLeft, Calendar, Trophy, User, FolderPen, LogOut, Terminal, Table2, Wrench, Search, Puzzle } from 'lucide-react';
+import {
+  Code2,
+  Users,
+  BookOpen,
+  ChevronRight,
+  Calendar,
+  Trophy,
+  User,
+  FolderPen,
+  LogOut,
+  Terminal,
+  Table2,
+  Search,
+  Puzzle,
+  Menu,
+  PanelLeftClose,
+  PanelLeftOpen,
+  ChevronsUpDown,
+  Sparkles,
+} from 'lucide-react';
 import { NavLink } from './NavLink';
 import { useUserRole } from '@/hooks/useUserRole';
 import { useHiveAccess } from '@/hooks/useHiveAccess';
 import { QuickLinks } from './QuickLinks';
 import { NyraFloatingButton } from './NyraFloatingButton';
-import { SiChinaeasternairlines } from "react-icons/si";
-import { MdOutlineInsights } from "react-icons/md";
-import { TbLogs } from "react-icons/tb";
-import { SiJira } from "react-icons/si";
+import { SiChinaeasternairlines, SiJira } from 'react-icons/si';
+import { MdOutlineInsights } from 'react-icons/md';
+import { TbLogs } from 'react-icons/tb';
 import { FarewellBanner } from './FarewellBanner';
-
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -22,379 +39,544 @@ import {
   DropdownMenuTrigger,
   DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu';
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from '@/components/ui/sheet';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@/components/ui/tooltip';
 
 interface LayoutProps {
   children: ReactNode;
 }
 
-const Layout = ({ children }: LayoutProps) => {
+interface NavItem {
+  to: string;
+  icon: ComponentType<{ className?: string }>;
+  label: string;
+  description: string;
+  badge?: string;
+}
+
+interface NavGroup {
+  id: string;
+  label: string;
+  items: NavItem[];
+}
+
+const SIDEBAR_STORAGE_KEY = 'wasp_sidebar_collapsed';
+
+const ROUTE_TITLES: Record<string, { section: string; label: string; description: string }> = {
+  '/': { section: 'Ecosystem', label: 'Library', description: 'Code Asset Repository' },
+  '/wiki': { section: 'Ecosystem', label: 'Wiki', description: 'Documentation & Guides' },
+  '/scripts': { section: 'Ecosystem', label: 'Scripts', description: 'Automated Utilities' },
+  '/maps': { section: 'Ecosystem', label: 'Maps', description: 'Reference Maps Library' },
+  '/status': { section: 'Operations', label: 'Logs', description: 'Daily Activity Tracking' },
+  '/leaderboard': { section: 'Operations', label: 'Ranks', description: 'Team Contribution Metrics' },
+  '/leaves': { section: 'Operations', label: 'Leaves', description: 'Time-off Management' },
+  '/insight-studio': { section: 'Operations', label: 'Insight Studio', description: 'Executive Telemetry & BI' },
+  '/csv-visualizer': { section: 'Tools', label: 'CSV Visualizer', description: 'Data Table Inspection' },
+  '/map-generator': { section: 'Tools', label: 'Map Generator', description: 'Generate Map Name' },
+  '/document-finder': { section: 'Tools', label: 'Document Finder', description: 'Search EDI Documents' },
+  '/hive': { section: 'Tools', label: 'Hive', description: 'Chrome Extension' },
+  '/lumen': { section: 'Intelligence', label: 'Lumen AI', description: 'AI Engineering Assistant' },
+  '/users': { section: 'Administration', label: 'People', description: 'Team & Role Management' },
+  '/account': { section: 'Account', label: 'Account Settings', description: 'Profile & Security' },
+};
+
+function getInitials(name?: string | null, email?: string | null): string {
+  const source = (name || email || 'W').trim();
+  const parts = source.split(/[\s.@_-]+/).filter(Boolean);
+  if (parts.length >= 2) {
+    return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
+  }
+  return source.slice(0, 2).toUpperCase();
+}
+
+export function Layout({ children }: LayoutProps) {
   const { user, signOut } = useAuth();
   const { isSuperUser, role } = useUserRole();
   const { hasAccess: hasHiveAccess } = useHiveAccess();
   const navigate = useNavigate();
   const location = useLocation();
+
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showBanner, setShowBanner] = useState(false);
+  const mainRef = useRef<HTMLElement>(null);
 
-  // AI Agent minimized bubble navbar state
-  const isAiAgent = location.pathname === '/lumen' || location.pathname.startsWith('/lumen');
-  const [isNavHovered, setIsNavHovered] = useState(false);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const leaveTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-
-  const isBubbleExpanded = isNavHovered || isMenuOpen;
-
-  const handleMouseEnter = () => {
-    if (leaveTimeoutRef.current) {
-      clearTimeout(leaveTimeoutRef.current);
-      leaveTimeoutRef.current = null;
+  useEffect(() => {
+    mainRef.current?.scrollTo({ top: 0 });
+  }, [location.pathname]);
+  const [isCollapsed, setIsCollapsed] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(SIDEBAR_STORAGE_KEY) === 'true';
+    } catch {
+      return false;
     }
-    setIsNavHovered(true);
+  });
+  // On /lumen, default the main sidebar to an icon rail so Lumen's internal history drawer has space,
+  // while still letting the user explicitly expand or collapse it for the current visit.
+  const [lumenCollapsedOverride, setLumenCollapsedOverride] = useState<boolean | null>(null);
+
+  const isAiAgent = location.pathname === '/lumen';
+  const effectiveCollapsed = isAiAgent
+    ? (lumenCollapsedOverride ?? true)
+    : isCollapsed;
+
+  const toggleSidebar = () => {
+    if (isAiAgent) {
+      setLumenCollapsedOverride((prev) => !(prev ?? true));
+      return;
+    }
+    setIsCollapsed((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem(SIDEBAR_STORAGE_KEY, String(next));
+      } catch {
+        // Ignore storage write failures in restricted environments
+      }
+      return next;
+    });
   };
 
-  const handleMouseLeave = () => {
-    if (leaveTimeoutRef.current) {
-      clearTimeout(leaveTimeoutRef.current);
+  const navGroups: NavGroup[] = useMemo(() => {
+    const groups: NavGroup[] = [
+      {
+        id: 'ecosystem',
+        label: 'Ecosystem',
+        items: [
+          { to: '/', icon: Code2, label: 'Library', description: 'Code Asset Repository' },
+          { to: '/wiki', icon: BookOpen, label: 'Wiki', description: 'Documentation & Guides' },
+          { to: '/scripts', icon: Terminal, label: 'Scripts', description: 'Automated Utilities' },
+          { to: '/maps', icon: SiJira, label: 'Maps', description: 'Reference Maps Library' },
+        ],
+      },
+      {
+        id: 'operations',
+        label: 'Operations',
+        items: [
+          { to: '/status', icon: TbLogs, label: 'Logs', description: 'Daily Activity Tracking' },
+          { to: '/leaderboard', icon: Trophy, label: 'Ranks', description: 'Team Contribution Metrics' },
+          { to: '/leaves', icon: Calendar, label: 'Leaves', description: 'Time-off Management' },
+          ...(role === 'owner' || role === 'manager'
+            ? [{ to: '/insight-studio', icon: MdOutlineInsights, label: 'Insight Studio', description: 'Executive Telemetry & BI' }]
+            : []),
+        ],
+      },
+      {
+        id: 'tools',
+        label: 'Tools',
+        items: [
+          { to: '/csv-visualizer', icon: Table2, label: 'CSV Visualizer', description: 'Data Table Inspection' },
+          { to: '/map-generator', icon: FolderPen, label: 'Map Name Generator', description: 'Generate Map Name' },
+          { to: '/document-finder', icon: Search, label: 'Document Finder', description: 'Search EDI Documents' },
+          ...(hasHiveAccess
+            ? [{ to: '/hive', icon: Puzzle, label: 'Hive', description: 'Chrome Extension' }]
+            : []),
+        ],
+      },
+      {
+        id: 'intelligence',
+        label: 'Intelligence',
+        items: [
+          {
+            to: '/lumen',
+            icon: SiChinaeasternairlines,
+            label: 'Lumen AI',
+            description: 'AI Engineering Assistant',
+            badge: 'AI',
+          },
+        ],
+      },
+    ];
+
+    if (isSuperUser) {
+      groups.push({
+        id: 'admin',
+        label: 'Administration',
+        items: [
+          { to: '/users', icon: Users, label: 'People', description: 'Team & Role Management' },
+        ],
+      });
     }
-    leaveTimeoutRef.current = setTimeout(() => {
-      setIsNavHovered(false);
-    }, 250);
+
+    return groups;
+  }, [role, hasHiveAccess, isSuperUser]);
+
+  const currentMeta = ROUTE_TITLES[location.pathname] ?? {
+    section: 'Workspace',
+    label: 'Overview',
+    description: 'WASP Engineering Platform',
   };
 
-  const toolsItems = [
-    { to: '/csv-visualizer', icon: Table2, label: 'CSV Visualizer', description: 'Data Table Inspection' },
-    { to: '/map-generator', icon: FolderPen, label: 'Map Name Generator', description: 'Generate Map Name' },
-    { to: '/document-finder', icon: Search, label: 'Document Finder', description: 'Search EDI Documents' },
-    ...(hasHiveAccess ? [{ to: '/hive', icon: Puzzle, label: 'Hive', description: 'Chrome Extension' }] : []),
-  ];
+  const displayName =
+    (user?.user_metadata?.full_name as string | undefined) ||
+    user?.email?.split('@')[0] ||
+    'Member';
+  const initials = getInitials(user?.user_metadata?.full_name as string | undefined, user?.email);
 
-  const isToolsActive = toolsItems.some(item => location.pathname === item.to);
+  const renderNavLink = (item: NavItem, collapsed: boolean, onSelect?: () => void) => {
+    const Icon = item.icon;
+    const isActive =
+      item.to === '/'
+        ? location.pathname === '/'
+        : location.pathname === item.to || location.pathname.startsWith(`${item.to}/`);
 
-  // Reusable Navigation links component
-  const renderNavLinks = (compact = false) => (
-    <nav className="flex items-center gap-1.5 xl:gap-3">
-      {/* Ecosystem Dropdown */}
-      <DropdownMenu modal={false} onOpenChange={isAiAgent ? setIsMenuOpen : undefined}>
-        <DropdownMenuTrigger asChild>
-          <Button
-            variant="ghost"
-            size="sm"
-            className={cn(
-              "rounded-full h-auto flex items-center gap-1.5 font-sans font-bold uppercase tracking-[0.15em] transition-all duration-500 ease-out hover:scale-105 transform-gpu",
-              compact ? "px-3 py-1.5 text-[10px]" : "px-5 py-2.5 text-[11px]",
-              ['/', '/wiki', '/scripts', '/maps', '/ai-agent'].includes(location.pathname)
-                ? 'bg-[#2C241B] text-[#EFEAE2] shadow-lg shadow-[#2C241B]/15 hover:bg-[#38322D] hover:text-white'
-                : 'text-[#5C5040] hover:bg-[#C5A880]/10 hover:text-[#2C241B]'
-            )}
-          >
-            <Code2 className={compact ? "h-3.5 w-3.5" : "h-4 w-4"} />
-            <span>Ecosystem</span>
-            <ChevronDown className={cn("h-3 w-3 transition-transform duration-500 ease-out", ['/', '/wiki', '/scripts', '/maps', '/ai-agent'].includes(location.pathname) && "rotate-180")} />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="center" className="bg-[#FDFDFB]/95 backdrop-blur-xl border border-[#E5DCCB] rounded-3xl p-3 min-w-[280px] shadow-[0_30px_90px_rgba(197,168,128,0.18)] animate-in zoom-in-95 fade-in-0 duration-300 z-50">
-          {[
-            { to: '/', icon: Code2, label: 'Library', description: 'Code Asset Repository' },
-            { to: '/wiki', icon: BookOpen, label: 'Wiki', description: 'Documentation & Guides' },
-            { to: '/scripts', icon: Terminal, label: 'Scripts', description: 'Automated utilities' },
-            { to: '/maps', icon: SiJira, label: 'Maps', description: 'Reference Maps Library' },
-          ].map((item) => (
-            <DropdownMenuItem key={item.to} asChild className="rounded-2xl focus:bg-[#FAF8F5] p-3 transition-all duration-500 ease-out group cursor-pointer border border-transparent hover:border-[#E5DCCB]/50 transform-gpu">
-              <NavLink to={item.to} className="flex items-start gap-4 w-full">
-                <div className="bg-[#C5A880]/10 text-[#8C7654] p-2.5 rounded-xl group-hover:bg-gradient-to-br group-hover:from-[#E2D4BF] group-hover:via-[#BFA378] group-hover:to-[#997C53] group-hover:text-white transition-all duration-500 ease-out shadow-sm group-hover:scale-110">
-                  <item.icon className="h-4 w-4 drop-shadow-sm" />
-                </div>
-                <div className="flex flex-col gap-1 mt-0.5">
-                  <span className="font-sans font-bold text-sm tracking-wide text-[#2C241B] group-hover:text-[#94764D] transition-colors duration-500">{item.label}</span>
-                  <span className="text-[10px] font-sans font-medium text-[#A59582]">{item.description}</span>
-                </div>
-              </NavLink>
-            </DropdownMenuItem>
-          ))}
-        </DropdownMenuContent>
-      </DropdownMenu>
-
-      {/* Operations Dropdown */}
-      <DropdownMenu modal={false} onOpenChange={isAiAgent ? setIsMenuOpen : undefined}>
-        <DropdownMenuTrigger asChild>
-          <Button
-            variant="ghost"
-            size="sm"
-            className={cn(
-              "rounded-full h-auto flex items-center gap-1.5 font-sans font-bold uppercase tracking-[0.15em] transition-all duration-500 ease-out hover:scale-105 transform-gpu",
-              compact ? "px-3 py-1.5 text-[10px]" : "px-5 py-2.5 text-[11px]",
-              ['/status', '/leaderboard', '/leaves'].includes(location.pathname)
-                ? 'bg-[#2C241B] text-[#EFEAE2] shadow-lg shadow-[#2C241B]/15 hover:bg-[#38322D] hover:text-white'
-                : 'text-[#5C5040] hover:bg-[#C5A880]/10 hover:text-[#2C241B]'
-            )}
-          >
-            <TrendingUp className={compact ? "h-3.5 w-3.5" : "h-4 w-4"} />
-            <span>Operations</span>
-            <ChevronDown className={cn("h-3 w-3 transition-transform duration-500 ease-out", ['/status', '/leaderboard', '/leaves'].includes(location.pathname) && "rotate-180")} />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="center" className="bg-[#FDFDFB]/95 backdrop-blur-xl border border-[#E5DCCB] rounded-3xl p-3 min-w-[280px] shadow-[0_30px_90px_rgba(197,168,128,0.18)] animate-in zoom-in-95 fade-in-0 duration-300 z-50">
-          {[
-            { to: '/status', icon: TbLogs, label: 'Logs', description: 'Daily Activity Tracking' },
-            { to: '/leaderboard', icon: Trophy, label: 'Ranks', description: 'Team Contribution Metrics' },
-            { to: '/leaves', icon: Calendar, label: 'Leaves', description: 'Time-off Management' },
-            ...(role === 'owner' || role === 'manager' ? [{ to: '/insight-studio', icon: MdOutlineInsights, label: 'Insight Studio', description: 'Powerful insights, instantly.' }] : []),
-          ].map((item) => (
-            <DropdownMenuItem key={item.to} asChild className="rounded-2xl focus:bg-[#FAF8F5] p-3 transition-all duration-500 ease-out group cursor-pointer border border-transparent hover:border-[#E5DCCB]/50 transform-gpu">
-              <NavLink to={item.to} className="flex items-start gap-4 w-full">
-                <div className="bg-[#C5A880]/10 text-[#8C7654] p-2.5 rounded-xl group-hover:bg-gradient-to-br group-hover:from-[#E2D4BF] group-hover:via-[#BFA378] group-hover:to-[#997C53] group-hover:text-white transition-all duration-500 ease-out shadow-sm group-hover:scale-110">
-                  <item.icon className="h-4 w-4 drop-shadow-sm" />
-                </div>
-                <div className="flex flex-col gap-1 mt-0.5">
-                  <span className="font-sans font-bold text-sm tracking-wide text-[#2C241B] group-hover:text-[#94764D] transition-colors duration-500">{item.label}</span>
-                  <span className="text-[10px] font-sans font-medium text-[#A59582]">{item.description}</span>
-                </div>
-              </NavLink>
-            </DropdownMenuItem>
-          ))}
-        </DropdownMenuContent>
-      </DropdownMenu>
-
-      {/* Tools Dropdown */}
-      <DropdownMenu modal={false} onOpenChange={isAiAgent ? setIsMenuOpen : undefined}>
-        <DropdownMenuTrigger asChild>
-          <Button
-            variant="ghost"
-            size="sm"
-            className={cn(
-              "rounded-full h-auto flex items-center gap-1.5 font-sans font-bold uppercase tracking-[0.15em] transition-all duration-500 ease-out hover:scale-105 transform-gpu",
-              compact ? "px-3 py-1.5 text-[10px]" : "px-5 py-2.5 text-[11px]",
-              isToolsActive
-                ? 'bg-[#2C241B] text-[#EFEAE2] shadow-lg shadow-[#2C241B]/15 hover:bg-[#38322D] hover:text-white'
-                : 'text-[#5C5040] hover:bg-[#C5A880]/10 hover:text-[#2C241B]'
-            )}
-          >
-            <Wrench className={compact ? "h-3.5 w-3.5" : "h-4 w-4"} />
-            <span>Tools</span>
-            <ChevronDown className={cn("h-3 w-3 transition-transform duration-500 ease-out", isToolsActive && "rotate-180")} />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="center" className="bg-[#FDFDFB]/95 backdrop-blur-xl border border-[#E5DCCB] rounded-3xl p-3 min-w-[280px] shadow-[0_30px_90px_rgba(197,168,128,0.18)] animate-in zoom-in-95 fade-in-0 duration-300 z-50">
-          {toolsItems.map((item) => (
-            <DropdownMenuItem key={item.label} asChild className="rounded-2xl focus:bg-[#FAF8F5] p-3 transition-all duration-500 ease-out group cursor-pointer border border-transparent hover:border-[#E5DCCB]/50 transform-gpu">
-              <NavLink to={item.to} className="flex items-start gap-4 w-full">
-                <div className="bg-[#C5A880]/10 text-[#8C7654] p-2.5 rounded-xl group-hover:bg-gradient-to-br group-hover:from-[#E2D4BF] group-hover:via-[#BFA378] group-hover:to-[#997C53] group-hover:text-white transition-all duration-500 ease-out shadow-sm group-hover:scale-110">
-                  <item.icon className="h-4 w-4 drop-shadow-sm" />
-                </div>
-                <div className="flex flex-col gap-1 mt-0.5">
-                  <span className="font-sans font-bold text-sm tracking-wide text-[#2C241B] group-hover:text-[#94764D] transition-colors duration-500">{item.label}</span>
-                  <span className="text-[10px] font-sans font-medium text-[#A59582]">{item.description}</span>
-                </div>
-              </NavLink>
-            </DropdownMenuItem>
-          ))}
-        </DropdownMenuContent>
-      </DropdownMenu>
-
-      {/* People */}
-      {isSuperUser && (
-        <NavLink
-          to="/users"
+    const linkEl = (
+      <NavLink
+        key={item.to}
+        to={item.to}
+        end={item.to === '/'}
+        onClick={onSelect}
+        className={cn(
+          'group relative flex items-center rounded-xl text-[13px] transition-all duration-150 select-none',
+          collapsed ? 'h-10 w-10 mx-auto justify-center px-0' : 'h-9 px-3 gap-2.5 w-full',
+          isActive
+            ? 'bg-[#F4EFE6] text-[#181512] font-semibold border border-[#E6DFD3] shadow-xs'
+            : 'text-[#5C5449] font-medium border border-transparent hover:bg-[#F7F5F0] hover:text-[#181512]',
+        )}
+      >
+        {isActive && !collapsed && (
+          <span
+            aria-hidden="true"
+            className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r-full bg-[#B08D57]"
+          />
+        )}
+        <Icon
           className={cn(
-            "rounded-full h-auto flex items-center gap-1.5 font-sans font-bold uppercase tracking-[0.15em] transition-all duration-500 ease-out hover:scale-105 transform-gpu",
-            compact ? "px-3 py-1.5 text-[10px]" : "px-5 py-2.5 text-[11px]"
+            'h-4 w-4 shrink-0 transition-colors',
+            isActive ? 'text-[#8A6A3A]' : 'text-[#787065] group-hover:text-[#181512]',
           )}
-          activeClassName="bg-[#2C241B] text-[#EFEAE2] shadow-lg shadow-[#2C241B]/15 hover:bg-[#38322D] hover:text-white"
-        >
-          <Users className={compact ? "h-3.5 w-3.5" : "h-4 w-4"} />
-          <span>People</span>
-        </NavLink>
-      )}
-    </nav>
-  );
+        />
+        {!collapsed && (
+          <>
+            <span className="truncate flex-1">{item.label}</span>
+            {item.badge && (
+              <span className="text-[10px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-[#181512] text-[#DFC9A6]">
+                {item.badge}
+              </span>
+            )}
+          </>
+        )}
+      </NavLink>
+    );
 
-  // Reusable Profile dropdown component
-  const renderProfile = (compact = false) => {
-    if (!user) return null;
+    if (!collapsed) {
+      return linkEl;
+    }
+
     return (
-      <DropdownMenu modal={false} onOpenChange={isAiAgent ? setIsMenuOpen : undefined}>
-        <DropdownMenuTrigger asChild>
-          <Button className={cn(
-            "flex items-center gap-2.5 bg-transparent hover:bg-[#C5A880]/10 rounded-full h-auto group transition-all duration-500 ease-out hover:scale-105 active:scale-95 border border-transparent hover:border-[#E5DCCB]/50 transform-gpu",
-            compact ? "px-1.5 py-1 pr-2.5" : "px-2 py-1 pr-4"
-          )}>
-            <div className={cn(
-              "rounded-full bg-gradient-to-br from-[#E2D4BF] via-[#BFA378] to-[#997C53] flex items-center justify-center p-[2px] shadow-md group-hover:shadow-[#C5A880]/30 transition-shadow duration-500 flex-shrink-0",
-              compact ? "h-8 w-8" : "h-10 w-10"
-            )}>
-              <div className="flex h-full w-full items-center justify-center rounded-full bg-[#FDFDFB] overflow-hidden border border-white/50">
-                {user.user_metadata?.avatar ? (
-                  <img src={user.user_metadata.avatar} alt="Avatar" className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110 transform-gpu" />
-                ) : (
-                  <User className={compact ? "h-4 w-4 text-[#8C7654]" : "h-5 w-5 text-[#8C7654]"} />
-                )}
-              </div>
-            </div>
-            <div className="hidden sm:flex flex-col items-start leading-tight">
-              <span className={cn("font-sans font-bold text-[#2C241B] truncate tracking-wide", compact ? "text-[11px] max-w-[90px]" : "text-xs max-w-[120px]")}>
-                {user.user_metadata.full_name}
-              </span>
-              <span className="text-[8px] font-sans font-bold text-[#8C7654] uppercase tracking-[0.2em] mt-0.5">
-                {role}
-              </span>
-            </div>
-            <ChevronDown className="h-3 w-3 text-[#A59582] group-hover:text-[#2C241B] transition-colors duration-500" />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="bg-[#FDFDFB]/95 backdrop-blur-xl border border-[#E5DCCB] rounded-2xl p-2 min-w-[220px] shadow-[0_30px_90px_rgba(197,168,128,0.18)] mt-2 animate-in zoom-in-95 fade-in-0 duration-300 z-50">
-          <DropdownMenuItem onClick={() => navigate('/account')} className="rounded-xl focus:bg-[#2C241B] text-[#2C241B] p-3 cursor-pointer transition-all duration-300 ease-out group">
-            <User className="h-4 w-4 mr-3 text-[#8C7654] group-hover:text-white transition-colors" />
-            <span className="font-sans font-bold tracking-wide group-data-[highlighted]:text-white">Personal Account</span>
-          </DropdownMenuItem>
-          <DropdownMenuSeparator className="bg-[#E5DCCB]/50 my-1" />
-          <DropdownMenuItem onClick={() => signOut()} className="rounded-xl focus:bg-[#2C241B] p-3 cursor-pointer text-[#8C2B2B] font-sans font-bold tracking-wide transition-all duration-300 ease-out group">
-            <LogOut className="h-4 w-4 mr-3 text-[#8C2B2B] group-hover:text-white" />
-            <span className="font-sans font-bold tracking-wide group-data-[highlighted]:text-white">Deauthorize Session</span>
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+      <Tooltip key={item.to} delayDuration={120}>
+        <TooltipTrigger asChild>{linkEl}</TooltipTrigger>
+        <TooltipContent
+          side="right"
+          sideOffset={10}
+          className="bg-[#181512] text-[#F9F7F3] border-[#332E27] shadow-luxury-md px-3 py-1.5"
+        >
+          <p className="text-xs font-semibold leading-tight">{item.label}</p>
+          <p className="text-[11px] text-[#DFC9A6]/80 leading-tight mt-0.5">{item.description}</p>
+        </TooltipContent>
+      </Tooltip>
     );
   };
 
-  return (
-    <div className="flex min-h-screen flex-col select-none">
-      {/* 1. ON AI AGENT PAGE: Minimized bubble navbar at top-right, smoothly expanding right-to-left on hover */}
-      {isAiAgent ? (
-        <aside
-          className="fixed top-3.5 right-4 z-50 flex items-center justify-end"
-          onMouseEnter={handleMouseEnter}
-          onMouseLeave={handleMouseLeave}
-        >
-          <div
-            className={cn(
-              "flex items-center rounded-full border border-[#E5DCCB] bg-[#FDFDFB]/95 backdrop-blur-2xl transition-all duration-500 ease-out origin-right transform-gpu",
-              isBubbleExpanded
-                ? "shadow-[0_25px_60px_rgba(197,168,128,0.25)] p-1.5 pl-4 pr-2 gap-3 max-w-[95vw]"
-                : "shadow-[0_10px_25px_rgba(197,168,128,0.18)] px-3 py-1.5 cursor-pointer hover:shadow-[0_15px_35px_rgba(197,168,128,0.25)] hover:scale-105"
-            )}
-            onClick={() => {
-              if (!isBubbleExpanded) setIsNavHovered(true);
-            }}
-          >
-            {!isBubbleExpanded ? (
-              /* Minimized Floating Bubble */
-              <div className="flex items-center gap-2 select-none group">
-                <div className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[#E2D4BF] via-[#BFA378] to-[#997C53] shadow-md shadow-[#C5A880]/30 group-hover:rotate-12 transition-all duration-500 ease-out border border-[#F0E6D2] relative transform-gpu flex-shrink-0">
-                  <div className="absolute inset-0.5 rounded-full border border-white/40" />
-                  <SiChinaeasternairlines className="h-3.5 w-3.5 text-white drop-shadow-sm relative z-10" />
-                </div>
-                <div className="flex flex-col leading-none pr-0.5">
-                  <span className="text-[11px] font-cinzel font-bold tracking-[0.12em] bg-clip-text text-transparent bg-gradient-to-r from-[#2C241B] via-[#94764D] to-[#2C241B]">WASP</span>
-                  <span className="text-[7px] font-sans font-bold text-[#8C7654] tracking-[0.2em] uppercase mt-0.5">HUB</span>
-                </div>
-                {user && (
-                  <div className="h-6 w-6 rounded-full overflow-hidden border border-[#E5DCCB] flex-shrink-0">
-                    {user.user_metadata?.avatar ? (
-                      <img src={user.user_metadata.avatar} alt="Avatar" className="w-full h-full object-cover" />
-                    ) : (
-                      <div className="w-full h-full bg-[#E2D4BF] flex items-center justify-center">
-                        <User className="h-3 w-3 text-[#8C7654]" />
-                      </div>
-                    )}
-                  </div>
-                )}
-                <div className="flex items-center text-[#8C7654] pl-0.5 group-hover:-translate-x-1 transition-transform duration-300">
-                  <ChevronLeft className="h-3.5 w-3.5 text-[#8C7654]" />
-                </div>
-              </div>
-            ) : (
-              /* Expanded Full Navbar (Expands from right to left) */
-              <div className="flex items-center gap-2.5 animate-in fade-in slide-in-from-right-4 duration-300">
-                {/* Logo & Brand */}
-                <div
-                  className="flex items-center gap-2.5 cursor-pointer group flex-shrink-0 mr-1"
-                  onClick={() => navigate('/')}
-                >
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#E2D4BF] via-[#BFA378] to-[#997C53] shadow-md shadow-[#C5A880]/30 group-hover:rotate-12 transition-all duration-500 ease-out border border-[#F0E6D2] relative transform-gpu flex-shrink-0">
-                    <div className="absolute inset-0.5 rounded-full border border-white/40" />
-                    <SiChinaeasternairlines className="h-4 w-4 text-white drop-shadow-md relative z-10" />
-                  </div>
-                  <div className="flex flex-col leading-none">
-                    <span className="text-base font-cinzel font-semibold tracking-[0.1em] bg-clip-text text-transparent bg-gradient-to-r from-[#2C241B] via-[#94764D] to-[#2C241B]">WASP</span>
-                    <span className="text-[7.5px] font-sans font-bold text-[#8C7654] tracking-[0.2em] uppercase mt-0.5">SIGNED BUILD</span>
-                  </div>
-                </div>
-
-                <div className="h-5 w-[1px] bg-[#E5DCCB]/70" />
-
-                {/* Nav Links */}
-                {renderNavLinks(true)}
-
-                <div className="h-5 w-[1px] bg-[#E5DCCB]/70" />
-
-                {/* Profile */}
-                {renderProfile(true)}
-
-                {/* Minimize Button */}
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setIsNavHovered(false);
-                    setIsMenuOpen(false);
-                  }}
-                  className="h-7 w-7 rounded-full flex items-center justify-center text-[#8C7654] hover:text-[#2C241B] hover:bg-[#C5A880]/15 transition-colors"
-                  title="Minimize Navigation"
-                >
-                  <ChevronRight className="h-3.5 w-3.5" />
-                </button>
-              </div>
-            )}
+  const renderNavGroups = (collapsed: boolean, onSelect?: () => void) => (
+    <nav aria-label="Primary navigation" className="flex-1 min-h-0 overflow-y-auto px-2.5 py-4 space-y-5">
+      {navGroups.map((group, idx) => (
+        <div key={group.id} className="space-y-1">
+          {!collapsed ? (
+            <p className="px-3 pb-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9A9185]">
+              {group.label}
+            </p>
+          ) : (
+            idx > 0 && <div className="mx-3 my-2 border-t border-[#EFECE4]" />
+          )}
+          <div className="space-y-0.5">
+            {group.items.map((item) => renderNavLink(item, collapsed, onSelect))}
           </div>
-        </aside>
-      ) : (
-        /* 2. ON ALL OTHER PAGES: Standard floating top navbar */
-        <header className="fixed top-4 left-0 right-0 z-50 px-6 transition-all duration-500 ease-out">
-          <div className="container mx-auto">
-            <div className="rounded-[2.5rem] px-8 py-3 flex items-center justify-between shadow-[0_20px_40px_rgba(197,168,128,0.15)] backdrop-blur-2xl border border-[#E5DCCB] transition-all duration-500 ease-out hover:shadow-[0_25px_50px_rgba(197,168,128,0.2)] hover:bg-[#FDFDFB]/95">
-              <div className="flex items-center gap-12">
-                {/* Logo Area */}
-                <div
-                  className="flex items-center gap-4 -ml-2 cursor-pointer group"
-                  onClick={() => navigate('/')}
-                >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#E2D4BF] via-[#BFA378] to-[#997C53] shadow-lg shadow-[#C5A880]/30 group-hover:rotate-12 transition-all duration-700 ease-out border border-[#F0E6D2] relative transform-gpu">
-                    <div className="absolute inset-1 rounded-full border border-white/40" />
-                    <SiChinaeasternairlines className="h-6 w-6 text-white drop-shadow-md relative z-10" />
-                  </div>
-                  <div className="flex flex-col leading-none">
-                    <span className="text-2xl font-cinzel font-semibold tracking-[0.1em] bg-clip-text text-transparent bg-gradient-to-r from-[#2C241B] via-[#94764D] to-[#2C241B]">WASP</span>
-                    <span className="text-[9px] font-sans font-bold text-[#8C7654] tracking-[0.25em] uppercase mt-1">SIGNED BUILD</span>
-                  </div>
-                </div>
+        </div>
+      ))}
+    </nav>
+  );
 
-                {/* Navigation */}
-                <div className="hidden xl:flex items-center">
-                  {renderNavLinks(false)}
-                </div>
+  const renderAccountMenu = (collapsed: boolean) => (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button
+          type="button"
+          className={cn(
+            'w-full flex items-center rounded-xl transition-colors text-left border border-transparent hover:bg-[#F7F5F0] hover:border-[#E6DFD3]/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B08D57]/40',
+            collapsed ? 'justify-center p-1.5' : 'gap-2.5 px-2.5 py-2',
+          )}
+          aria-label="Open account menu"
+        >
+          <div className="h-8 w-8 rounded-lg bg-[#181512] text-[#DFC9A6] flex items-center justify-center text-xs font-semibold tracking-wide shrink-0 shadow-xs">
+            {initials}
+          </div>
+          {!collapsed && (
+            <>
+              <div className="min-w-0 flex-1">
+                <p className="text-[13px] font-semibold text-[#181512] truncate leading-tight">
+                  {displayName}
+                </p>
+                <p className="text-[11px] text-[#787065] truncate leading-tight mt-0.5 capitalize">
+                  {role ? `${role} · ` : ''}
+                  {user?.email || 'Authenticated'}
+                </p>
               </div>
+              <ChevronsUpDown className="h-3.5 w-3.5 text-[#9A9185] shrink-0" />
+            </>
+          )}
+        </button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent
+        side={collapsed ? 'right' : 'top'}
+        align="end"
+        sideOffset={8}
+        className="w-56 bg-[#FDFCFA] border-[#E6DFD3] shadow-luxury-lg p-1.5"
+      >
+        <div className="px-2.5 py-2 border-b border-[#EFECE4] mb-1">
+          <p className="text-xs font-semibold text-[#181512] truncate">{displayName}</p>
+          <p className="text-[11px] text-[#787065] truncate">{user?.email}</p>
+        </div>
+        <DropdownMenuItem
+          onClick={() => navigate('/account')}
+          className="cursor-pointer rounded-lg text-[13px] text-[#181512] focus:bg-[#F4EFE6]"
+        >
+          <User className="mr-2 h-4 w-4 text-[#8A6A3A]" />
+          Account Settings
+        </DropdownMenuItem>
+        <DropdownMenuItem
+          onClick={() => navigate('/lumen')}
+          className="cursor-pointer rounded-lg text-[13px] text-[#181512] focus:bg-[#F4EFE6]"
+        >
+          <Sparkles className="mr-2 h-4 w-4 text-[#8A6A3A]" />
+          Lumen AI
+        </DropdownMenuItem>
+        <DropdownMenuSeparator className="bg-[#EFECE4]" />
+        <DropdownMenuItem
+          onClick={() => signOut()}
+          className="cursor-pointer rounded-lg text-[13px] text-[#9E2A2B] focus:bg-[#9E2A2B]/10 focus:text-[#9E2A2B]"
+        >
+          <LogOut className="mr-2 h-4 w-4" />
+          Sign out
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
 
-              {/* Profile Section */}
-              {renderProfile(false)}
+  return (
+    <div className="flex h-screen h-[100dvh] w-full overflow-hidden bg-[#F7F5F0] text-[#181512]">
+      {/* Desktop Left Sidebar */}
+      <aside
+        className={cn(
+          'hidden lg:flex flex-col shrink-0 h-full overflow-hidden bg-[#FDFCFA] border-r border-[#E6DFD3] transition-[width] duration-200 ease-out z-30',
+          effectiveCollapsed ? 'w-[68px]' : 'w-64',
+        )}
+      >
+        {/* Brand Header */}
+        <div
+          className={cn(
+            'h-14 shrink-0 border-b border-[#EFECE4] flex items-center',
+            effectiveCollapsed ? 'justify-center px-2' : 'justify-between px-4',
+          )}
+        >
+          <button
+            type="button"
+            onClick={() => navigate('/')}
+            className="flex items-center gap-2.5 min-w-0 focus-visible:outline-none"
+            title="WASP Workspace"
+          >
+            <div className="h-8 w-8 rounded-lg bg-[#181512] border border-[#332E27] flex items-center justify-center shadow-xs shrink-0">
+              <span className="font-cinzel text-xs font-bold tracking-wider text-[#DFC9A6]">
+                W
+              </span>
+            </div>
+            {!effectiveCollapsed && (
+              <div className="text-left min-w-0">
+                <p className="font-cinzel text-sm font-bold tracking-[0.16em] text-[#181512] leading-none">
+                  WASP
+                </p>
+                <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#8A6A3A] mt-1 leading-none">
+                  SUITE
+                </p>
+              </div>
+            )}
+          </button>
+
+          {!effectiveCollapsed && (
+            <Tooltip delayDuration={150}>
+              <TooltipTrigger asChild>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  onClick={toggleSidebar}
+                  className="h-8 w-8 rounded-lg text-[#787065] hover:text-[#181512] hover:bg-[#F4EFE6]"
+                  aria-label="Collapse sidebar"
+                >
+                  <PanelLeftClose className="h-4 w-4" />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent side="right" className="bg-[#181512] text-[#F9F7F3] border-[#332E27]">
+                Collapse sidebar
+              </TooltipContent>
+            </Tooltip>
+          )}
+        </div>
+
+        {/* Grouped Navigation */}
+        {renderNavGroups(effectiveCollapsed)}
+
+        {/* Expand Toggle (when collapsed) */}
+        {effectiveCollapsed && (
+          <div className="px-2.5 pb-2 flex justify-center">
+            <Tooltip delayDuration={120}>
+              <TooltipTrigger asChild>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  onClick={toggleSidebar}
+                  className="h-9 w-10 rounded-xl text-[#787065] hover:text-[#181512] hover:bg-[#F4EFE6]"
+                  aria-label="Expand sidebar"
+                >
+                  <PanelLeftOpen className="h-4 w-4" />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent side="right" className="bg-[#181512] text-[#F9F7F3] border-[#332E27]">
+                Expand sidebar
+              </TooltipContent>
+            </Tooltip>
+          </div>
+        )}
+
+        {/* Account Footer */}
+        <div className="shrink-0 p-2.5 border-t border-[#EFECE4] bg-[#FAF8F4]/70">
+          {renderAccountMenu(effectiveCollapsed)}
+        </div>
+      </aside>
+
+      {/* Main Content Column */}
+      <div className="flex-1 min-w-0 min-h-0 h-full flex flex-col overflow-hidden">
+        {/* Locked Top Utility Bar (shown on all pages; mobile-only on /lumen so Lumen keeps full desktop height) */}
+        <header
+          className={cn(
+            'z-20 h-14 shrink-0 border-b border-[#E6DFD3] bg-[#FDFCFA]/90 backdrop-blur-xl px-4 sm:px-6 flex items-center justify-between gap-4',
+            isAiAgent && 'lg:hidden h-12',
+          )}
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            {/* Mobile Drawer Trigger */}
+            <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+              <SheetTrigger asChild>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className="lg:hidden h-9 w-9 rounded-lg text-[#5C5449] hover:text-[#181512] hover:bg-[#F4EFE6]"
+                  aria-label="Open navigation menu"
+                >
+                  <Menu className="h-5 w-5" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent
+                side="left"
+                className="w-72 p-0 bg-[#FDFCFA] border-r border-[#E6DFD3] flex flex-col"
+              >
+                <SheetHeader className="h-14 px-4 border-b border-[#EFECE4] flex flex-row items-center gap-2.5 space-y-0">
+                  <div className="h-8 w-8 rounded-lg bg-[#181512] flex items-center justify-center shrink-0">
+                    <span className="font-cinzel text-xs font-bold tracking-wider text-[#DFC9A6]">
+                      W
+                    </span>
+                  </div>
+                  <SheetTitle className="font-cinzel text-sm font-bold tracking-[0.16em] text-[#181512]">
+                    WASP SUITE
+                  </SheetTitle>
+                </SheetHeader>
+                {renderNavGroups(false, () => setMobileMenuOpen(false))}
+                <div className="p-3 border-t border-[#EFECE4] bg-[#FAF8F4]/70">
+                  {renderAccountMenu(false)}
+                </div>
+              </SheetContent>
+            </Sheet>
+
+            {/* Breadcrumb */}
+            <div className="flex items-center gap-2 text-sm min-w-0">
+              <span className="hidden sm:inline text-[#8A8175] font-medium">
+                {currentMeta.section}
+              </span>
+              <ChevronRight className="hidden sm:inline h-3.5 w-3.5 text-[#B8B0A4] shrink-0" />
+              <span className="font-semibold text-[#181512] truncate">
+                {currentMeta.label}
+              </span>
+              <span className="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] text-[#787065] bg-[#F4EFE6] border border-[#E6DFD3]/70 truncate">
+                {currentMeta.description}
+              </span>
             </div>
           </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            {!isAiAgent && (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => navigate('/lumen')}
+                className="h-8 rounded-full border-[#E6DFD3] bg-[#FAF8F4] hover:bg-[#F4EFE6] text-[#181512] text-xs font-medium gap-1.5 px-3"
+              >
+                <SiChinaeasternairlines className="h-3.5 w-3.5 text-[#8A6A3A]" />
+                <span className="hidden sm:inline">Lumen AI</span>
+              </Button>
+            )}
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              onClick={() => navigate('/account')}
+              className="lg:hidden h-8 w-8 rounded-lg bg-[#181512] text-[#DFC9A6] hover:bg-[#2B2621] text-xs font-semibold"
+              aria-label="Account Settings"
+            >
+              {initials}
+            </Button>
+          </div>
         </header>
-      )}
 
-      {showBanner && <FarewellBanner onClose={() => setShowBanner(false)} />}
+        {showBanner && !isAiAgent && (
+          <div className="shrink-0">
+            <FarewellBanner onClose={() => setShowBanner(false)} />
+          </div>
+        )}
 
-      <main className={cn(
-        "flex-1 select-none",
-        isAiAgent
-          ? "w-full h-screen p-0 m-0 overflow-hidden"
-          : cn("container mb-10 px-4 animate-in fade-in slide-in-from-bottom-4 duration-700 transition-all ease-in-out", showBanner ? "mt-48" : "mt-24")
-      )}>
-        {children}
-      </main>
+        <main
+          ref={mainRef}
+          className={cn(
+            'flex-1 min-w-0 min-h-0 select-none',
+            isAiAgent
+              ? 'flex flex-col overflow-hidden p-0'
+              : 'overflow-y-auto overflow-x-hidden',
+          )}
+        >
+          {isAiAgent ? (
+            children
+          ) : (
+            <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-8 py-6 sm:py-8 animate-in fade-in duration-300">
+              {children}
+            </div>
+          )}
+        </main>
+      </div>
 
       {!isAiAgent && <QuickLinks />}
       {!isAiAgent && <NyraFloatingButton />}
     </div>
   );
-};
+}
 
 export default Layout;

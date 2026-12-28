@@ -165,24 +165,24 @@ export const SharedAiChat: React.FC = () => {
 
   if (!chat) {
     return (
-      <div className="min-h-screen bg-[#FAF8F5] dark:bg-[#12110F] flex items-center justify-center p-6">
-        <div className="max-w-md w-full text-center space-y-6 bg-white dark:bg-[#1C1A17] p-8 md:p-10 rounded-[2.5rem] border border-[#E5DCCB] dark:border-[#332E28] shadow-2xl">
-          <div className="w-16 h-16 rounded-2xl mx-auto flex items-center justify-center bg-[#C5A880]/15 text-[#8C7654]">
-            <MessageSquare className="w-8 h-8" />
+      <div className="min-h-screen bg-[#F7F5F0] flex items-center justify-center p-6">
+        <div className="luxury-card max-w-md w-full text-center space-y-5 p-8 md:p-10 rounded-3xl">
+          <div className="w-14 h-14 rounded-2xl mx-auto flex items-center justify-center bg-[#F5EFE4] border border-[#E6DFD3] text-[#8A6A3A]">
+            <MessageSquare className="w-7 h-7" />
           </div>
           <div className="space-y-2">
-            <h1 className="text-2xl font-heading font-bold text-[#2C241B] dark:text-white">
+            <h1 className="text-2xl font-semibold text-[#181512]">
               Conversation Not Found
             </h1>
-            <p className="text-xs text-muted-foreground leading-relaxed">
+            <p className="text-xs text-[#575049] leading-relaxed">
               This shared chat link does not exist, has expired, or the author has revoked access.
             </p>
           </div>
           <Button
             onClick={() => navigate('/')}
-            className="w-full h-11 rounded-2xl bg-[#2C241B] text-white hover:bg-[#38322D] font-bold text-xs uppercase tracking-wider"
+            className="w-full h-11 rounded-xl luxury-btn-primary font-semibold text-xs uppercase tracking-wider"
           >
-            <ArrowLeft className="w-4 h-4 mr-2" />
+            <ArrowLeft className="w-4 h-4 mr-2 text-[#DFC9A6]" />
             Back to Home
           </Button>
         </div>
@@ -197,35 +197,32 @@ export const SharedAiChat: React.FC = () => {
   });
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] dark:bg-[#12110F] text-[#2C241B] dark:text-[#EFEAE2] flex flex-col">
-      {/* Top Navigation Bar */}
-      <header className="sticky top-0 z-40  bg-[#FAF8F5]/80 dark:bg-[#12110F]/80 backdrop-blur-xl">
+    <div className="min-h-screen bg-[#F7F5F0] text-[#181512] flex flex-col">
+      <header className="sticky top-0 z-40 bg-[#FDFCFA]/90 border-b border-[#E6DFD3] backdrop-blur-xl">
         <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <Link
-              to="/"
-              className="flex items-center gap-2 group transition-transform hover:scale-105"
-            >
-              <div className="w-9 h-9 rounded-full  bg-gradient-to-br from-[#2C241B] to-[#4A3E31] text-[#EFEAE2] flex items-center justify-center shadow-md">
-                <RiChatAiFill className="w-5 h-5 text-[#C5A880]" />
-              </div>
-              <div className="flex flex-col">
-                <span className="font-heading font-bold text-sm tracking-tight">Lumen AI</span>
-                <span className="text-[9px] uppercase tracking-widest text-[#8C7654] font-bold">
-                  Shared Chat
-                </span>
-              </div>
-            </Link>
-          </div>
+          <Link
+            to="/"
+            className="flex items-center gap-2.5 group"
+          >
+            <div className="w-9 h-9 rounded-full luxury-header-band border border-[#B08D57]/40 flex items-center justify-center shadow-xs">
+              <RiChatAiFill className="w-4 h-4 text-[#DFC9A6]" />
+            </div>
+            <div className="flex flex-col">
+              <span className="font-semibold text-sm tracking-tight text-[#181512]">Lumen AI</span>
+              <span className="text-[9px] uppercase tracking-[0.2em] text-[#8A6A3A] font-bold">
+                Shared Chat
+              </span>
+            </div>
+          </Link>
 
           <div className="flex items-center gap-2">
             <Button
               variant="outline"
               size="sm"
               onClick={handleCopyLink}
-              className="h-9 rounded-full border-[#E5DCCB] dark:border-[#38322D] text-xs font-semibold px-4 flex items-center gap-1.5 hover:bg-[#C5A880]/15 hover:text-black"
+              className="h-9 rounded-xl text-xs font-semibold px-4 flex items-center gap-1.5"
             >
-              {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+              {copied ? <Check className="w-3.5 h-3.5 text-[#1F7A5A]" /> : <Copy className="w-3.5 h-3.5 text-[#8A6A3A]" />}
               <span>{copied ? 'Copied' : 'Share'}</span>
             </Button>
 
@@ -234,12 +231,12 @@ export const SharedAiChat: React.FC = () => {
                 size="sm"
                 onClick={handleContinueInNyra}
                 disabled={isImporting}
-                className="h-9 rounded-full bg-[#2C241B] dark:bg-[#EFEAE2] text-white dark:text-[#2C241B] hover:opacity-90 text-xs font-semibold px-4 flex items-center gap-1.5"
+                className="h-9 rounded-xl luxury-btn-primary text-xs font-semibold px-4 flex items-center gap-1.5"
               >
                 {isImporting ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
                 ) : (
-                  <Bot className="w-3.5 h-3.5" />
+                  <Bot className="w-3.5 h-3.5 text-[#DFC9A6]" />
                 )}
                 <span>{isImporting ? 'Copying...' : 'Continue in Lumen'}</span>
               </Button>
@@ -247,9 +244,9 @@ export const SharedAiChat: React.FC = () => {
               <Button
                 size="sm"
                 onClick={handleContinueInNyra}
-                className="h-9 rounded-full bg-[#2C241B] dark:bg-[#EFEAE2] text-white dark:text-[#2C241B] hover:opacity-90 text-xs font-semibold px-4 flex items-center gap-1.5"
+                className="h-9 rounded-xl luxury-btn-primary text-xs font-semibold px-4 flex items-center gap-1.5"
               >
-                <Bot className="w-3.5 h-3.5" />
+                <Bot className="w-3.5 h-3.5 text-[#DFC9A6]" />
                 <span>Try Lumen AI</span>
               </Button>
             )}
@@ -257,45 +254,39 @@ export const SharedAiChat: React.FC = () => {
         </div>
       </header>
 
-      {/* Main Conversation Container */}
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 md:px-8 py-8 md:py-12">
-        {/* Chat Title & Metadata Header */}
-        <div className="mb-10 pb-6 border-b border-[#E5DCCB]/60 dark:border-[#2C2722] space-y-4">
+        <div className="mb-10 pb-6 border-b border-[#E6DFD3] space-y-4">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge
-              variant="outline"
-              className="rounded-full border-[#E5DCCB] dark:border-[#38322D] text-[#8C7654] text-[10px] tracking-wider uppercase font-bold px-3 py-0.5"
-            >
+            <Badge variant="brass" className="text-[10px] tracking-wider uppercase font-bold px-3 py-0.5">
               Read-Only
             </Badge>
-            <span className="text-xs text-muted-foreground">•</span>
-            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-              <Calendar className="w-3.5 h-3.5" />
+            <span className="text-xs text-[#8E857B]">&bull;</span>
+            <div className="flex items-center gap-1.5 text-xs text-[#575049]">
+              <Calendar className="w-3.5 h-3.5 text-[#B08D57]" />
               <span>{formattedDate}</span>
             </div>
             {chat.shared_by_name && (
               <>
-                <span className="text-xs text-muted-foreground">•</span>
-                <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                  <User className="w-3.5 h-3.5" />
+                <span className="text-xs text-[#8E857B]">&bull;</span>
+                <div className="flex items-center gap-1.5 text-xs text-[#575049]">
+                  <User className="w-3.5 h-3.5 text-[#B08D57]" />
                   <span>Shared by {chat.shared_by_name}</span>
                 </div>
               </>
             )}
           </div>
 
-          <h1 className="text-2xl md:text-4xl font-heading font-bold text-[#2C241B] dark:text-white tracking-tight">
+          <h1 className="text-2xl md:text-4xl font-semibold text-[#181512] tracking-tight">
             {chat.title}
           </h1>
         </div>
 
-        {/* Message Stream */}
-        <div className="space-y-8">
+        <div className="space-y-7">
           {chat.messages.map((message) => (
             <div
               key={message.id}
               className={cn(
-                'flex w-full animate-in fade-in slide-in-from-bottom-2 duration-500',
+                'flex w-full animate-in fade-in slide-in-from-bottom-2 duration-300',
                 message.role === 'user' ? 'justify-end' : 'justify-start'
               )}
             >
@@ -307,27 +298,25 @@ export const SharedAiChat: React.FC = () => {
               >
                 <div
                   className={cn(
-                    'flex flex-col gap-2 min-w-0',
+                    'flex flex-col gap-1.5 min-w-0',
                     message.role === 'user' ? 'items-end' : 'items-start'
                   )}
                 >
-                  {/* Sender Label */}
-                  <div className="flex items-center gap-2 px-3">
-                    <span className="text-[10px] font-black uppercase tracking-[0.2em] text-foreground/60">
+                  <div className="flex items-center gap-2 px-2">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8E857B]">
                       {message.role === 'user' ? (chat.shared_by_name || 'User') : 'Lumen'}
                     </span>
                   </div>
 
-                  {/* Message Bubble */}
                   <div
                     className={cn(
-                      'relative px-6 py-4 rounded-[2em] text-[15.5px] leading-relaxed shadow-lg break-words w-full select-text cursor-auto',
+                      'relative px-5 py-3.5 rounded-2xl text-[15px] leading-relaxed break-words w-full select-text cursor-auto',
                       message.role === 'user'
-                        ? 'bg-[#2C241B] text-white shadow-[#2C241B]/15'
-                        : 'bg-white/90 dark:bg-[#1E1C18] border border-[#E5DCCB]/60 dark:border-[#332E28] text-foreground'
+                        ? 'bg-[#181512] text-[#F9F7F3] border border-[#B08D57]/30 shadow-luxury-md'
+                        : 'bg-[#FDFCFA] border border-[#E6DFD3] text-[#181512] shadow-luxury-sm'
                     )}
                   >
-                    <div className="prose prose-sm dark:prose-invert max-w-none break-words select-text cursor-text">
+                    <div className="prose prose-sm max-w-none break-words select-text cursor-text">
                       <ReactMarkdown
                         remarkPlugins={[remarkGfm]}
                         components={{
@@ -337,16 +326,16 @@ export const SharedAiChat: React.FC = () => {
                             const codeId = `${message.id}-${Math.random()}`;
 
                             return !inline && match ? (
-                              <div className="relative my-4 rounded-xl overflow-hidden border border-[#E5DCCB]/80 dark:border-[#38322D] shadow-sm">
-                                <div className="flex items-center justify-between px-4 py-1.5 bg-[#FAF8F5] dark:bg-[#28241F] border-b border-[#E5DCCB]/60 dark:border-[#38322D] text-[11px] font-mono text-muted-foreground">
+                              <div className="relative my-4 rounded-xl overflow-hidden border border-[#E6DFD3] shadow-xs">
+                                <div className="flex items-center justify-between px-4 py-1.5 bg-[#F5F2EB] border-b border-[#E6DFD3] text-[11px] font-mono text-[#575049]">
                                   <span>{match[1]}</span>
                                   <button
                                     onClick={() => handleCopyCode(codeString, codeId)}
-                                    className="flex items-center gap-1 hover:text-foreground transition-colors"
+                                    className="flex items-center gap-1 hover:text-[#181512] transition-colors"
                                   >
                                     {copiedCodeId === codeId ? (
                                       <>
-                                        <Check className="h-3 w-3 text-emerald-500" />
+                                        <Check className="h-3 w-3 text-[#1F7A5A]" />
                                         <span>Copied</span>
                                       </>
                                     ) : (
@@ -362,7 +351,7 @@ export const SharedAiChat: React.FC = () => {
                                   style={oneLight as Record<string, React.CSSProperties>}
                                   language={match[1]}
                                   PreTag="div"
-                                  className="!m-0 !p-4 !bg-[#FAF9F6] dark:!bg-[#191715] text-[13px] font-mono"
+                                  className="!m-0 !p-4 !bg-[#FDFCFA] text-[13px] font-mono"
                                 >
                                   {codeString}
                                 </SyntaxHighlighter>
@@ -370,7 +359,7 @@ export const SharedAiChat: React.FC = () => {
                             ) : (
                               <code
                                 className={cn(
-                                  'bg-black/5 dark:bg-white/10 px-1.5 py-0.5 rounded text-[13px] font-mono',
+                                  'bg-[#F5F2EB] px-1.5 py-0.5 rounded text-[13px] font-mono',
                                   className
                                 )}
                                 {...props}
@@ -391,25 +380,24 @@ export const SharedAiChat: React.FC = () => {
           ))}
         </div>
 
-        {/* Footer info box */}
-        <div className="mt-16 p-6 rounded-3xl border border-[#E5DCCB]/80 dark:border-[#332E28] bg-white/60 dark:bg-[#1A1815] flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <div className="mt-14 p-6 rounded-2xl border border-[#E6DFD3] bg-[#FDFCFA] shadow-luxury-sm flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <div className="space-y-1">
-            <h4 className="font-heading font-bold text-sm text-[#2C241B] dark:text-white">
+            <h4 className="font-semibold text-sm text-[#181512]">
               Continue this conversation in Lumen
             </h4>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-xs text-[#575049]">
               Clone this conversation into your Lumen AI history and continue asking questions.
             </p>
           </div>
           <Button
             onClick={handleContinueInNyra}
             disabled={isImporting}
-            className="rounded-full bg-[#2C241B] text-white hover:bg-[#38322D] text-xs font-bold uppercase tracking-wider px-6 h-10 shrink-0 flex items-center gap-2"
+            className="rounded-xl luxury-btn-primary text-xs font-semibold uppercase tracking-wider px-6 h-10 shrink-0 flex items-center gap-2"
           >
             {isImporting ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
             ) : (
-              <Bot className="w-3.5 h-3.5" />
+              <Bot className="w-3.5 h-3.5 text-[#DFC9A6]" />
             )}
             <span>{isImporting ? 'Cloning to your account...' : 'Continue This Chat'}</span>
           </Button>

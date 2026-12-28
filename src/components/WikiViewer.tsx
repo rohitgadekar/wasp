@@ -158,15 +158,15 @@ const WikiPageViewer = () => {
 
     if (error || !page) {
         return (
-            <div className="min-h-screen flex items-center justify-center bg-background p-6">
-                <Card className="max-w-md glass-card border-destructive/20 rounded-[2.5rem] overflow-hidden shadow-2xl">
+            <div className="min-h-screen flex items-center justify-center bg-[#F7F5F0] p-6">
+                <Card className="luxury-card max-w-md rounded-3xl overflow-hidden shadow-luxury-lg">
                     <CardHeader className="p-10 text-center">
-                        <div className="w-20 h-20 rounded-full bg-destructive/10 flex items-center justify-center mx-auto mb-6">
-                            <AlertCircle className="h-10 w-10 text-destructive" />
+                        <div className="w-16 h-16 rounded-full bg-[#FDF0F0] flex items-center justify-center mx-auto mb-5 border border-[#B53636]/25">
+                            <AlertCircle className="h-8 w-8 text-[#B53636]" />
                         </div>
-                        <CardTitle className="text-3xl font-black tracking-tight text-foreground/90">Archive Inaccessible</CardTitle>
-                        <CardDescription className="text-base font-bold text-muted-foreground mt-4 leading-relaxed uppercase tracking-widest text-[10px]">
-                            The Requested Neural Archive May Have Been De-indexed Or The Access Protocol Is Invalid.
+                        <CardTitle className="text-2xl font-semibold text-[#181512]">Archive Inaccessible</CardTitle>
+                        <CardDescription className="text-[11px] font-bold text-[#8A6A3A] mt-3 leading-relaxed uppercase tracking-widest">
+                            The Requested Knowledge Node May Have Been De-indexed Or The Access Protocol Is Invalid.
                         </CardDescription>
                     </CardHeader>
                 </Card>
@@ -175,40 +175,38 @@ const WikiPageViewer = () => {
     }
 
     return (
-        <div className="min-h-screen relative bg-gradient-to-tr from-[#FAF9F5] via-[#FDFDFB] to-[#F3EEE3] overflow-x-hidden">
-
-
-            <div className="mx-auto max-w-6xl relative space-y-16 px-6 py-20">
-                {/* Centered Editorial Header */}
-                <div className="flex flex-col items-center text-center space-y-6">
-                    <Badge className="bg-[#C5A880]/10 text-[#8C7654] border border-[#E5DCCB] rounded-full px-6 py-1.5 uppercase tracking-[0.2em] text-[10px] font-sans font-bold shadow-sm">
+        <div className="min-h-screen relative bg-[#F7F5F0] overflow-x-hidden">
+            <div className="mx-auto max-w-6xl relative space-y-12 px-6 py-16">
+                <div className="flex flex-col items-center text-center space-y-5">
+                    <div className="luxury-eyebrow">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#B08D57]" />
                         Node Authenticated
-                    </Badge>
+                    </div>
                     <div className="space-y-4">
-                        <h1 className="text-5xl md:text-7xl font-normal tracking-tighter text-[#2C241B] leading-tight">
+                        <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight text-[#181512] leading-tight">
                             {page.title}
                         </h1>
-                        <div className="flex flex-wrap items-center justify-center gap-4 mt-6">
-                            <div className="flex items-center gap-2 bg-foreground/5 dark:bg-foreground/10 px-4 py-2 rounded-xl border border-white/10">
+                        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                            <div className="flex items-center gap-2 bg-[#FDFCFA] px-4 py-2 rounded-full border border-[#E6DFD3] shadow-xs">
                                 {page.profiles?.avatar ? (
-                                    <img src={page.profiles.avatar} alt="Avatar" className="h-5 w-5 rounded-full object-cover border border-white/20" />
+                                    <img src={page.profiles.avatar} alt="Avatar" className="h-5 w-5 rounded-full object-cover border border-[#E6DFD3]" />
                                 ) : (
-                                    <CircleUser className="h-4 w-4 text-primary" />
+                                    <CircleUser className="h-4 w-4 text-[#B08D57]" />
                                 )}
-                                <span className="text-[11px] font-black uppercase tracking-tight text-foreground/80">
+                                <span className="text-xs font-semibold text-[#181512]">
                                     {page.profiles?.full_name || 'Anonymous Contributor'}
                                 </span>
                             </div>
-                            <div className="flex items-center gap-2 bg-foreground/5 dark:bg-foreground/10 px-4 py-2 rounded-xl border border-white/10">
-                                <Plus className="h-4 w-4 text-primary" />
-                                <span className="text-[11px] font-black uppercase tracking-tight text-foreground/80">
+                            <div className="flex items-center gap-2 bg-[#FDFCFA] px-4 py-2 rounded-full border border-[#E6DFD3] shadow-xs">
+                                <Plus className="h-4 w-4 text-[#B08D57]" />
+                                <span className="text-xs font-semibold text-[#181512]">
                                     {format(page.created_at, 'MMMM do, yyyy')}
                                 </span>
                             </div>
                             {page.updated_at !== page.created_at && (
-                                <div className="flex items-center gap-2 bg-primary/5 px-4 py-2 rounded-xl border border-primary/10">
-                                    <Diff className="h-4 w-4 text-primary" />
-                                    <span className="text-[11px] font-black uppercase tracking-tight text-primary">
+                                <div className="flex items-center gap-2 bg-[#F5EFE4] px-4 py-2 rounded-full border border-[#DFC9A6] shadow-xs">
+                                    <Diff className="h-4 w-4 text-[#8A6A3A]" />
+                                    <span className="text-xs font-semibold text-[#8A6A3A]">
                                         REV {format(page.updated_at, 'MMMM do, yyyy')}
                                     </span>
                                 </div>
@@ -216,44 +214,41 @@ const WikiPageViewer = () => {
                         </div>
                     </div>
 
-                    <div className="flex flex-wrap gap-2 pt-4">
+                    <div className="flex flex-wrap justify-center gap-2 pt-2">
                         {page.category && (
-                            <Badge className="bg-primary text-primary-foreground rounded-lg px-4 py-1 uppercase font-black text-[10px] tracking-widest shadow-lg shadow-primary/20">
+                            <Badge className="px-4 py-1 uppercase font-bold text-[10px] tracking-widest">
                                 {page.category}
                             </Badge>
                         )}
                         {page.tags.map((tag) => (
-                            <Badge key={tag} className="glass-card border-white/10 text-foreground/70 rounded-lg px-4 py-1 uppercase font-bold text-[9px] tracking-widest">
-                                {tag}
+                            <Badge key={tag} variant="brass" className="px-3.5 py-1 uppercase font-semibold text-[10px] tracking-wider">
+                                #{tag}
                             </Badge>
                         ))}
                     </div>
                 </div>
 
-                <div className="relative group">
-                    <div className="absolute -inset-1 bg-gradient-to-r from-primary/5 to-primary/20 rounded-[3rem] blur-2xl opacity-20 group-hover:opacity-40 transition-opacity duration-700" />
-                    <Card className="glass-card  border-white/20 dark:border-white/10 overflow-hidden shadow-3xl relative">
-                        <div className="bg-foreground/5 dark:bg-white/5 px-8 py-4 border-b border-white/10 flex items-center justify-between">
-                            <div className="flex items-center gap-3">
-                                <BookOpen className="h-4 w-4 text-primary" />
-                                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/50">Knowledge Payload</span>
-                            </div>
-                            <div className="flex gap-1.5">
-                                <div className="w-2 h-2 rounded-full bg-foreground/10" />
-                                <div className="w-2 h-2 rounded-full bg-foreground/10" />
-                                <div className="w-2 h-2 rounded-full bg-foreground/10" />
-                            </div>
+                <Card className="luxury-card overflow-hidden">
+                    <div className="bg-[#F5F2EB] px-6 sm:px-8 py-4 border-b border-[#E6DFD3] flex items-center justify-between">
+                        <div className="flex items-center gap-2.5">
+                            <BookOpen className="h-4 w-4 text-[#B08D57]" />
+                            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8A6A3A]">Knowledge Payload</span>
                         </div>
-                        <CardContent className="p-10 pt-12">
-                            <div data-color-mode="light" className="markdown-container">
-                                <MDEditor.Markdown
-                                    source={page.content}
-                                    className="!bg-transparent !text-foreground font-medium leading-relaxed tracking-tight"
-                                />
-                            </div>
-                        </CardContent>
-                    </Card>
-                </div>
+                        <div className="flex gap-1.5">
+                            <div className="w-2 h-2 rounded-full bg-[#B53636]/40" />
+                            <div className="w-2 h-2 rounded-full bg-[#B08D57]/50" />
+                            <div className="w-2 h-2 rounded-full bg-[#1F7A5A]/40" />
+                        </div>
+                    </div>
+                    <CardContent className="p-8 sm:p-10">
+                        <div data-color-mode="light" className="markdown-container">
+                            <MDEditor.Markdown
+                                source={page.content}
+                                className="!bg-transparent !text-[#181512] font-medium leading-relaxed"
+                            />
+                        </div>
+                    </CardContent>
+                </Card>
             </div>
         </div>
     );

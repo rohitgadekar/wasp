@@ -119,49 +119,50 @@ const CsvVisualizer = () => {
 
   return (
     <div className="relative min-h-screen">
-      <div className="relative space-y-10 mx-auto p-6 md:p-10 max-w-7xl pb-20 z-10">
-        {/* Page Header */}
-        <div className="flex justify-center">
-          <Badge className="bg-[#C5A880]/10 text-[#8C7654] border border-[#E5DCCB] rounded-full px-6 py-1.5 uppercase tracking-[0.3em] text-[10px] font-sans font-bold shadow-sm">
+      <div className="relative space-y-10 mx-auto py-8 sm:py-12 max-w-[1400px] z-10">
+        <div className="text-center flex flex-col items-center justify-center space-y-3">
+          <div className="luxury-eyebrow">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#B08D57]" />
             CSV Visualizer
-          </Badge>
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#181512]">
+            Tabular <span className="font-serif italic font-medium text-[#8A6A3A]">Inspector</span>
+          </h1>
+          <p className="text-sm text-[#575049] max-w-xl">
+            Parse, inspect, and edit structured CSV payloads in a clean grid.
+          </p>
         </div>
 
         <div className="grid gap-8">
-          {/* Visualization Card */}
           {data.length > 0 && (
-            <Card className="border-0 overflow-hidden rounded-3xl border border-[#E5DCCB] shadow-xl animate-in fade-in duration-500" style={{ background: '#FDFDFB' }}>
-              <CardHeader className="px-8 pt-6 pb-3">
+            <Card className="luxury-card overflow-hidden animate-in fade-in duration-300">
+              <CardHeader className="px-6 sm:px-8 pt-6 pb-4 border-b border-[#E6DFD3]">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                  <div className="flex items-center gap-4">
-
-                    <div>
-                      <h2 className="text-2xl font-bold" style={{ color: '#2C241B' }}>Structural Preview</h2>
-                      <div className="flex items-center gap-2 mt-1">
-                        <span className="text-[9px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full" style={{ background: 'rgba(90,138,106,0.1)', color: '#5A8A6A', border: '1px solid rgba(90,138,106,0.25)' }}>{data.length} Records</span>
-                        <span className="text-[9px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full" style={{ background: 'rgba(91,127,166,0.1)', color: '#5B7FA6', border: '1px solid rgba(91,127,166,0.25)' }}>{headers.length} Columns</span>
-                      </div>
+                  <div>
+                    <h2 className="text-xl font-semibold text-[#181512]">Structural Preview</h2>
+                    <div className="flex items-center gap-2 mt-1.5">
+                      <Badge variant="success" className="text-[10px] uppercase tracking-wider">{data.length} Records</Badge>
+                      <Badge variant="brass" className="text-[10px] uppercase tracking-wider">{headers.length} Columns</Badge>
                     </div>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <Button variant="default" onClick={handleCopy} className="rounded-2xl px-5  text-xs font-bold uppercase tracking-widest border transition-all" >
-                      <Copy className="mr-2 h-3.5 w-3.5" />Copy CSV
+                  <div className="flex items-center gap-2.5">
+                    <Button variant="outline" onClick={handleCopy} className="rounded-xl px-4 h-10 text-xs font-semibold uppercase tracking-[0.12em]">
+                      <Copy className="mr-2 h-3.5 w-3.5 text-[#B08D57]" />Copy CSV
                     </Button>
-                    <Button variant="default" onClick={exportCsv} className="rounded-2xl  px-5  text-xs font-bold uppercase tracking-widest border transition-all" >
-                      <Download className="mr-2 h-3.5 w-3.5" />Sync to Input
+                    <Button onClick={exportCsv} className="rounded-xl px-5 h-10 luxury-btn-primary text-xs font-semibold uppercase tracking-[0.12em]">
+                      <Download className="mr-2 h-3.5 w-3.5 text-[#DFC9A6]" />Sync to Input
                     </Button>
                   </div>
                 </div>
               </CardHeader>
-              <div className="mx-8 h-px" style={{ background: 'linear-gradient(to right, transparent, #E3DAC9, transparent)' }} />
-              <CardContent className="px-8 pb-8 pt-4 overflow-hidden">
-                <div className="rounded-xl border overflow-hidden" style={{ borderColor: '#E3DAC9' }}>
-                  <div className="overflow-auto max-h-[600px] custom-scrollbar">
+              <CardContent className="p-6 sm:p-8">
+                <div className="rounded-xl border border-[#E6DFD3] overflow-hidden">
+                  <div className="overflow-auto max-h-[560px] custom-scrollbar">
                     <Table className="border-collapse">
-                      <TableHeader className="sticky top-0 z-20" style={{ background: '#FAF9F5' }}>
-                        <TableRow className="border-b h-12" style={{ borderColor: '#E3DAC9' }}>
+                      <TableHeader className="sticky top-0 z-20 bg-[#F5F2EB]">
+                        <TableRow className="border-b border-[#E6DFD3] h-11">
                           {headers.map((header, index) => (
-                            <TableHead key={index} className="font-bold uppercase tracking-[0.15em] text-[10px] px-6 min-w-[180px] border-r" style={{ color: '#8C7654', borderColor: '#E3DAC9' }}>
+                            <TableHead key={index} className="font-bold uppercase tracking-[0.14em] text-[10px] px-5 min-w-[180px] border-r border-[#E6DFD3] text-[#8A6A3A]">
                               {header || '(EMPTY)'}
                             </TableHead>
                           ))}
@@ -169,14 +170,13 @@ const CsvVisualizer = () => {
                       </TableHeader>
                       <TableBody>
                         {data.map((row, rowIndex) => (
-                          <TableRow key={rowIndex} className="border-b transition-colors hover:bg-[#FAF9F5]" style={{ borderColor: '#F0EAE0' }}>
+                          <TableRow key={rowIndex} className="border-b border-[#E6DFD3]/60 hover:bg-[#F5F2EB]/50">
                             {row.map((cell, colIndex) => (
-                              <TableCell key={colIndex} className="p-0 border-r" style={{ borderColor: '#F0EAE0' }}>
+                              <TableCell key={colIndex} className="p-0 border-r border-[#E6DFD3]/60">
                                 <input
                                   value={cell}
                                   onChange={(e) => handleCellChange(rowIndex, colIndex, e.target.value)}
-                                  className="w-full h-11 border-0 shadow-none bg-transparent outline-none focus:outline-none ring-0 focus:ring-0 focus:bg-[#FAF9F5] px-6 font-mono text-sm transition-colors duration-150"
-                                  style={{ color: '#2C241B' }}
+                                  className="w-full h-10 border-0 bg-transparent outline-none focus:bg-[#F5EFE4]/50 px-5 font-mono text-xs text-[#181512] transition-colors"
                                 />
                               </TableCell>
                             ))}
@@ -190,38 +190,32 @@ const CsvVisualizer = () => {
             </Card>
           )}
 
-          {/* Main Input Card */}
-          <Card className="border-0 overflow-hidden shadow-xl rounded-3xl border border-[#E3DAC9]" style={{ background: '#FDFDFB', boxShadow: '0 8px 40px rgba(44,36,27,0.10), 0 1px 0 #E3DAC9' }}>
-            <CardHeader className="px-8 pt-6 pb-3">
+          <Card className="luxury-card overflow-hidden">
+            <CardHeader className="px-6 sm:px-8 pt-6 pb-4 border-b border-[#E6DFD3]">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div className="flex items-center gap-4">
-
-                  <div>
-                    <h2 className="text-2xl font-bold" style={{ color: '#2C241B' }}>Data Source</h2>
-                    <p className="text-[10px] font-medium mt-0.5" style={{ color: '#A59582' }}>Paste raw CSV or upload a local file</p>
-                  </div>
+                <div>
+                  <h2 className="text-xl font-semibold text-[#181512]">Data Source</h2>
+                  <p className="text-xs text-[#8E857B] mt-0.5">Paste raw CSV or upload a local file</p>
                 </div>
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-wrap items-center gap-2.5">
                   <label htmlFor="csv-upload" className="cursor-pointer">
                     <input id="csv-upload" type="file" accept=".csv" onChange={handleFileUpload} className="hidden" />
-                    <div className="rounded-full px-5 h-10 flex items-center justify-center text-xs font-bold uppercase tracking-widest border transition-all hover:scale-105">
-                      <Upload className="mr-2 h-3.5 w-3.5" />Upload Dataset
+                    <div className="rounded-xl px-4 h-10 flex items-center justify-center text-xs font-semibold uppercase tracking-[0.12em] border border-[#E6DFD3] bg-[#FDFCFA] text-[#181512] hover:bg-[#F5F1E9] hover:border-[#B08D57]/50 transition-all">
+                      <Upload className="mr-2 h-3.5 w-3.5 text-[#B08D57]" />Upload Dataset
                     </div>
                   </label>
-                  <Button variant='default' onClick={parseCsv} className="rounded-full px-6 h-10 text-xs font-bold uppercase tracking-widest border-0 shadow-md transition-all hover:scale-105">
+                  <Button onClick={parseCsv} className="rounded-xl px-6 h-10 luxury-btn-primary text-xs font-semibold uppercase tracking-[0.12em]">
                     Parse CSV
                   </Button>
                 </div>
               </div>
             </CardHeader>
-            <div className="mx-8 h-px" style={{ background: 'linear-gradient(to right, transparent, #E3DAC9, transparent)' }} />
-            <CardContent className="px-8 pb-8 pt-4">
+            <CardContent className="p-6 sm:p-8">
               <Textarea
                 value={csvInput}
                 onChange={(e) => setCsvInput(e.target.value)}
                 placeholder="Paste raw CSV content here..."
-                className="min-h-[220px] p-5 font-mono text-sm rounded-xl resize-none transition-all duration-300 placeholder:font-medium"
-                style={{ background: 'rgba(44,36,27,0.02)', border: '1px solid #E3DAC9', color: '#2C241B' }}
+                className="min-h-[220px] p-5 font-mono text-sm rounded-xl luxury-input bg-[#F5F2EB]/40"
               />
             </CardContent>
           </Card>

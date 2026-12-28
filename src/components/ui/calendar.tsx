@@ -14,54 +14,50 @@ function Calendar({
   return (
     <DayPicker
       showOutsideDays={showOutsideDays}
-      className={cn("p-4 bg-[#FDFDFB] rounded-xl font-inter", className)}
+      className={cn("p-4 bg-[#FDFCFA] rounded-2xl font-sans", className)}
       classNames={{
         months: "flex flex-col sm:flex-row space-y-4 sm:space-x-4 sm:space-y-0",
         month: "space-y-4",
         caption: "flex justify-center pt-1 relative items-center",
-        caption_label: "text-sm font-semibold tracking-wide text-[#2C241B]",
+        caption_label: "text-sm font-semibold tracking-tight text-[#181512]",
         nav: "space-x-1 flex items-center",
         nav_button: cn(
-          "inline-flex items-center justify-center h-8 w-8 rounded-full border border-[#E3DAC9] bg-white p-0",
-          "text-[#8C7654] transition-colors hover:bg-[#FAF9F5] hover:text-[#2C241B]",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A880]/30"
+          "inline-flex items-center justify-center h-8 w-8 rounded-full border border-[#E6DFD3] bg-[#FDFCFA] p-0",
+          "text-[#8A6A3A] transition-colors hover:bg-[#F5EFE4] hover:text-[#181512]",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B08D57]/30"
         ),
         nav_button_previous: "absolute left-1",
         nav_button_next: "absolute right-1",
         table: "w-full border-collapse space-y-1",
         head_row: "flex",
         head_cell:
-          "text-[#8C7654] rounded-md w-9 font-bold text-[10px] uppercase tracking-[0.12em]",
+          "text-[#8A6A3A] rounded-md w-9 font-bold text-[10px] uppercase tracking-[0.14em]",
         row: "flex w-full mt-2",
         cell: cn(
           "h-9 w-9 text-center text-sm p-0 relative",
-          // mid-range cells: flat band — only when .day-range-middle is explicitly set
-          "[&:has(.day-range-middle)]:bg-[#C5A880]/15",
-          // start cell: only left half rounded → pill left cap
-          "[&:has(.day-range-start)]:rounded-l-full [&:has(.day-range-start)]:bg-[#C5A880]/15",
-          // end cell: only right half rounded → pill right cap
-          "[&:has(.day-range-end)]:rounded-r-full [&:has(.day-range-end)]:bg-[#C5A880]/15",
-          // edge of row: cap the band
+          "[&:has(.day-range-middle)]:bg-[#B08D57]/15",
+          "[&:has(.day-range-start)]:rounded-l-full [&:has(.day-range-start)]:bg-[#B08D57]/15",
+          "[&:has(.day-range-end)]:rounded-r-full [&:has(.day-range-end)]:bg-[#B08D57]/15",
           "first:[&:has([aria-selected])]:rounded-l-full last:[&:has([aria-selected])]:rounded-r-full",
-          "[&:has([aria-selected].day-outside)]:bg-[#C5A880]/8"
+          "[&:has([aria-selected].day-outside)]:bg-[#B08D57]/8"
         ),
         day: cn(
-          "inline-flex items-center justify-center h-9 w-9 p-0 text-sm font-medium rounded-full transition-colors relative z-10",
-          "text-[#2C241B] hover:bg-[#C5A880]/25 hover:text-[#2C241B]",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A880]/40",
+          "inline-flex items-center justify-center h-9 w-9 p-0 text-sm font-medium rounded-full transition-colors relative z-10 tabular-nums",
+          "text-[#181512] hover:bg-[#B08D57]/20 hover:text-[#181512]",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B08D57]/40",
           "aria-selected:opacity-100"
         ),
         day_range_start: "day-range-start",
         day_range_end: "day-range-end",
         day_selected:
-          "bg-[#2C241B] text-[#FDFDFB] hover:bg-[#2C241B] hover:text-[#FDFDFB] focus:bg-[#2C241B] focus:text-[#FDFDFB] font-semibold rounded-full",
+          "bg-[#181512] text-[#F9F7F3] hover:bg-[#181512] hover:text-[#F9F7F3] focus:bg-[#181512] focus:text-[#F9F7F3] font-semibold rounded-full",
         day_today:
-          "bg-[#C5A880]/15 text-[#2C241B] font-bold ring-2 ring-[#C5A880]/35 aria-selected:bg-[#2C241B] aria-selected:text-[#FDFDFB] aria-selected:ring-[#2C241B]",
+          "bg-[#B08D57]/15 text-[#181512] font-bold ring-2 ring-[#B08D57]/35 aria-selected:bg-[#181512] aria-selected:text-[#F9F7F3] aria-selected:ring-[#181512]",
         day_outside:
-          "day-outside text-[#A59582]/40 aria-selected:bg-transparent aria-selected:text-[#8C7654]/60 aria-selected:opacity-100",
-        day_disabled: "text-[#A59582]/30 hover:bg-transparent cursor-not-allowed",
+          "day-outside text-[#8E857B]/45 aria-selected:bg-transparent aria-selected:text-[#8A6A3A]/60 aria-selected:opacity-100",
+        day_disabled: "text-[#8E857B]/30 hover:bg-transparent cursor-not-allowed",
         day_range_middle:
-          "day-range-middle aria-selected:bg-transparent aria-selected:text-[#2C241B] aria-selected:hover:bg-[#C5A880]/25 rounded-full",
+          "day-range-middle aria-selected:bg-transparent aria-selected:text-[#181512] aria-selected:hover:bg-[#B08D57]/20 rounded-full",
         day_hidden: "invisible",
         ...classNames,
       }}

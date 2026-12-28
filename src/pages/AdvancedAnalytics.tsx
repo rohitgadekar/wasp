@@ -125,21 +125,21 @@ interface Holiday {
 
 type RangeMode = "week" | "month" | "custom";
 
-const GOLD = "#C5A880";
-const GOLD_LIGHT = "#E5DCCB";
-const IVORY = "#FDFDFB";
-const IVORY2 = "#FAF9F5";
-const BROWN = "#2C241B";
-const BROWN_MID = "#8C7654";
-const BROWN_LIGHT = "#A59582";
-const WORK_MIX_COLORS = [GOLD, "#8C7654"];
+const GOLD = "#B08D57";
+const GOLD_LIGHT = "#E6DFD3";
+const IVORY = "#FDFCFA";
+const IVORY2 = "#F5F2EB";
+const BROWN = "#181512";
+const BROWN_MID = "#8A6A3A";
+const BROWN_LIGHT = "#8E857B";
+const WORK_MIX_COLORS = [GOLD, BROWN];
 const LEAVE_COLORS = [
-  "#C5A880",
-  "#A8896A",
-  "#8C7654",
-  "#D8C29D",
-  "#625342",
-  "#B6A58C",
+  "#B08D57",
+  "#8A6A3A",
+  "#181512",
+  "#2D5D8A",
+  "#1F7A5A",
+  "#A46836",
 ];
 
 const svg = renderToStaticMarkup(
@@ -838,56 +838,42 @@ const AdvancedAnalytics = () => {
 
   return (
     <div className="relative min-h-screen overflow-hidden">
-      <div ref={exportRef} className="max-w-[1500px] mx-auto p-6 md:p-12 space-y-8 relative z-10">
-        <div className="text-center space-y-4">
-          <div>
-            <h1
-              className="text-4xl md:text-5xl font-heading font-bold tracking-tight"
-              style={{ color: BROWN }}
-            >
-              Insight Studio
-            </h1>
-            <p
-              className="text-xs md:text-sm font-sans font-bold uppercase tracking-[0.22em] mt-3"
-              style={{ color: BROWN_LIGHT }}
-            >
-              A complete view of delivery, reporting consistency, and time away
-            </p>
+      <div ref={exportRef} className="max-w-[1400px] mx-auto py-8 sm:py-12 space-y-8 relative z-10">
+        <div className="text-center space-y-3">
+          <div className="luxury-eyebrow">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#B08D57]" />
+            Executive Telemetry
           </div>
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#181512]">
+            Insight <span className="font-serif italic font-medium text-[#8A6A3A]">Studio</span>
+          </h1>
+          <p className="text-sm text-[#575049]">
+            A complete view of delivery, reporting consistency, and time away
+          </p>
         </div>
 
         <Card
           data-export-hide
-          className="border rounded-3xl overflow-visible shadow-xl"
-          style={{ background: IVORY, borderColor: GOLD_LIGHT }}
+          className="luxury-card overflow-visible"
         >
-          <CardHeader className="px-6 md:px-8 pt-7 pb-4">
+          <CardHeader className="px-6 md:px-8 pt-6 pb-4 border-b border-[#E6DFD3]">
             <div className="flex items-center gap-4">
-              <div
-                className="w-12 h-12 rounded-xl border flex items-center justify-center"
-                style={{ borderColor: GOLD_LIGHT, background: IVORY2 }}
-              >
-                <FileSearch className="w-5 h-5 text-[#C5A880]" />
+              <div className="w-11 h-11 rounded-xl border border-[#E6DFD3] bg-[#F5F2EB] flex items-center justify-center">
+                <FileSearch className="w-5 h-5 text-[#B08D57]" />
               </div>
               <div>
-                <CardTitle className="text-2xl" style={{ color: BROWN }}>
+                <CardTitle className="text-xl text-[#181512]">
                   Report Controls
                 </CardTitle>
-                <CardDescription
-                  className="font-sans font-bold uppercase text-[10px] tracking-[0.2em]"
-                  style={{ color: BROWN_LIGHT }}
-                >
+                <CardDescription className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8E857B]">
                   Choose a member and a reporting window
                 </CardDescription>
               </div>
             </div>
           </CardHeader>
-          <CardContent className="px-6 md:px-8 pb-8 grid gap-5 lg:grid-cols-[1fr_1.4fr_0.8fr] items-end">
-            <div className="space-y-2">
-              <Label
-                className="text-[10px] font-bold uppercase tracking-[0.18em]"
-                style={{ color: BROWN_MID }}
-              >
+          <CardContent className="p-6 md:p-8 grid gap-5 lg:grid-cols-[1fr_1.4fr_0.8fr] items-end">
+            <div className="space-y-1.5">
+              <Label className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8A6A3A]">
                 Team member
               </Label>
               <DropdownMenu modal={false}>
@@ -895,36 +881,31 @@ const AdvancedAnalytics = () => {
                   <button
                     type="button"
                     disabled={loadingProfiles}
-                    className="w-full h-12 px-4 flex items-center justify-between rounded-md border bg-white/60 text-sm font-medium outline-none transition-colors focus:border-[#C5A880] disabled:opacity-60"
-                    style={{
-                      borderColor: GOLD_LIGHT,
-                      color: selectedUserId ? BROWN : BROWN_LIGHT,
-                    }}
+                    className={cn(
+                      "w-full h-11 px-4 flex items-center justify-between rounded-xl border border-[#E6DFD3] bg-[#FDFCFA] text-sm font-medium outline-none transition-colors focus:border-[#B08D57] disabled:opacity-60",
+                      selectedUserId ? "text-[#181512]" : "text-[#8E857B]"
+                    )}
                   >
                     <span className="truncate">
                       {selectedProfile?.full_name ||
                         selectedProfile?.email ||
                         "Select a user"}
                     </span>
-                    <ChevronDown className="w-4 h-4 shrink-0 ml-2" />
+                    <ChevronDown className="w-4 h-4 shrink-0 ml-2 text-[#8E857B]" />
                   </button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent
-                  className="w-[var(--radix-dropdown-menu-trigger-width)] max-h-64 overflow-y-auto rounded-md border shadow-xl p-1"
-                  style={{ borderColor: GOLD_LIGHT, background: IVORY }}
-                >
+                <DropdownMenuContent className="w-[var(--radix-dropdown-menu-trigger-width)] max-h-64 overflow-y-auto rounded-2xl p-1.5">
                   {profiles.map((profile) => (
                     <DropdownMenuItem
                       key={profile.id}
                       onClick={() => handleUserSelect(profile)}
-                      className="flex items-center justify-between px-3 py-2 rounded-md cursor-pointer text-sm font-medium"
-                      style={{ color: BROWN }}
+                      className="flex items-center justify-between px-3 py-2 rounded-xl cursor-pointer text-sm font-medium"
                     >
                       <span className="truncate">
                         {profile.full_name || profile.email || profile.id}
                       </span>
                       {selectedUserId === profile.id && (
-                        <Check className="w-3.5 h-3.5 ml-2 shrink-0 text-[#C5A880]" />
+                        <Check className="w-3.5 h-3.5 ml-2 shrink-0 text-[#B08D57]" />
                       )}
                     </DropdownMenuItem>
                   ))}
@@ -932,11 +913,8 @@ const AdvancedAnalytics = () => {
               </DropdownMenu>
             </div>
 
-            <div className="space-y-2">
-              <Label
-                className="text-[10px] font-bold uppercase tracking-[0.18em]"
-                style={{ color: BROWN_MID }}
-              >
+            <div className="space-y-1.5">
+              <Label className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8A6A3A]">
                 Date range
               </Label>
               <Popover>
@@ -944,23 +922,15 @@ const AdvancedAnalytics = () => {
                   <Button
                     variant="outline"
                     className={cn(
-                      "w-full h-12 px-4 justify-start text-left font-medium border bg-white/60 hover:bg-white",
-                      !dateRange.from && "text-[#A59582]"
+                      "w-full h-11 px-4 justify-start text-left font-medium rounded-xl",
+                      dateRange.from ? "text-[#181512]" : "text-[#8E857B]"
                     )}
-                    style={{
-                      borderColor: GOLD_LIGHT,
-                      color: dateRange.from ? BROWN : BROWN_LIGHT,
-                    }}
                   >
-                    <CalendarRange className="mr-2 h-4 w-4 shrink-0 text-[#A59582]" />
+                    <CalendarRange className="mr-2 h-4 w-4 shrink-0 text-[#B08D57]" />
                     <span className="truncate">{rangeLabel}</span>
                   </Button>
                 </PopoverTrigger>
-                <PopoverContent
-                  align="start"
-                  className="w-auto p-0 rounded-xl border shadow-xl"
-                  style={{ borderColor: GOLD_LIGHT }}
-                >
+                <PopoverContent align="start" className="w-auto p-0 rounded-2xl">
                   <Calendar
                     mode="range"
                     selected={dateRange}
@@ -975,11 +945,8 @@ const AdvancedAnalytics = () => {
               </Popover>
             </div>
 
-            <div className="space-y-2">
-              <Label
-                className="text-[10px] font-bold uppercase tracking-[0.18em]"
-                style={{ color: BROWN_MID }}
-              >
+            <div className="space-y-1.5">
+              <Label className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8A6A3A]">
                 Quick ranges
               </Label>
               <div className="grid grid-cols-2 gap-2">
@@ -987,18 +954,9 @@ const AdvancedAnalytics = () => {
                   <Button
                     key={mode}
                     type="button"
-                    variant="default"
+                    variant={rangeMode === mode ? "default" : "outline"}
                     onClick={() => applyPreset(mode)}
-                    className="h-12 rounded-md uppercase text-[10px] tracking-widest"
-                    style={
-                      rangeMode === mode
-                        ? {
-                          background: BROWN,
-                          color: "white",
-                          borderColor: BROWN,
-                        }
-                        : { color: "#BFA378" }
-                    }
+                    className="h-11 rounded-xl uppercase text-[10px] tracking-[0.14em]"
                   >
                     {mode === "week" ? "Last 7 days" : "Last month"}
                   </Button>
@@ -1058,11 +1016,8 @@ const AdvancedAnalytics = () => {
                   {rangeLabel}
                 </p>
               </div>
-              <div className="flex items-center gap-2">
-                <Badge
-                  variant="outline"
-                  className="uppercase rounded-full border-[#E5DCCB] text-[#8C7654]"
-                >
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge variant="brass" className="uppercase px-3 py-1">
                   {analytics.periodDays} days
                 </Badge>
                 <Button
@@ -1071,9 +1026,9 @@ const AdvancedAnalytics = () => {
                   variant="outline"
                   onClick={exportToPDF}
                   disabled={isExporting}
-                  className="h-9 border-[#E5DCCB] rounded-3xl text-[#8C7654] hover:bg-[#C5A880]/10 hover:text-[#2C241B]"
+                  className="h-9 rounded-xl text-xs font-semibold"
                 >
-                  <FileDown className="w-4 h-4 mr-2" />
+                  <FileDown className="w-3.5 h-3.5 mr-1.5 text-[#B08D57]" />
                   {isExporting ? "Preparing…" : "Export PDF"}
                 </Button>
                 <Button
@@ -1082,9 +1037,9 @@ const AdvancedAnalytics = () => {
                   variant="outline"
                   onClick={exportToPNG}
                   disabled={isExporting}
-                  className="h-9 border-[#E5DCCB] rounded-3xl text-[#8C7654] hover:bg-[#C5A880]/10 hover:text-[#2C241B]"
+                  className="h-9 rounded-xl text-xs font-semibold"
                 >
-                  <ImageIcon className="w-4 h-4 mr-2" />
+                  <ImageIcon className="w-3.5 h-3.5 mr-1.5 text-[#B08D57]" />
                   {isExporting ? "Preparing…" : "Export PNG"}
                 </Button>
                 <Button
@@ -1120,9 +1075,9 @@ const AdvancedAnalytics = () => {
                         "Anyone opening this link will see this exact report and timeframe.",
                     });
                   }}
-                  className="h-9 border-[#E5DCCB] rounded-3xl text-[#8C7654] hover:bg-[#C5A880]/10 hover:text-[#2C241B]"
+                  className="h-9 rounded-xl text-xs font-semibold"
                 >
-                  <Share2 className="w-4 h-4 mr-2" />
+                  <Share2 className="w-3.5 h-3.5 mr-1.5 text-[#B08D57]" />
                   Share Link
                 </Button>
               </div>
@@ -1172,35 +1127,22 @@ const AdvancedAnalytics = () => {
               ].map((stat) => (
                 <Card
                   key={stat.label}
-                  className="border rounded-3xl overflow-hidden"
-                  style={{ background: IVORY, borderColor: GOLD_LIGHT }}
+                  className="luxury-card-hover overflow-hidden"
                 >
                   <CardContent className="p-5 flex items-center justify-between">
                     <div>
-                      <p
-                        className="text-[10px] font-bold uppercase tracking-[0.18em]"
-                        style={{ color: BROWN_LIGHT }}
-                      >
+                      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8E857B]">
                         {stat.label}
                       </p>
-                      <p
-                        className="text-3xl font-bold mt-1"
-                        style={{ color: BROWN }}
-                      >
+                      <p className="text-3xl font-mono font-semibold tabular-nums mt-1 text-[#181512]">
                         {stat.value}
                       </p>
-                      <p
-                        className="text-[11px] mt-1"
-                        style={{ color: BROWN_MID }}
-                      >
+                      <p className="text-[11px] mt-1 text-[#8A6A3A] font-medium">
                         {stat.note}
                       </p>
                     </div>
-                    <div
-                      className="w-11 h-11 rounded-xl border flex items-center justify-center"
-                      style={{ borderColor: GOLD_LIGHT, background: IVORY2 }}
-                    >
-                      <stat.icon className="w-5 h-5 text-[#C5A880]" />
+                    <div className="w-11 h-11 rounded-xl border border-[#E6DFD3] bg-[#F5F2EB] flex items-center justify-center">
+                      <stat.icon className="w-5 h-5 text-[#B08D57]" />
                     </div>
                   </CardContent>
                 </Card>

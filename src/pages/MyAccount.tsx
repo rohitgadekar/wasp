@@ -28,13 +28,13 @@ const AVATAR_OPTIONS = [
     "https://res.cloudinary.com/dlz8xu9u7/image/upload/v1779198299/19_sow4xu.png"
 ];
 
-const GOLD = '#C5A880';
-const GOLD_LIGHT = '#E5DCCB';
-const IVORY = '#FDFDFB';
-const IVORY2 = '#FAF9F5';
-const BROWN = '#2C241B';
-const BROWN_MID = '#8C7654';
-const BROWN_LIGHT = '#A59582';
+const GOLD = '#B08D57';
+const GOLD_LIGHT = '#E6DFD3';
+const IVORY = '#FDFCFA';
+const IVORY2 = '#F5F2EB';
+const BROWN = '#181512';
+const BROWN_MID = '#8A6A3A';
+const BROWN_LIGHT = '#8E857B';
 
 const MyAccount = () => {
     const { user, signOut, registerPasskey } = useAuth();
@@ -234,82 +234,79 @@ const MyAccount = () => {
         navigate('/auth');
     };
 
-    // Shared card style
     const cardStyle = {
         background: IVORY,
-        boxShadow: '0 8px 40px rgba(44,36,27,0.08), 0 1px 0 #E3DAC9',
         borderColor: GOLD_LIGHT,
     };
 
-    // Shared input className
-    const inputCls = "h-12 pl-11 pr-4 rounded-md border focus-visible:ring-0 focus-visible:border-[#C5A880] font-medium text-sm bg-[rgba(44,36,27,0.02)] text-[#2C241B]";
+    const inputCls = "h-11 pl-10 pr-4 rounded-xl luxury-input text-sm";
 
     return (
         <div className="relative min-h-screen">
-            <div className="max-w-[1400px] mx-auto p-6 md:p-12 space-y-12 py-16 relative z-10">
+            <div className="max-w-[1400px] mx-auto py-8 sm:py-12 space-y-8 relative z-10">
 
-                {/* Header Badge */}
-                <div className="flex justify-center">
-                    <Badge className="bg-[#C5A880]/10 text-[#8C7654] border border-[#E5DCCB] rounded-full px-6 py-1.5 uppercase tracking-[0.3em] text-[10px] font-sans font-bold shadow-sm">
+                <div className="text-center flex flex-col items-center justify-center space-y-3">
+                    <div className="luxury-eyebrow">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#B08D57]" />
                         My Account
-                    </Badge>
+                    </div>
+                    <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#181512]">
+                        Personal <span className="font-serif italic font-medium text-[#8A6A3A]">Profile</span>
+                    </h1>
+                    <p className="text-sm text-[#575049]">
+                        Manage your identity, security credentials, passkeys, and navigation shortcuts.
+                    </p>
                 </div>
 
-                <div className="grid gap-10 lg:grid-cols-2">
+                <div className="grid gap-8 lg:grid-cols-2">
 
-                    {/* ── Profile Identity Card ── */}
-                    <Card className="border overflow-hidden flex flex-col transition-all duration-300 hover:shadow-xl rounded-3xl" style={cardStyle}>
-                        <CardHeader className="px-8 pt-7 pb-4">
+                    {/* Profile Identity Card */}
+                    <Card className="luxury-card overflow-hidden flex flex-col">
+                        <CardHeader className="px-7 pt-6 pb-4 border-b border-[#E6DFD3]">
                             <div className="flex items-center gap-4">
-                                <div className="w-12 h-12 rounded-full overflow-hidden border flex items-center justify-center bg-[#FAF9F5]" style={{ borderColor: GOLD_LIGHT }}>
+                                <div className="w-12 h-12 rounded-full overflow-hidden border border-[#E6DFD3] flex items-center justify-center bg-[#F5F2EB]">
                                     {selectedAvatar ? (
                                         <img src={selectedAvatar} alt="Profile" className="w-full h-full object-cover" />
                                     ) : (
-                                        <UserCircle className="w-6 h-6 text-[#C5A880]" />
+                                        <UserCircle className="w-6 h-6 text-[#B08D57]" />
                                     )}
                                 </div>
-                                <div className="space-y-0.5">
-                                    <CardTitle className="text-2xl font-bold tracking-tight" style={{ color: BROWN }}>Personal Identity</CardTitle>
-                                    <CardDescription className="font-sans font-bold uppercase text-[10px] tracking-[0.2em]" style={{ color: BROWN_LIGHT }}>Registration Protocol</CardDescription>
+                                <div>
+                                    <CardTitle className="text-xl font-semibold text-[#181512]">Personal Identity</CardTitle>
+                                    <CardDescription className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8E857B]">Registration Protocol</CardDescription>
                                 </div>
                             </div>
-                            <div className="mt-5 h-px" style={{ background: `linear-gradient(to right, transparent, ${GOLD_LIGHT}, transparent)` }} />
                         </CardHeader>
 
-                        <CardContent className="px-8 pb-8 space-y-6">
-                            {/* Email */}
+                        <CardContent className="p-7 space-y-5">
                             <div className="space-y-1.5">
-                                <Label className="text-[10px] font-sans font-bold uppercase tracking-[0.18em] block" style={{ color: BROWN_MID }}>Digital Anchor</Label>
+                                <Label className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8A6A3A]">Digital Anchor</Label>
                                 <div className="relative">
-                                    <Mail className="absolute left-3.5 top-4 w-4 h-4" style={{ color: BROWN_LIGHT }} />
+                                    <Mail className="absolute left-3.5 top-3.5 w-4 h-4 text-[#8E857B]" />
                                     <Input
                                         value={user?.email || ''}
                                         disabled
-                                        className={inputCls + " opacity-60 cursor-not-allowed"}
-                                        style={{ borderColor: GOLD_LIGHT }}
+                                        className={inputCls + " opacity-65 cursor-not-allowed bg-[#F5F2EB]/60"}
                                     />
                                 </div>
                             </div>
 
-                            {/* Full Name */}
                             <div className="space-y-1.5">
-                                <Label htmlFor="fullName" className="text-[10px] font-sans font-bold uppercase tracking-[0.18em] block" style={{ color: BROWN_MID }}>Legal Name</Label>
+                                <Label htmlFor="fullName" className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8A6A3A]">Legal Name</Label>
                                 <div className="relative">
-                                    <Sparkles className="absolute left-3.5 top-4 w-4 h-4 transition-colors" style={{ color: BROWN_LIGHT }} />
+                                    <Sparkles className="absolute left-3.5 top-3.5 w-4 h-4 text-[#8E857B]" />
                                     <Input
                                         id="fullName"
                                         value={fullName}
                                         onChange={(e) => setFullName(e.target.value)}
                                         placeholder="Identity Name"
                                         className={inputCls}
-                                        style={{ borderColor: GOLD_LIGHT }}
                                     />
                                 </div>
                             </div>
 
-                            {/* Avatar Picker */}
-                            <div className="space-y-1.5">
-                                <Label className="text-[10px] font-sans font-bold uppercase tracking-[0.18em] block" style={{ color: BROWN_MID }}>Profile Picture</Label>
+                            <div className="space-y-2">
+                                <Label className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8A6A3A]">Profile Picture</Label>
                                 <div className="flex gap-3">
                                     {AVATAR_OPTIONS.map((url, index) => (
                                         <button
@@ -317,15 +314,11 @@ const MyAccount = () => {
                                             type="button"
                                             onClick={() => setSelectedAvatar(url)}
                                             className={cn(
-                                                "w-13 h-13 rounded-full overflow-hidden  transition-all hover:scale-105 active:scale-95",
+                                                "w-12 h-12 rounded-full overflow-hidden border-2 transition-all",
                                                 selectedAvatar === url
-                                                    ? "scale-105 opacity-100"
-                                                    : "opacity-60 hover:opacity-90"
+                                                    ? "border-[#B08D57] ring-4 ring-[#B08D57]/20 opacity-100 scale-105"
+                                                    : "border-[#E6DFD3] opacity-65 hover:opacity-100"
                                             )}
-                                            style={{
-                                                borderColor: selectedAvatar === url ? GOLD : GOLD_LIGHT,
-                                                boxShadow: selectedAvatar === url ? `0 0 0 3px ${GOLD}30` : undefined,
-                                            }}
                                         >
                                             <img src={url} alt={`Avatar ${index + 1}`} className="w-full h-full object-cover" />
                                         </button>
@@ -336,128 +329,116 @@ const MyAccount = () => {
                             <Button
                                 onClick={handleUpdateProfile}
                                 disabled={loading}
-                                className="w-full rounded-3xl h-11 font-sans font-bold uppercase tracking-widest text-xs transition-all hover:opacity-90 active:scale-[0.99]"
-                                style={{ background: BROWN, color: IVORY }}
+                                className="w-full rounded-xl h-11 luxury-btn-primary text-xs font-semibold uppercase tracking-[0.16em]"
                             >
-                                {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                                {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin text-[#DFC9A6]" />}
                                 Sync Identity
                             </Button>
                         </CardContent>
                     </Card>
 
-                    {/* ── Quick Links Card ── */}
-                    <Card className="border overflow-hidden flex flex-col transition-all duration-300 hover:shadow-xl rounded-3xl" style={cardStyle}>
-                        <CardHeader className="px-8 pt-7 pb-4">
-                            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    {/* Quick Links Card */}
+                    <Card className="luxury-card overflow-hidden flex flex-col">
+                        <CardHeader className="px-7 pt-6 pb-4 border-b border-[#E6DFD3]">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                                 <div className="flex items-center gap-4">
-                                    <div className="w-12 h-12 rounded-full bg-[#FAF9F5] border flex items-center justify-center" style={{ borderColor: GOLD_LIGHT }}>
-                                        <Bookmark className="w-5 h-5 text-[#C5A880]" />
+                                    <div className="w-12 h-12 rounded-full bg-[#F5F2EB] border border-[#E6DFD3] flex items-center justify-center">
+                                        <Bookmark className="w-5 h-5 text-[#B08D57]" />
                                     </div>
-                                    <div className="space-y-0.5">
-                                        <CardTitle className="text-2xl font-bold tracking-tight" style={{ color: BROWN }}>Quick Links</CardTitle>
-                                        <CardDescription className="font-sans font-bold uppercase text-[10px] tracking-[0.2em]" style={{ color: BROWN_LIGHT }}>Quick Access Protocol</CardDescription>
+                                    <div>
+                                        <CardTitle className="text-xl font-semibold text-[#181512]">Quick Links</CardTitle>
+                                        <CardDescription className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8E857B]">Quick Access Protocol</CardDescription>
                                     </div>
                                 </div>
 
                                 <Dialog modal={false} open={dialogOpen} onOpenChange={setDialogOpen}>
                                     <DialogTrigger asChild>
-                                        <Button
-                                            variant="outline"
-                                            className="rounded-full px-5 h-9 font-sans font-bold tracking-wider text-[10px] uppercase transition-all hover:scale-105 bg-[#FDFDFB] text-[#2C241B] hover:bg-[#FAF9F5] hover:text-[#2C241B]"
-                                            style={{ borderColor: GOLD_LIGHT }}
-                                        >
-                                            <Plus className="h-3.5 w-3.5 mr-1.5" />
+                                        <Button variant="outline" className="rounded-xl px-4 h-9 text-xs font-semibold uppercase tracking-[0.12em]">
+                                            <Plus className="h-3.5 w-3.5 mr-1.5 text-[#B08D57]" />
                                             Anchor URL
                                         </Button>
                                     </DialogTrigger>
-                                    <DialogContent className="rounded-2xl p-0 max-w-md border shadow-2xl overflow-hidden" style={{ background: IVORY, borderColor: GOLD_LIGHT, boxShadow: '0 20px 60px rgba(44,36,27,0.18)' }}>
-
-                                        {/* <div className="h-[3px] w-full" style={{ background: `linear-gradient(to right, ${GOLD}, #A8896A, ${GOLD})` }} /> */}
-                                        <div className="p-8">
-                                            <DialogHeader className="mb-6">
-                                                <DialogTitle className="text-xl font-bold tracking-tight" style={{ color: BROWN }}>Anchor New URL</DialogTitle>
-                                                <p className="text-[11px] font-sans font-bold uppercase tracking-[0.15em] mt-1" style={{ color: BROWN_LIGHT }}>Deploy a navigation anchor to your hub</p>
+                                    <DialogContent className="rounded-2xl p-0 max-w-md border border-[#E6DFD3] shadow-luxury-lg overflow-hidden bg-[#FDFCFA]">
+                                        <div className="luxury-header-band px-7 pt-6 pb-5">
+                                            <DialogHeader>
+                                                <DialogTitle className="text-xl font-semibold text-[#F9F7F3]">Anchor New URL</DialogTitle>
+                                                <p className="text-xs text-[#DFC9A6]/75 mt-1">Deploy a navigation anchor to your hub</p>
                                             </DialogHeader>
-                                            <div className="space-y-5">
-                                                <div className="space-y-1.5">
-                                                    <Label htmlFor="linkTitle" className="text-[10px] font-sans font-bold uppercase tracking-[0.18em] block" style={{ color: BROWN_MID }}>Node Label</Label>
-                                                    <div className="relative">
-                                                        <Settings className="absolute left-3.5 top-3 w-4 h-4" style={{ color: BROWN_LIGHT }} />
-                                                        <Input
-                                                            id="linkTitle"
-                                                            value={newLinkTitle}
-                                                            onChange={(e) => setNewLinkTitle(e.target.value)}
-                                                            placeholder="e.g., JIRA Archive"
-                                                            className={inputCls}
-                                                            style={{ borderColor: GOLD_LIGHT }}
-                                                        />
-                                                    </div>
+                                        </div>
+                                        <div className="p-7 space-y-4">
+                                            <div className="space-y-1.5">
+                                                <Label htmlFor="linkTitle" className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8A6A3A]">Node Label</Label>
+                                                <div className="relative">
+                                                    <Settings className="absolute left-3.5 top-3.5 w-4 h-4 text-[#8E857B]" />
+                                                    <Input
+                                                        id="linkTitle"
+                                                        value={newLinkTitle}
+                                                        onChange={(e) => setNewLinkTitle(e.target.value)}
+                                                        placeholder="e.g., JIRA Archive"
+                                                        className={inputCls}
+                                                    />
                                                 </div>
-                                                <div className="space-y-1.5">
-                                                    <Label htmlFor="linkUrl" className="text-[10px] font-sans font-bold uppercase tracking-[0.18em] block" style={{ color: BROWN_MID }}>System Path</Label>
-                                                    <div className="relative">
-                                                        <Globe className="absolute left-3.5 top-3 w-4 h-4" style={{ color: BROWN_LIGHT }} />
-                                                        <Input
-                                                            id="linkUrl"
-                                                            value={newLinkUrl}
-                                                            onChange={(e) => setNewLinkUrl(e.target.value)}
-                                                            placeholder="https://console.dev"
-                                                            className={inputCls + " font-mono"}
-                                                            style={{ borderColor: GOLD_LIGHT }}
-                                                        />
-                                                    </div>
-                                                </div>
-                                                <Button
-                                                    onClick={handleAddQuickLink}
-                                                    disabled={isAddingLink}
-                                                    className="w-full rounded-md h-11 font-sans font-bold uppercase tracking-widest text-xs transition-all hover:opacity-90"
-                                                    style={{ background: BROWN, color: IVORY }}
-                                                >
-                                                    {isAddingLink ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Connecting...</> : 'Deploy Node'}
-                                                </Button>
                                             </div>
+                                            <div className="space-y-1.5">
+                                                <Label htmlFor="linkUrl" className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8A6A3A]">System Path</Label>
+                                                <div className="relative">
+                                                    <Globe className="absolute left-3.5 top-3.5 w-4 h-4 text-[#8E857B]" />
+                                                    <Input
+                                                        id="linkUrl"
+                                                        value={newLinkUrl}
+                                                        onChange={(e) => setNewLinkUrl(e.target.value)}
+                                                        placeholder="https://console.dev"
+                                                        className={inputCls + " font-mono"}
+                                                    />
+                                                </div>
+                                            </div>
+                                            <Button
+                                                onClick={handleAddQuickLink}
+                                                disabled={isAddingLink}
+                                                className="w-full rounded-xl h-11 luxury-btn-primary text-xs font-semibold uppercase tracking-[0.16em]"
+                                            >
+                                                {isAddingLink ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Connecting...</> : 'Deploy Node'}
+                                            </Button>
                                         </div>
                                     </DialogContent>
                                 </Dialog>
                             </div>
-                            <div className="mt-5 h-px" style={{ background: `linear-gradient(to right, transparent, ${GOLD_LIGHT}, transparent)` }} />
                         </CardHeader>
 
-                        <CardContent className="px-8 pb-8 flex-1">
-                            <div className="rounded-3xl border overflow-hidden" style={{ borderColor: GOLD_LIGHT, background: IVORY2 }}>
+                        <CardContent className="p-7 flex-1">
+                            <div className="rounded-xl border border-[#E6DFD3] bg-[#F5F2EB]/60 overflow-hidden">
                                 {quickLinks.length === 0 ? (
-                                    <div className="flex flex-col items-center justify-center py-12 px-8 text-center space-y-3">
-                                        <div className="w-12 h-12 rounded-full border flex items-center justify-center opacity-40" style={{ borderColor: GOLD_LIGHT }}>
-                                            <LinkIcon className="w-5 h-5 text-[#C5A880]" />
+                                    <div className="flex flex-col items-center justify-center py-12 px-8 text-center space-y-2.5">
+                                        <div className="w-11 h-11 rounded-full border border-[#E6DFD3] bg-[#FDFCFA] flex items-center justify-center">
+                                            <LinkIcon className="w-4 h-4 text-[#B08D57]" />
                                         </div>
-                                        <p className="text-[10px] font-sans font-bold uppercase tracking-[0.2em] max-w-[200px]" style={{ color: BROWN_LIGHT }}>
+                                        <p className="text-xs font-medium text-[#8E857B]">
                                             No navigation anchors deployed
                                         </p>
                                     </div>
                                 ) : (
-                                    <div className="divide-y" style={{ borderColor: GOLD_LIGHT }}>
+                                    <div className="divide-y divide-[#E6DFD3]">
                                         {quickLinks.map((link) => (
                                             <div
                                                 key={link.id}
-                                                className="group/item flex items-center justify-between px-5 py-3.5 hover:bg-[#FDFDFB] transition-all"
+                                                className="group/item flex items-center justify-between px-4 py-3 hover:bg-[#FDFCFA] transition-colors"
                                             >
                                                 <a
                                                     href={link.url}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="flex items-center gap-3 min-w-0 flex-1 transition-colors"
-                                                    style={{ color: BROWN }}
+                                                    className="flex items-center gap-3 min-w-0 flex-1 text-[#181512]"
                                                 >
-                                                    <div className="w-7 h-7 rounded-lg border bg-[#FDFDFB] flex items-center justify-center flex-shrink-0 group-hover/item:border-[#C5A880] transition-colors" style={{ borderColor: GOLD_LIGHT }}>
-                                                        <ExternalLink className="h-3 w-3" style={{ color: GOLD }} />
+                                                    <div className="w-7 h-7 rounded-lg border border-[#E6DFD3] bg-[#FDFCFA] flex items-center justify-center flex-shrink-0 group-hover/item:border-[#B08D57] transition-colors">
+                                                        <ExternalLink className="h-3.5 w-3.5 text-[#B08D57]" />
                                                     </div>
-                                                    <span className="font-sans font-medium text-sm truncate" style={{ color: BROWN }}>{link.title}</span>
+                                                    <span className="font-medium text-sm truncate">{link.title}</span>
                                                 </a>
                                                 <Button
                                                     variant="ghost"
                                                     size="icon"
                                                     onClick={() => handleDeleteQuickLink(link.id)}
-                                                    className="h-7 w-7 rounded-full text-rose-400 hover:text-rose-600 hover:bg-rose-50 transition-all opacity-0 group-hover/item:opacity-100 ml-2 flex-shrink-0"
+                                                    className="h-7 w-7 rounded-full text-[#B53636] hover:bg-[#FDF0F0] opacity-70 group-hover/item:opacity-100 ml-2 flex-shrink-0"
                                                 >
                                                     <Trash2 className="h-3.5 w-3.5" />
                                                 </Button>
@@ -470,26 +451,25 @@ const MyAccount = () => {
                     </Card>
                 </div>
 
-                {/* ── Change Password Section ── */}
-                <Card className="border overflow-hidden transition-all duration-300 hover:shadow-xl rounded-3xl" style={cardStyle}>
-                    <CardHeader className="px-8 pt-7 pb-4">
+                {/* Change Password Section */}
+                <Card className="luxury-card overflow-hidden">
+                    <CardHeader className="px-7 pt-6 pb-4 border-b border-[#E6DFD3]">
                         <div className="flex items-center gap-4">
-                            <div className="w-12 h-12 rounded-full bg-[#FAF9F5] border flex items-center justify-center" style={{ borderColor: GOLD_LIGHT }}>
-                                <Shield className="w-5 h-5 text-[#C5A880]" />
+                            <div className="w-12 h-12 rounded-full bg-[#F5F2EB] border border-[#E6DFD3] flex items-center justify-center">
+                                <Shield className="w-5 h-5 text-[#B08D57]" />
                             </div>
-                            <div className="space-y-0.5">
-                                <CardTitle className="text-2xl font-bold tracking-tight" style={{ color: BROWN }}>Security Protocol</CardTitle>
-                                <CardDescription className="font-sans font-bold uppercase text-[10px] tracking-[0.2em]" style={{ color: BROWN_LIGHT }}>Update Password</CardDescription>
+                            <div>
+                                <CardTitle className="text-xl font-semibold text-[#181512]">Security Protocol</CardTitle>
+                                <CardDescription className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8E857B]">Update Password</CardDescription>
                             </div>
                         </div>
-                        <div className="mt-5 h-px" style={{ background: `linear-gradient(to right, transparent, ${GOLD_LIGHT}, transparent)` }} />
                     </CardHeader>
-                    <CardContent className="px-8 pb-8">
+                    <CardContent className="p-7">
                         <div className="grid gap-5 md:grid-cols-3">
                             <div className="space-y-1.5">
-                                <Label htmlFor="newPassword" className="text-[10px] font-sans font-bold uppercase tracking-[0.18em] block" style={{ color: BROWN_MID }}>New Password</Label>
+                                <Label htmlFor="newPassword" className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8A6A3A]">New Password</Label>
                                 <div className="relative">
-                                    <Key className="absolute left-3.5 top-3 w-4 h-4" style={{ color: BROWN_LIGHT }} />
+                                    <Key className="absolute left-3.5 top-3.5 w-4 h-4 text-[#8E857B]" />
                                     <Input
                                         id="newPassword"
                                         type="password"
@@ -497,14 +477,13 @@ const MyAccount = () => {
                                         onChange={(e) => setNewPassword(e.target.value)}
                                         placeholder="••••••••"
                                         className={inputCls + " font-mono"}
-                                        style={{ borderColor: GOLD_LIGHT }}
                                     />
                                 </div>
                             </div>
                             <div className="space-y-1.5">
-                                <Label htmlFor="confirmPassword" className="text-[10px] font-sans font-bold uppercase tracking-[0.18em] block" style={{ color: BROWN_MID }}>Confirm Password</Label>
+                                <Label htmlFor="confirmPassword" className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8A6A3A]">Confirm Password</Label>
                                 <div className="relative">
-                                    <Lock className="absolute left-3.5 top-3 w-4 h-4" style={{ color: BROWN_LIGHT }} />
+                                    <Lock className="absolute left-3.5 top-3.5 w-4 h-4 text-[#8E857B]" />
                                     <Input
                                         id="confirmPassword"
                                         type="password"
@@ -512,7 +491,6 @@ const MyAccount = () => {
                                         onChange={(e) => setConfirmPassword(e.target.value)}
                                         placeholder="••••••••"
                                         className={inputCls + " font-mono"}
-                                        style={{ borderColor: GOLD_LIGHT }}
                                     />
                                 </div>
                             </div>
@@ -521,8 +499,7 @@ const MyAccount = () => {
                                     onClick={handleChangePassword}
                                     disabled={loading || !newPassword || !confirmPassword}
                                     variant="outline"
-                                    className="w-full rounded-md h-11 font-sans font-bold uppercase tracking-wider text-xs transition-all hover:opacity-90 bg-[#FDFDFB] text-[#2C241B] hover:bg-[#FAF9F5] hover:text-[#2C241B]"
-                                    style={{ borderColor: GOLD_LIGHT }}
+                                    className="w-full rounded-xl h-11 text-xs font-semibold uppercase tracking-[0.14em]"
                                 >
                                     {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                                     Update Password
@@ -532,51 +509,49 @@ const MyAccount = () => {
                     </CardContent>
                 </Card>
 
-                {/* ── Passkeys Section ── */}
-                <Card className="border overflow-hidden transition-all duration-300 hover:shadow-xl rounded-3xl" style={cardStyle}>
-                    <CardHeader className="px-8 pt-7 pb-4">
+                {/* Passkeys Section */}
+                <Card className="luxury-card overflow-hidden">
+                    <CardHeader className="px-7 pt-6 pb-4 border-b border-[#E6DFD3]">
                         <div className="flex items-center gap-4">
-                            <div className="w-12 h-12 rounded-full bg-[#FAF9F5] border flex items-center justify-center" style={{ borderColor: GOLD_LIGHT }}>
-                                <Fingerprint className="w-5 h-5 text-[#C5A880]" />
+                            <div className="w-12 h-12 rounded-full bg-[#F5F2EB] border border-[#E6DFD3] flex items-center justify-center">
+                                <Fingerprint className="w-5 h-5 text-[#B08D57]" />
                             </div>
-                            <div className="space-y-0.5">
-                                <CardTitle className="text-2xl font-bold tracking-tight" style={{ color: BROWN }}>Passkeys</CardTitle>
-                                <CardDescription className="font-sans font-bold uppercase text-[10px] tracking-[0.2em]" style={{ color: BROWN_LIGHT }}>WebAuthn Device Verification</CardDescription>
+                            <div>
+                                <CardTitle className="text-xl font-semibold text-[#181512]">Passkeys</CardTitle>
+                                <CardDescription className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8E857B]">WebAuthn Device Verification</CardDescription>
                             </div>
                         </div>
-                        <div className="mt-5 h-px" style={{ background: `linear-gradient(to right, transparent, ${GOLD_LIGHT}, transparent)` }} />
                     </CardHeader>
-                    <CardContent className="px-8 pb-8 space-y-5">
-                        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-2xl border p-5" style={{ borderColor: GOLD_LIGHT, background: IVORY2 }}>
+                    <CardContent className="p-7 space-y-5">
+                        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-xl border border-[#E6DFD3] bg-[#F5F2EB]/60 p-5">
                             <div>
-                                <p className="font-sans font-bold text-sm" style={{ color: BROWN }}>Add this device as a passkey</p>
-                                <p className="text-xs mt-1" style={{ color: BROWN_LIGHT }}>
+                                <p className="font-semibold text-sm text-[#181512]">Add this device as a passkey</p>
+                                <p className="text-xs mt-1 text-[#575049]">
                                     After setup, you can sign in using either your email and password or your passkey.
                                 </p>
                             </div>
                             <Button
                                 onClick={handleRegisterPasskey}
                                 disabled={passkeyLoading}
-                                className="rounded-3xl px-6 h-11 font-sans font-bold uppercase tracking-wider text-xs transition-all hover:opacity-90"
-                                style={{ background: BROWN, color: IVORY }}
+                                className="rounded-xl px-6 h-10 luxury-btn-primary text-xs font-semibold uppercase tracking-[0.14em]"
                             >
-                                {passkeyLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Fingerprint className="mr-2 h-4 w-4" />}
+                                {passkeyLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Fingerprint className="mr-2 h-4 w-4 text-[#DFC9A6]" />}
                                 Add Passkey
                             </Button>
                         </div>
 
-                        <div className="rounded-2xl border overflow-hidden" style={{ borderColor: GOLD_LIGHT, background: IVORY2 }}>
+                        <div className="rounded-xl border border-[#E6DFD3] bg-[#F5F2EB]/60 overflow-hidden">
                             {passkeys.length === 0 ? (
                                 <div className="py-8 px-5 text-center">
-                                    <p className="text-[10px] font-sans font-bold uppercase tracking-[0.2em]" style={{ color: BROWN_LIGHT }}>No passkeys registered</p>
+                                    <p className="text-xs font-medium text-[#8E857B]">No passkeys registered</p>
                                 </div>
                             ) : (
-                                <div className="divide-y" style={{ borderColor: GOLD_LIGHT }}>
+                                <div className="divide-y divide-[#E6DFD3]">
                                     {passkeys.map((passkey) => (
                                         <div key={passkey.id} className="flex items-center justify-between px-5 py-3.5">
                                             <div className="min-w-0">
-                                                <p className="font-sans font-medium text-sm truncate" style={{ color: BROWN }}>{passkey.friendly_name || 'Passkey'}</p>
-                                                <p className="text-[10px] font-sans uppercase tracking-widest" style={{ color: BROWN_LIGHT }}>
+                                                <p className="font-medium text-sm truncate text-[#181512]">{passkey.friendly_name || 'Passkey'}</p>
+                                                <p className="text-[10px] font-medium uppercase tracking-wider text-[#8E857B]">
                                                     Created {new Date(passkey.created_at).toLocaleDateString()}
                                                     {passkey.last_used_at ? ` • Last used ${new Date(passkey.last_used_at).toLocaleDateString()}` : ''}
                                                 </p>
@@ -586,7 +561,7 @@ const MyAccount = () => {
                                                 size="icon"
                                                 onClick={() => handleRemovePasskey(passkey.id)}
                                                 disabled={passkeyLoading}
-                                                className="h-8 w-8 rounded-full text-rose-400 hover:text-rose-600 hover:bg-rose-50 transition-all"
+                                                className="h-8 w-8 rounded-full text-[#B53636] hover:bg-[#FDF0F0]"
                                             >
                                                 <Trash2 className="h-4 w-4" />
                                             </Button>
@@ -598,36 +573,35 @@ const MyAccount = () => {
                     </CardContent>
                 </Card>
 
-                {/* ── Sign Out Section ── */}
-                <Card className="border overflow-hidden transition-all duration-300 rounded-3xl" style={cardStyle}>
-                    <CardContent className="px-8 py-7 flex flex-col md:flex-row items-center justify-between gap-6">
-                        <div className="flex items-center gap-5">
-                            <div className="w-12 h-12 rounded-full bg-rose-50 border border-rose-200 flex items-center justify-center">
-                                <LogOut className="w-5 h-5 text-rose-500" />
+                {/* Sign Out Section */}
+                <Card className="luxury-card overflow-hidden">
+                    <CardContent className="p-7 flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div className="flex items-center gap-4">
+                            <div className="w-12 h-12 rounded-full bg-[#FDF0F0] border border-[#B53636]/25 flex items-center justify-center">
+                                <LogOut className="w-5 h-5 text-[#B53636]" />
                             </div>
-                            <div className="space-y-0.5">
-                                <h3 className="text-xl font-bold tracking-tight" style={{ color: BROWN }}>LOG OUT</h3>
-                                <p className="text-xs font-sans font-bold uppercase tracking-widest text-rose-400">End Session Persistence</p>
+                            <div>
+                                <h3 className="text-lg font-semibold text-[#181512]">Sign Out</h3>
+                                <p className="text-xs font-medium text-[#8E857B]">End active session persistence on this device</p>
                             </div>
                         </div>
                         <Button
                             variant="destructive"
                             onClick={handleSignOut}
-                            className="rounded-3xl px-10 h-11 font-sans font-bold uppercase text-xs tracking-widest hover:opacity-90 active:scale-95 transition-all w-full md:w-auto"
+                            className="rounded-xl px-8 h-10 text-xs font-semibold uppercase tracking-[0.14em] w-full md:w-auto"
                         >
                             Terminate Connection
                         </Button>
                     </CardContent>
                 </Card>
 
-                {/* System Status Footer */}
-                <div className="text-center pt-4 animate-in fade-in slide-in-from-bottom-4 duration-1000">
-                    <div className="inline-flex items-center gap-3 px-6 py-2.5 rounded-full border shadow-sm" style={{ background: IVORY, borderColor: GOLD_LIGHT }}>
+                <div className="text-center pt-2">
+                    <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full border border-[#E6DFD3] bg-[#FDFCFA] shadow-xs">
                         <span className="relative flex h-2 w-2">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#1F7A5A] opacity-75"></span>
+                            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#1F7A5A]"></span>
                         </span>
-                        <span className="text-[10px] font-sans font-bold uppercase tracking-[0.2em]" style={{ color: BROWN_LIGHT }}>Node V12 • A Eagle Labs Product</span>
+                        <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8E857B]">Node V12 &bull; An Eagle Labs Product</span>
                     </div>
                 </div>
             </div>

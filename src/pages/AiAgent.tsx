@@ -810,33 +810,30 @@ const AiAgent = () => {
   const isNewChat = activeMessages.length === 0;
 
   return (
-    <div className="fixed inset-0 z-10 flex overflow-hidden">
+    <div className="relative flex-1 min-h-0 h-full w-full flex overflow-hidden bg-[#F7F5F0]">
       {/* Sidebar */}
       <div className={cn(
-        "flex-shrink-0 flex flex-col border-r border-[#E5DCCB]/30 bg-transparent backdrop-blur-xl transition-all duration-300 ease-out overflow-hidden",
+        "flex-shrink-0 flex flex-col border-r border-[#E6DFD3] bg-[#FDFCFA]/90 backdrop-blur-xl transition-all duration-300 ease-out overflow-hidden",
         sidebarOpen ? "w-64" : "w-0"
       )}>
         <div className="flex flex-col h-full p-4 min-h-0 pt-4">
-          {/* New Chat Button */}
           <Button
             onClick={handleNewChat}
-            className="w-full rounded-[2em] mb-4 flex-shrink-0 bg-[#2C241B]/80 hover:opacity-90 text-white shadow-lg transition-all duration-300 h-12"
+            className="w-full rounded-xl mb-4 flex-shrink-0 luxury-btn-primary h-11 text-xs font-semibold uppercase tracking-[0.14em]"
           >
-            <RiChatAiFill className="w-5 h-5 mr-1" />
+            <RiChatAiFill className="w-4 h-4 mr-2 text-[#DFC9A6]" />
             New Chat
           </Button>
 
-          {/* Section label */}
-          <p className="flex-shrink-0 text-[9px] font-black uppercase tracking-[0.25em] text-muted-foreground/40 px-1 mb-3">
+          <p className="flex-shrink-0 text-[10px] font-bold uppercase tracking-[0.2em] text-[#8E857B] px-2 mb-2.5">
             Recent Chats
           </p>
 
-          {/* Chat History — scrollable */}
-          <div className="flex-1 min-h-0 overflow-y-auto space-y-1.5 custom-scrollbar pr-1">
+          <div className="flex-1 min-h-0 overflow-y-auto space-y-1 custom-scrollbar pr-1">
             {chatSessions.length === 0 ? (
-              <div className="text-center py-8 text-muted-foreground text-sm">
-                <p>No chat history yet</p>
-                <p className="text-xs mt-2">Start a conversation to see it here</p>
+              <div className="text-center py-8 text-[#8E857B] text-xs">
+                <p className="font-medium">No chat history yet</p>
+                <p className="text-[11px] mt-1 opacity-80">Start a conversation to see it here</p>
               </div>
             ) : (
               chatSessions.map((session) => (
@@ -844,22 +841,17 @@ const AiAgent = () => {
                   key={session.id}
                   onClick={() => loadSession(session.id)}
                   className={cn(
-                    "group relative p-2 pl-3 rounded-2xl cursor-pointer transition-all duration-200",
+                    "group relative px-3 py-2 rounded-xl cursor-pointer transition-all duration-150 border",
                     currentSessionId === session.id
-                      ? "bg-[#E4DCD3]  shadow-sm"
-                      : "bg-transparent border-transparent"
+                      ? "bg-[#F5EFE4] border-[#DFC9A6]/70 shadow-xs"
+                      : "bg-transparent border-transparent hover:bg-[#EFECE4]/60"
                   )}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex-1 min-w-0">
-                      <h4 className="text-[13px] font-sans text-[#2C241B] dark:text-white truncate  capitalize">
+                      <h4 className="text-[13px] font-medium text-[#181512] truncate capitalize">
                         {session.title}
                       </h4>
-                      {/* <div className="flex items-center gap-1.5 text-[10px] text-muted-foreground/60 mt-1">
-                        <Clock className="w-3 h-3 shrink-0" />
-                        <span>{formatDate(session.timestamp)}</span>
-                        <span className="ml-auto shrink-0">{session.messageCount} msgs</span>
-                      </div> */}
                     </div>
                     <div className="flex items-center">
                       <DropdownMenu>
@@ -867,7 +859,7 @@ const AiAgent = () => {
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="h-7 w-7 rounded-full opacity-0 group-hover:opacity-100 data-[state=open]:opacity-100 transition-opacity hover:bg-black/5 dark:hover:bg-white/10 text-muted-foreground hover:text-[#2C241B] dark:hover:text-white shrink-0"
+                            className="h-7 w-7 rounded-full opacity-0 group-hover:opacity-100 data-[state=open]:opacity-100 transition-opacity hover:bg-[#E6DFD3]/60 text-[#8E857B] hover:text-[#181512] shrink-0"
                             onClick={(e) => e.stopPropagation()}
                             title="Chat options"
                           >
@@ -877,19 +869,19 @@ const AiAgent = () => {
                         </DropdownMenuTrigger>
                         <DropdownMenuContent
                           align="end"
-                          className="w-40 rounded-2xl bg-[#FDFDFB]/95 dark:bg-[#1E1C18]/95 backdrop-blur-xl border border-[#E5DCCB] dark:border-[#38322D] shadow-[0_15px_35px_rgba(197,168,128,0.18)] p-1.5 z-50 animate-in zoom-in-95 duration-150"
+                          className="w-40 rounded-2xl p-1.5 z-50"
                           onClick={(e) => e.stopPropagation()}
                         >
                           <DropdownMenuItem
                             onClick={(e) => handleOpenShareSession(session, e)}
-                            className="flex items-center gap-2.5 px-3 py-2 text-xs font-semibold cursor-pointer rounded-xl hover:bg-[#FAF8F5] dark:hover:bg-[#2A2621] text-[#2C241B] dark:text-[#EFEAE2] transition-colors"
+                            className="flex items-center gap-2.5 px-3 py-2 text-xs font-semibold cursor-pointer rounded-xl"
                           >
-                            <Share2 className="w-3.5 h-3.5 text-[#8C7654]" />
+                            <Share2 className="w-3.5 h-3.5 text-[#8A6A3A]" />
                             <span>Share Chat</span>
                           </DropdownMenuItem>
                           <DropdownMenuItem
                             onClick={(e) => promptDeleteSession(session, e)}
-                            className="flex items-center gap-2.5 px-3 py-2 text-xs font-semibold cursor-pointer rounded-xl hover:bg-rose-500/10 text-rose-600 dark:text-rose-400 focus:text-rose-600 focus:bg-rose-500/10 transition-colors"
+                            className="flex items-center gap-2.5 px-3 py-2 text-xs font-semibold cursor-pointer rounded-xl text-[#B53636] focus:text-[#B53636] focus:bg-[#FDF0F0]"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                             <span>Delete Chat</span>
@@ -907,22 +899,21 @@ const AiAgent = () => {
 
       {/* Main Chat Area */}
       <div className="flex-1 flex flex-col min-h-0 relative overflow-hidden">
-        {/* Dynamic Background Elements */}
         <div className="absolute top-0 left-0 w-full h-full pointer-events-none overflow-hidden z-0">
-          <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/5 rounded-full blur-[120px] animate-pulse" />
-          <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-blue-500/5 rounded-full blur-[120px] animate-pulse" style={{ animationDelay: '2s' }} />
+          <div className="absolute top-[-12%] left-[-10%] w-[45%] h-[45%] bg-[#DFC9A6]/20 rounded-full blur-[130px]" />
+          <div className="absolute bottom-[-12%] right-[-10%] w-[45%] h-[45%] bg-[#B08D57]/10 rounded-full blur-[130px]" />
         </div>
 
-        {/* Top-Left Action Bar: Sidebar Toggle & Share Chat */}
+        {/* Top-Left Action Bar */}
         <div className="absolute top-3.5 left-3.5 z-30 flex items-center gap-2">
           <Button
-            variant="ghost"
+            variant="outline"
             size="icon"
             onClick={() => setSidebarOpen(!sidebarOpen)}
-            className="rounded-full h-9 w-9 bg-white/80 dark:bg-[#1E1C18]/80 backdrop-blur-md border border-[#E5DCCB] dark:border-[#38322D] shadow-sm hover:bg-[#FAF8F5] text-[#2C241B] hover:text-[#2C241B] dark:text-[#EFEAE2] transition-transform active:scale-95"
+            className="rounded-full h-9 w-9 bg-[#FDFCFA]/90 backdrop-blur-md shadow-luxury-sm"
             title={sidebarOpen ? "Close sidebar" : "Open sidebar"}
           >
-            {sidebarOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            {sidebarOpen ? <X className="w-4 h-4 text-[#181512]" /> : <Menu className="w-4 h-4 text-[#181512]" />}
           </Button>
 
           {activeMessages.length > 0 && (
@@ -930,48 +921,51 @@ const AiAgent = () => {
               variant="outline"
               size="sm"
               onClick={handleOpenShareCurrent}
-              className="rounded-full h-9 px-3.5 bg-white/80 dark:bg-[#1E1C18]/80 backdrop-blur-md border border-[#E5DCCB] dark:border-[#38322D] shadow-sm hover:bg-[#FAF8F5] dark:hover:bg-[#2A2621] text-xs font-semibold text-[#2C241B] hover:text-[#2C241B] dark:text-[#EFEAE2] flex items-center gap-1.5 animate-in fade-in duration-200"
+              className="rounded-full h-9 px-3.5 bg-[#FDFCFA]/90 backdrop-blur-md shadow-luxury-sm text-xs font-semibold flex items-center gap-1.5"
             >
-              <Share2 className="w-3.5 h-3.5 text-[#8C7654]" />
+              <Share2 className="w-3.5 h-3.5 text-[#8A6A3A]" />
               <span>Share</span>
             </Button>
           )}
         </div>
 
         <div className="relative z-10 flex-1 flex flex-col min-h-0">
-          {/* Top fade — mirrors the bottom fade on ChatInput */}
-          <div className="absolute top-0 left-0 right-0 h-16 bg-gradient-to-b from-background to-transparent pointer-events-none z-20" />
+          <div className="absolute top-0 left-0 right-0 h-14 bg-gradient-to-b from-[#F7F5F0] to-transparent pointer-events-none z-20" />
 
           <div
             ref={scrollContainerRef}
             onScroll={handleScroll}
             className={cn(
-              "flex-1 px-4 md:px-8 lg:px-32 xl:px-48 custom-scrollbar",
+              "flex-1 px-4 md:px-8 lg:px-28 xl:px-44 custom-scrollbar",
               isNewChat
                 ? "flex flex-col justify-center items-center overflow-hidden pb-32 pt-8"
                 : "overflow-y-auto pb-40 pt-16"
             )}
           >
             {isNewChat ? (
-              <div className="flex flex-col items-center justify-center text-center space-y-6 max-w-xl mx-auto px-4 select-none animate-in fade-in zoom-in-95 duration-300 -mt-10">
-                <div className="w-14 h-14 md:w-16 md:h-16 rounded-full bg-gradient-to-br from-[#2C241B] to-[#4A3E31] text-[#EFEAE2] flex items-center justify-center shadow-xl border border-white/10">
-                  <RiChatAiFill className="w-8 h-8 md:w-9 md:h-9 text-[#C5A880]" />
+              <div className="flex flex-col items-center justify-center text-center space-y-5 max-w-xl mx-auto px-4 select-none animate-in fade-in zoom-in-95 duration-300 -mt-10">
+                <div className="w-14 h-14 rounded-2xl luxury-header-band border border-[#B08D57]/35 flex items-center justify-center shadow-luxury-md">
+                  <RiChatAiFill className="w-7 h-7 text-[#DFC9A6]" />
                 </div>
 
                 <div className="space-y-2">
-                  <h1 className="text-4xl md:text-5xl font-medium tracking-tight text-center leading-[1.15]">
-                    <span className="block opacity-60 text-2xl md:text-3xl font-normal mb-1">{getGreeting()},</span>
-                    <span className="bg-clip-text text-transparent bg-gradient-to-b from-foreground to-foreground/70 font-sans font-semibold">
+                  <div className="luxury-eyebrow mx-auto">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#B08D57]" />
+                    Lumen Intelligence
+                  </div>
+                  <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-center leading-[1.15] text-[#181512]">
+                    <span className="block font-serif italic font-normal text-2xl md:text-3xl text-[#8A6A3A] mb-1">{getGreeting()},</span>
+                    <span>
                       {user?.user_metadata?.full_name?.split(' ')[0] || user?.email?.split('@')[0] || ''}
                     </span>
                   </h1>
-                  <p className="text-muted-foreground text-sm md:text-base font-normal max-w-md mx-auto leading-relaxed pt-1">
+                  <p className="text-[#575049] text-sm md:text-base font-normal max-w-md mx-auto leading-relaxed pt-1">
                     What are we building, fixing, or optimizing today?
                   </p>
                 </div>
               </div>
             ) : (
-              <div className="max-w-6xl mx-auto space-y-8 w-full pb-8">
+              <div className="max-w-5xl mx-auto space-y-7 w-full pb-8">
                 {activeMessages.map((message) => (
                   <ChatMessage
                     key={message.id}
@@ -983,18 +977,18 @@ const AiAgent = () => {
                 ))}
 
                 {isLoading && !messages.some(m => m.isStreaming) && (
-                  <div className="flex w-full justify-start mb-8 animate-in fade-in slide-in-from-bottom-2 duration-500">
-                    <div className="flex max-w-[85%] gap-4 flex-row items-end">
-                      <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white dark:bg-zinc-900 border border-white/20 flex items-center justify-center shrink-0 shadow-2xl overflow-hidden">
-                        <span className="text-[8px] font-sans font-bold uppercase tracking-widest text-[#8C7654]">Lumen</span>
+                  <div className="flex w-full justify-start mb-6 animate-in fade-in slide-in-from-bottom-2 duration-300">
+                    <div className="flex max-w-[85%] gap-3 flex-row items-center">
+                      <div className="w-9 h-9 rounded-full bg-[#181512] border border-[#B08D57]/40 flex items-center justify-center shrink-0 shadow-luxury-sm">
+                        <span className="text-[8px] font-bold uppercase tracking-widest text-[#DFC9A6]">Lumen</span>
                       </div>
-                      <div className="px-6 py-4 rounded-[2.5rem] border border-white/20 flex items-center gap-3">
+                      <div className="px-5 py-3 rounded-2xl border border-[#E6DFD3] bg-[#FDFCFA] shadow-luxury-sm flex items-center gap-3">
                         <div className="flex gap-1.5">
-                          <span className="w-1.5 h-1.5 rounded-full bg-primary/40 animate-bounce" style={{ animationDelay: '0ms' }} />
-                          <span className="w-1.5 h-1.5 rounded-full bg-primary/40 animate-bounce" style={{ animationDelay: '150ms' }} />
-                          <span className="w-1.5 h-1.5 rounded-full bg-primary/40 animate-bounce" style={{ animationDelay: '300ms' }} />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#B08D57] animate-bounce" style={{ animationDelay: '0ms' }} />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#B08D57] animate-bounce" style={{ animationDelay: '150ms' }} />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#B08D57] animate-bounce" style={{ animationDelay: '300ms' }} />
                         </div>
-                        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-foreground/40 max-w-[280px] truncate">
+                        <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8E857B] max-w-[280px] truncate">
                           {statusMessage}
                         </span>
                       </div>
@@ -1006,19 +1000,18 @@ const AiAgent = () => {
             )}
           </div>
 
-          {/* Floating Scroll to Bottom Button (Grok / ChatGPT style) */}
           {showScrollButton && (
             <button
               type="button"
               onClick={() => scrollToBottom(true)}
-              className="absolute bottom-28 right-6 md:right-10 z-30 bg-white/95 dark:bg-zinc-800/95 text-[#2C241B] dark:text-white border border-[#E5DCCB] dark:border-zinc-700 shadow-xl rounded-full p-2.5 hover:scale-110 active:scale-95 transition-all duration-200 flex items-center justify-center backdrop-blur-md group animate-in fade-in slide-in-from-bottom-2"
+              className="absolute bottom-28 right-6 md:right-10 z-30 bg-[#FDFCFA]/95 text-[#181512] border border-[#E6DFD3] shadow-luxury-md rounded-full p-2.5 hover:border-[#B08D57] transition-all duration-200 flex items-center justify-center backdrop-blur-md group animate-in fade-in"
               title="Scroll to latest message"
             >
-              <ArrowDown className="w-4 h-4 text-[#8C7654] dark:text-amber-400 group-hover:translate-y-0.5 transition-transform" />
+              <ArrowDown className="w-4 h-4 text-[#8A6A3A]" />
               {isLoading && (
-                <span className="absolute -top-1 -right-1 flex h-3 w-3">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#1F7A5A] opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#1F7A5A]"></span>
                 </span>
               )}
             </button>
@@ -1042,24 +1035,23 @@ const AiAgent = () => {
         user={user}
       />
 
-      {/* Delete Chat Confirmation Dialog */}
       <AlertDialog open={deleteConfirmOpen} onOpenChange={setDeleteConfirmOpen}>
-        <AlertDialogContent className="!rounded-3xl border border-[#E5DCCB] dark:border-[#38322D] bg-[#FDFDFB] dark:bg-[#1C1A17] p-6 shadow-2xl max-w-md">
+        <AlertDialogContent className="rounded-2xl border border-[#E6DFD3] bg-[#FDFCFA] p-6 shadow-luxury-lg max-w-md">
           <AlertDialogHeader>
-            <AlertDialogTitle className="text-lg font-semibold text-[#2C241B] dark:text-[#EFEAE2]">
+            <AlertDialogTitle className="text-lg font-semibold text-[#181512]">
               Delete Conversation?
             </AlertDialogTitle>
-            <AlertDialogDescription className="text-xs text-muted-foreground leading-relaxed mt-2">
-              Are you sure you want to delete <span className="font-semibold text-[#2C241B] dark:text-white">"{sessionToDelete?.title}"</span>? This will permanently remove all messages in this conversation.
+            <AlertDialogDescription className="text-xs text-[#575049] leading-relaxed mt-2">
+              Are you sure you want to delete <span className="font-semibold text-[#181512]">"{sessionToDelete?.title}"</span>? This will permanently remove all messages in this conversation.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="gap-2 sm:gap-2 mt-4">
-            <AlertDialogCancel className="rounded-full border-[#E5DCCB] dark:border-[#38322D] text-xs font-bold text-[#8C7654] hover:text-[#8C7654] hover:bg-[#C5A880]/10 px-5">
+            <AlertDialogCancel className="rounded-xl text-xs font-semibold px-5">
               Cancel
             </AlertDialogCancel>
             <AlertDialogAction
               onClick={confirmDeleteSession}
-              className="rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-5 shadow-sm transition-all"
+              className="rounded-xl bg-[#B53636] hover:bg-[#9C2B2B] text-white text-xs font-semibold px-5"
             >
               Delete Chat
             </AlertDialogAction>

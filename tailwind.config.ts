@@ -14,24 +14,38 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Inter", "sans-serif"],
-        heading: ["Outfit", "sans-serif"],
-        serif: ["Cormorant Garamond", "serif"],
-        cinzel: ["Cinzel", "serif"],
+        sans: ['"Plus Jakarta Sans"', '"Inter"', "system-ui", "sans-serif"],
+        heading: ['"Plus Jakarta Sans"', '"Inter"', "system-ui", "sans-serif"],
+        serif: ['"Cormorant Garamond"', "Georgia", "serif"],
+        cinzel: ['"Cinzel"', "serif"],
+        mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
       },
       colors: {
         'date-added': 'hsl(var(--date-added))',
-      'date-added-fg': 'hsl(var(--date-added-foreground))',
-      'date-modified': 'hsl(var(--date-modified))',
-      'date-modified-fg': 'hsl(var(--date-modified-foreground))',
-      'date-neutral': 'hsl(var(--date-neutral))',
-      'date-neutral-fg': 'hsl(var(--date-neutral-foreground))',
-      chart: {
-          1: "hsl(221.2 83.2% 53.3%)",   // Vibrant Blue
-          2: "hsl(271.4 91.7% 65.1%)",   // Rich Violet
-          3: "hsl(142.1 76.2% 36.3%)",   // Emerald Green
-          4: "hsl(24.6 95% 53.1%)",      // Amber
-          5: "hsl(348.5 94.3% 68.6%)",   // Rose
+        'date-added-fg': 'hsl(var(--date-added-foreground))',
+        'date-modified': 'hsl(var(--date-modified))',
+        'date-modified-fg': 'hsl(var(--date-modified-foreground))',
+        'date-neutral': 'hsl(var(--date-neutral))',
+        'date-neutral-fg': 'hsl(var(--date-neutral-foreground))',
+        luxury: {
+          alabaster: "#F7F5F0",
+          porcelain: "#FDFCFA",
+          stone: "#EFECE4",
+          obsidian: "#181512",
+          espresso: "#26211C",
+          umber: "#575049",
+          taupe: "#8E857B",
+          brass: "#B08D57",
+          "brass-light": "#DFC9A6",
+          "brass-deep": "#8A6A3A",
+          hairline: "#E6DFD3",
+        },
+        chart: {
+          1: "hsl(var(--chart-1))",
+          2: "hsl(var(--chart-2))",
+          3: "hsl(var(--chart-3))",
+          4: "hsl(var(--chart-4))",
+          5: "hsl(var(--chart-5))",
         },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -84,22 +98,21 @@ export default {
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
+      boxShadow: {
+        xs: "0 1px 2px 0 rgba(24, 21, 18, 0.04)",
+        "luxury-sm": "0 1px 2px rgba(24, 21, 18, 0.04), 0 4px 12px -2px rgba(24, 21, 18, 0.04)",
+        "luxury-md": "0 2px 4px rgba(24, 21, 18, 0.04), 0 12px 32px -6px rgba(24, 21, 18, 0.07)",
+        "luxury-lg": "0 4px 8px rgba(24, 21, 18, 0.05), 0 24px 60px -12px rgba(24, 21, 18, 0.12)",
+        "luxury-brass": "0 8px 28px -4px rgba(176, 141, 87, 0.22)",
+      },
       keyframes: {
         "accordion-down": {
-          from: {
-            height: "0",
-          },
-          to: {
-            height: "var(--radix-accordion-content-height)",
-          },
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
         },
         "accordion-up": {
-          from: {
-            height: "var(--radix-accordion-content-height)",
-          },
-          to: {
-            height: "0",
-          },
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
         },
       },
       animation: {

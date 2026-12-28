@@ -182,17 +182,16 @@ const ChatInput = ({
   };
 
   return (
-    <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-background via-background/95 to-transparent pt-10 pb-6 px-4 z-50 pointer-events-none">
+    <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[#F7F5F0] via-[#F7F5F0]/95 to-transparent pt-10 pb-6 px-4 z-50 pointer-events-none">
       <div className="max-w-4xl mx-auto w-full pointer-events-auto relative">
-        {/* Floating Slash Skills Menu (Cursor / Raycast style) */}
         {showSkillMenu && filteredSkills.length > 0 && (
-          <div className="absolute bottom-full mb-3 left-4 right-4 md:left-6 md:w-96 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl border border-[#E5DCCB] dark:border-zinc-800 rounded-2xl p-2 shadow-2xl z-50 animate-in fade-in slide-in-from-bottom-2 duration-200">
-            <div className="px-2.5 py-1.5 border-b border-black/5 dark:border-white/5 mb-1 flex items-center justify-between">
-              <span className="text-[10px] font-black uppercase tracking-wider text-muted-foreground/60 flex items-center gap-1.5">
-                <VscCircleLarge className="w-3 h-3 text-amber-500" />
-                AI Skills & Direct Routing
+          <div className="absolute bottom-full mb-3 left-4 right-4 md:left-6 md:w-96 bg-[#FDFCFA]/95 backdrop-blur-xl border border-[#E6DFD3] rounded-2xl p-2 shadow-luxury-lg z-50 animate-in fade-in slide-in-from-bottom-2 duration-200">
+            <div className="px-2.5 py-1.5 border-b border-[#E6DFD3]/70 mb-1 flex items-center justify-between">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#8E857B] flex items-center gap-1.5">
+                <VscCircleLarge className="w-3 h-3 text-[#B08D57]" />
+                AI Skills &amp; Direct Routing
               </span>
-              <span className="text-[9px] text-muted-foreground font-mono">Enter / Tab to select</span>
+              <span className="text-[9px] text-[#8E857B] font-mono">Enter / Tab</span>
             </div>
 
             <div className="space-y-1">
@@ -204,26 +203,26 @@ const ChatInput = ({
                   className={cn(
                     "w-full text-left p-2 rounded-xl transition-colors flex items-start gap-2.5 group cursor-pointer",
                     index === selectedSkillIndex
-                      ? "bg-[#C5A880]/15 dark:bg-white/10 text-[#2C241B] dark:text-white"
-                      : "hover:bg-black/5 dark:hover:bg-white/5"
+                      ? "bg-[#F5EFE4] text-[#181512]"
+                      : "hover:bg-[#EFECE4]/70"
                   )}
                 >
-                  <div className="mt-0.5 p-1 rounded-md bg-black/5 dark:bg-white/5 group-hover:scale-110 transition-transform">
+                  <div className="mt-0.5 p-1.5 rounded-lg bg-[#F5F2EB] border border-[#E6DFD3]">
                     {getSkillIcon(skill.iconName)}
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-[#2C241B] dark:text-white font-mono">
+                      <span className="text-xs font-bold text-[#181512] font-mono">
                         {skill.command}
                       </span>
-                      <span className="text-xs font-semibold text-muted-foreground">
+                      <span className="text-xs font-semibold text-[#575049]">
                         {skill.name}
                       </span>
-                      <Badge variant="outline" className="text-[8px] px-1 py-0 h-3.5 uppercase font-bold ml-auto">
+                      <Badge variant="brass" className="text-[8px] px-1.5 py-0 h-4 uppercase font-bold ml-auto">
                         {skill.badge}
                       </Badge>
                     </div>
-                    <p className="text-[10px] text-muted-foreground line-clamp-1 mt-0.5">
+                    <p className="text-[10px] text-[#8E857B] line-clamp-1 mt-0.5">
                       {skill.description}
                     </p>
                   </div>
@@ -234,29 +233,25 @@ const ChatInput = ({
         )}
 
         <form onSubmit={handleSubmit} className="relative">
-          {/* Glow effect on focus */}
-          <div className="absolute -inset-[1px] bg-gradient-to-r from-primary/20 via-primary/30 to-primary/20 rounded-[1.75rem] opacity-0 peer-focus-within:opacity-100 transition-opacity duration-700 blur-sm pointer-events-none" />
-
           <div className={cn(
-            "relative flex w-full flex-col bg-white dark:bg-zinc-900 rounded-[2rem] border transition-all duration-300 shadow-[0_4px_24px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.3)]",
+            "relative flex w-full flex-col bg-[#FDFCFA] rounded-2xl border transition-all duration-200",
             activeSkill
-              ? "border-[#C5A880] shadow-[0_4px_32px_rgba(197,168,128,0.2)]"
+              ? "border-[#B08D57] shadow-luxury-brass"
               : input
-                ? "border-[#C5A880]/60 shadow-[0_4px_32px_rgba(197,168,128,0.15)]"
-                : "border-[#E5DCCB] dark:border-zinc-800"
+                ? "border-[#B08D57]/70 shadow-luxury-md"
+                : "border-[#E6DFD3] shadow-luxury-md"
           )}>
-            {/* Active Skill Indicator Badge inside textarea top */}
             {activeSkill && (
-              <div className="flex items-center justify-between px-6 pt-3 pb-1">
-                <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-[#8C7654] dark:text-amber-400 text-[11px] font-semibold animate-in fade-in duration-200">
+              <div className="flex items-center justify-between px-5 pt-3 pb-1">
+                <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F5EFE4] border border-[#DFC9A6] text-[#8A6A3A] text-[11px] font-semibold">
                   {getSkillIcon(activeSkill.iconName)}
                   <span>Skill Active: <strong>{activeSkill.name}</strong></span>
-                  <span className="text-[9px] opacity-70 ml-1">({activeSkill.command})</span>
+                  <span className="text-[9px] opacity-75 ml-1">({activeSkill.command})</span>
                 </div>
                 <button
                   type="button"
                   onClick={handleClearSkill}
-                  className="p-1 rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-muted-foreground/60 hover:text-foreground transition-colors"
+                  className="p-1 rounded-full hover:bg-[#EFECE4] text-[#8E857B] hover:text-[#181512] transition-colors"
                   title="Remove skill"
                 >
                   <X className="w-3.5 h-3.5" />
@@ -272,8 +267,8 @@ const ChatInput = ({
               placeholder="Ask Lumen anything or type /code or /reason for dedicated skills..."
               rows={1}
               className={cn(
-                "w-full bg-transparent border-none focus-visible:ring-0 focus-visible:ring-offset-0 px-6 resize-none text-[15px] font-normal placeholder:text-muted-foreground/40 custom-scrollbar leading-relaxed",
-                activeSkill ? "pt-2 pb-3" : "pt-5 pb-3"
+                "w-full bg-transparent border-none shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 px-5 resize-none text-[15px] font-normal text-[#181512] placeholder:text-[#8E857B]/60 custom-scrollbar leading-relaxed",
+                activeSkill ? "pt-2 pb-2" : "pt-4 pb-2"
               )}
               disabled={isLoading}
             />
@@ -287,13 +282,12 @@ const ChatInput = ({
                   activeRoutedModel={activeRoutedModel}
                 />
 
-                {/* Quick Skill Shortcut Chips */}
                 {!activeSkill && (
                   <div className="hidden sm:flex items-center gap-1 pl-1">
                     <button
                       type="button"
                       onClick={() => handleSelectSkill(AI_SKILLS[0])}
-                      className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 transition-all flex items-center gap-1 hover:scale-105 active:scale-95"
+                      className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#ECF7F2] hover:bg-[#1F7A5A]/15 text-[#1F7A5A] border border-[#1F7A5A]/25 transition-all flex items-center gap-1"
                       title="Activate Code Specialist Skill"
                     >
                       <Code2 className="w-3 h-3" />
@@ -302,7 +296,7 @@ const ChatInput = ({
                     <button
                       type="button"
                       onClick={() => handleSelectSkill(AI_SKILLS[1])}
-                      className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 transition-all flex items-center gap-1 hover:scale-105 active:scale-95"
+                      className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#EFF5FA] hover:bg-[#2D5D8A]/15 text-[#2D5D8A] border border-[#2D5D8A]/25 transition-all flex items-center gap-1"
                       title="Activate Deep Reasoning Skill"
                     >
                       <Brain className="w-3 h-3" />
@@ -311,7 +305,7 @@ const ChatInput = ({
                   </div>
                 )}
 
-                <span className="hidden lg:inline-block text-[8px] uppercase tracking-widest text-muted-foreground/30 font-bold pl-1 select-none">
+                <span className="hidden lg:inline-block text-[9px] uppercase tracking-widest text-[#8E857B]/60 font-semibold pl-1 select-none">
                   Shift + Enter for new line
                 </span>
               </div>
@@ -321,10 +315,10 @@ const ChatInput = ({
                 size="icon"
                 disabled={isLoading || !input.trim() || (!!parsedSkill && !parsedQuery)}
                 className={cn(
-                  "rounded-full w-10 h-10 shrink-0 transition-all duration-300",
+                  "rounded-xl w-9 h-9 shrink-0 transition-all duration-200",
                   input.trim() && (!parsedSkill || parsedQuery)
-                    ? "bg-[#2C241B] hover:bg-[#38322D] text-white shadow-md hover:scale-105 active:scale-95"
-                    : "bg-zinc-100 dark:bg-zinc-800 text-muted-foreground cursor-not-allowed"
+                    ? "luxury-btn-primary"
+                    : "bg-[#EFECE4] text-[#8E857B] border-[#E6DFD3] cursor-not-allowed"
                 )}
               >
                 {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}

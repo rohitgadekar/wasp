@@ -191,83 +191,54 @@ const Hive = () => {
     },
   ];
 
-  // Loading state
   if (loading) {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#FDFCFA]">
+      <div className="relative min-h-[calc(100vh-8rem)] flex items-center justify-center bg-[#F7F5F0]">
         <div className="relative">
           <div className="absolute inset-0 animate-ping opacity-20">
-            <Hexagon className="w-16 h-16 text-[#C5A880]" />
+            <Hexagon className="w-16 h-16 text-[#B08D57]" />
           </div>
-          <Loader2 className="w-8 h-8 animate-spin text-[#C5A880] relative z-10" />
+          <Loader2 className="w-8 h-8 animate-spin text-[#B08D57] relative z-10" />
         </div>
       </div>
     );
   }
 
-  // Access denied state
   if (!hasAccess) {
     return (
-      <div className="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 text-center overflow-hidden bg-[#FDFCFA]">
-        {/* Ambient glows */}
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#C5A880]/10 rounded-full blur-[120px] animate-pulse pointer-events-none" />
+      <div className="relative min-h-[calc(100vh-8rem)] flex flex-col items-center justify-center px-6 text-center overflow-hidden bg-[#F7F5F0]">
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#B08D57]/12 rounded-full blur-[120px] animate-pulse pointer-events-none" />
         <div
-          className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-[120px] animate-pulse pointer-events-none"
+          className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#DFC9A6]/20 rounded-full blur-[120px] animate-pulse pointer-events-none"
           style={{ animationDelay: "1.5s" }}
         />
 
         <div className="relative z-10 max-w-lg w-full flex flex-col items-center">
-          {/* Icon */}
-          <div className="relative mb-10">
-            <div
-              className="w-28 h-28 rounded-3xl flex items-center justify-center shadow-2xl"
-              style={{
-                background: "linear-gradient(135deg, #2C241B 0%, #4A3C2E 100%)",
-                border: "1px solid rgba(197,168,128,0.2)",
-              }}
-            >
-              <Hexagon className="h-12 w-12" style={{ color: "#C5A880" }} />
+          <div className="relative mb-9">
+            <div className="w-24 h-24 rounded-3xl luxury-header-band border border-[#B08D57]/30 flex items-center justify-center shadow-luxury-lg">
+              <Hexagon className="h-11 w-11 text-[#DFC9A6]" />
             </div>
-            {/* Lock badge */}
-            <div
-              className="absolute -bottom-2 -right-2 w-9 h-9 rounded-full flex items-center justify-center shadow-lg"
-              style={{ background: "linear-gradient(135deg, #C5A880, #A8896A)" }}
-            >
-              <Lock className="w-4 h-4" style={{ color: "#2C241B" }} />
+            <div className="absolute -bottom-2 -right-2 w-9 h-9 rounded-full bg-gradient-to-br from-[#DFC9A6] to-[#8A6A3A] flex items-center justify-center shadow-luxury-md border border-[#FDFCFA]">
+              <Lock className="w-4 h-4 text-[#181512]" />
             </div>
           </div>
 
-          {/* Heading */}
-          <h1
-            className="text-4xl md:text-5xl font-bold tracking-tight mb-4 leading-tight"
-            style={{ color: "#2C241B" }}
-          >
+          <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mb-4 leading-tight text-[#181512]">
             Hey, {user?.user_metadata?.full_name?.split(" ")[0] || "there"}
             <br />
-            <span
-              className="bg-clip-text text-transparent"
-              style={{ backgroundImage: "linear-gradient(135deg, #C5A880, #A8896A)" }}
-            >
-              Hive isn't yours yet.
+            <span className="font-serif italic font-medium text-[#8A6A3A]">
+              Hive isn&apos;t yours yet.
             </span>
           </h1>
 
-          <p
-            className="text-base font-medium leading-relaxed mb-10 max-w-sm"
-            style={{ color: "#A59582" }}
-          >
-            The Hive extension is access-controlled. Ask your owner to flip the switch
+          <p className="text-sm font-medium leading-relaxed mb-9 max-w-sm text-[#575049]">
+            The Hive extension is access-controlled. Ask your owner to enable access
             for your account in User Management.
           </p>
 
-          {/* CTA */}
           <Button
             onClick={() => navigate("/")}
-            className="rounded-full px-10 h-14 text-sm font-bold uppercase tracking-widest border-0 shadow-xl transition-all "
-            style={{
-              background: "linear-gradient(135deg, #C5A880, #A8896A)",
-              color: "#2C241B",
-            }}
+            className="rounded-xl px-8 h-12 luxury-btn-primary text-xs font-semibold uppercase tracking-[0.18em]"
           >
             Back to Dashboard
           </Button>
@@ -277,144 +248,86 @@ const Hive = () => {
   }
 
   return (
-    <div className="relative min-h-screen bg-[#FDFCFA] overflow-hidden">
-      {/* Premium Background Elements */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-0 right-0 w-[800px] h-[800px] opacity-30">
-          <div className="absolute inset-0 bg-gradient-to-bl from-[#C5A880]/20 via-transparent to-transparent" />
-        </div>
-        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] opacity-20">
-          <div className="absolute inset-0 bg-gradient-to-tr from-amber-200/30 via-transparent to-transparent" />
-        </div>
-        {/* Subtle grid pattern */}
-        <div
-          className="absolute inset-0 opacity-[0.015]"
-          style={{
-            backgroundImage: `radial-gradient(circle at 1px 1px, #2C241B 1px, transparent 0)`,
-            backgroundSize: "40px 40px",
-          }}
-        />
-      </div>
-
+    <div className="relative min-h-screen overflow-hidden">
       <div className="relative z-10">
         {/* Hero Section */}
-        <section className="relative pt-16 pb-20 md:pt-24 md:pb-28 px-6">
-          <div className="max-w-6xl mx-auto">
-
-
-            {/* Hero Content */}
-            <div className="flex flex-col items-center text-center max-w-4xl mx-auto">
-              {/* Icon */}
+        <section className="relative pt-12 pb-16 md:pt-16 md:pb-24 px-4 sm:px-6">
+          <div className="max-w-5xl mx-auto">
+            <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
               <div
-                className={`mb-8 transition-all duration-1000 delay-100 ${isVisible ? "opacity-100 scale-100" : "opacity-0 scale-90"
-                  }`}
+                className={`mb-7 transition-all duration-700 ${isVisible ? "opacity-100 scale-100" : "opacity-0 scale-95"}`}
               >
                 <div className="relative">
-                  <div className="absolute inset-0 bg-[#C5A880]/20 rounded-3xl blur-2xl scale-150" />
-                  <div
-                    className="relative w-20 h-20 rounded-2xl flex items-center justify-center shadow-xl"
-                    style={{
-                      background: "linear-gradient(135deg, #C5A880, #A8896A)",
-                    }}
-                  >
-                    <Hexagon
-                      className="h-10 w-10 fill-white/20"
-                      style={{ color: "#2C241B" }}
-                    />
+                  <div className="absolute inset-0 bg-[#B08D57]/25 rounded-3xl blur-2xl scale-150" />
+                  <div className="relative w-18 h-18 p-4 rounded-2xl luxury-header-band border border-[#B08D57]/35 flex items-center justify-center shadow-luxury-lg">
+                    <Hexagon className="h-9 w-9 text-[#DFC9A6]" />
                   </div>
                 </div>
               </div>
 
-              {/* Headline */}
+              <div className="luxury-eyebrow mb-5">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#B08D57]" />
+                Chrome Companion v1.4.0
+              </div>
+
               <h1
-                className={`text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6 leading-[1.1] transition-all duration-1000 delay-200 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-                  }`}
-                style={{ color: "#2C241B" }}
+                className={`text-4xl md:text-6xl font-semibold tracking-tight mb-5 leading-[1.08] text-[#181512] transition-all duration-700 delay-100 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"}`}
               >
                 Browser Extension
                 <br />
-                <span
-                  className="bg-clip-text text-transparent"
-                  style={{
-                    backgroundImage: "linear-gradient(135deg, #C5A880, #8C7654)",
-                  }}
-                >
+                <span className="font-serif italic font-medium text-[#8A6A3A]">
                   for SPS Commerce
                 </span>
               </h1>
 
-              {/* Subheadline */}
               <p
-                className={`text-lg md:text-xl font-medium leading-relaxed mb-10 max-w-2xl transition-all duration-1000 delay-300 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-                  }`}
-                style={{ color: "#8C7654" }}
+                className={`text-base md:text-lg text-[#575049] leading-relaxed mb-9 max-w-2xl transition-all duration-700 delay-200 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"}`}
               >
                 Quick Transaction Tracker access, Jira task logging, and map tooling
-                all integrated directly into your browser workflow.
+                integrated directly into your browser workflow.
               </p>
 
-              {/* CTA Buttons */}
               <div
-                className={`flex flex-col sm:flex-row gap-4 transition-all duration-1000 delay-400 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-                  }`}
+                className={`flex flex-col sm:flex-row gap-3.5 transition-all duration-700 delay-300 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"}`}
               >
                 <Button
                   size="lg"
-                  className="rounded-full px-10 py-7 text-sm font-bold tracking-wider uppercase border-0 shadow-xl transition-all hover:scale-105 hover:shadow-2xl active:scale-95 group"
-                  style={{
-                    background: "linear-gradient(135deg, #2C241B, #4A3C2E)",
-                    color: "#C5A880",
-                  }}
+                  className="rounded-xl px-8 h-13 py-3.5 text-xs font-semibold tracking-[0.16em] uppercase luxury-btn-primary group"
                   asChild
                 >
                   <a href={downloadUrl} download>
-                    <Download className="mr-3 h-5 w-5 group-hover:animate-bounce" />
+                    <Download className="mr-2.5 h-4 w-4 text-[#DFC9A6]" />
                     Download Hive
-                    <ArrowRight className="ml-3 h-4 w-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
+                    <ArrowRight className="ml-2.5 h-4 w-4 opacity-70 group-hover:translate-x-1 transition-transform" />
                   </a>
                 </Button>
                 <Button
                   size="lg"
                   variant="outline"
-                  className="rounded-full px-8 py-7 text-sm font-bold tracking-wider uppercase border-2 shadow-lg transition-all hover:scale-105 active:scale-95"
-                  style={{
-                    borderColor: "#E3DAC9",
-                    color: "#2C241B",
-                    background: "transparent",
-                  }}
+                  className="rounded-xl px-7 h-13 py-3.5 text-xs font-semibold tracking-[0.16em] uppercase"
                   onClick={() => {
-                    document
-                      .getElementById("how-it-works")
-                      ?.scrollIntoView({ behavior: "smooth" });
+                    document.getElementById("how-it-works")?.scrollIntoView({ behavior: "smooth" });
                   }}
                 >
-                  <Play className="mr-3 h-4 w-4" />
+                  <Play className="mr-2 h-3.5 w-3.5 text-[#B08D57]" />
                   See How It Works
                 </Button>
               </div>
 
-              {/* Trust indicators */}
               <div
-                className={`mt-12 flex flex-wrap justify-center gap-8 transition-all duration-1000 delay-500 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-                  }`}
+                className={`mt-10 flex flex-wrap justify-center gap-6 sm:gap-8 transition-all duration-700 delay-300 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"}`}
               >
-                <div className="flex items-center gap-2">
-                  <Shield className="w-5 h-5 text-[#C5A880]" />
-                  <span className="text-sm font-medium" style={{ color: "#A59582" }}>
-                    Owner-Gated Access
-                  </span>
+                <div className="flex items-center gap-2 text-xs font-medium text-[#575049]">
+                  <Shield className="w-4 h-4 text-[#B08D57]" />
+                  <span>Owner-Gated Access</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <RefreshCw className="w-5 h-5 text-[#C5A880]" />
-                  <span className="text-sm font-medium" style={{ color: "#A59582" }}>
-                    Auto Session Sync
-                  </span>
+                <div className="flex items-center gap-2 text-xs font-medium text-[#575049]">
+                  <RefreshCw className="w-4 h-4 text-[#B08D57]" />
+                  <span>Auto Session Sync</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <Target className="w-5 h-5 text-[#C5A880]" />
-                  <span className="text-sm font-medium" style={{ color: "#A59582" }}>
-                    One-Click Actions
-                  </span>
+                <div className="flex items-center gap-2 text-xs font-medium text-[#575049]">
+                  <Target className="w-4 h-4 text-[#B08D57]" />
+                  <span>One-Click Actions</span>
                 </div>
               </div>
             </div>
@@ -422,84 +335,40 @@ const Hive = () => {
         </section>
 
         {/* Problems Section */}
-        <section className="relative py-20 px-6">
+        <section className="relative py-16 px-4 sm:px-6">
           <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-16">
-              <Badge
-                className="bg-red-50 text-red-700 border border-red-200 rounded-full px-4 py-1 text-[10px] font-bold uppercase tracking-widest mb-6"
-              >
-                The Problem
+            <div className="text-center mb-12">
+              <Badge variant="destructive" className="px-4 py-1 text-[10px] font-bold uppercase tracking-[0.2em] mb-4">
+                The Bottleneck
               </Badge>
-              <h2
-                className="text-3xl md:text-4xl font-bold tracking-tight mb-4"
-                style={{ color: "#2C241B" }}
-              >
-                Legacy Mapping Costs You
-                <span className="text-[#C5A880]"> Time & Accuracy</span>
+              <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-3 text-[#181512]">
+                Legacy Mapping Costs You{' '}
+                <span className="font-serif italic font-medium text-[#8A6A3A]">Time &amp; Accuracy</span>
               </h2>
-              <p
-                className="text-base font-medium max-w-2xl mx-auto"
-                style={{ color: "#A59582" }}
-              >
-                Every day, teams lose hours to outdated interfaces and manual processes.
-                Hive was built to eliminate these pain points.
+              <p className="text-sm text-[#575049] max-w-2xl mx-auto">
+                Every day, teams lose hours to outdated interfaces and manual switching.
+                Hive eliminates these friction points.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {problems.map((problem, index) => (
-                <Card
-                  key={index}
-                  className="relative border-0 overflow-hidden shadow-lg group transition-all duration-500 hover:-translate-y-2 hover:shadow-xl flex flex-col"
-                  style={{
-                    background: "linear-gradient(180deg, #FFFDF9 0%, #FDF8F0 100%)",
-                    boxShadow: "0 4px 24px rgba(44,36,27,0.06)",
-                  }}
-                >
-                  {/* Top accent line */}
-                  <div
-                    className="absolute top-0 left-0 right-0 h-0.5 opacity-50"
-                    style={{ background: "linear-gradient(to right, #E3DAC9, #C5A880, #E3DAC9)" }}
-                  />
-
-                  <div className="p-8 flex flex-col flex-1">
-                    {/* Icon */}
-                    <div
-                      className="w-14 h-14 rounded-xl flex items-center justify-center mb-6 shadow-md"
-                      style={{
-                        background: "linear-gradient(135deg, rgba(197,168,128,0.15), rgba(197,168,128,0.05))",
-                        border: "1px solid rgba(197,168,128,0.2)",
-                      }}
-                    >
-                      <problem.icon className="w-7 h-7 text-[#8C7654]" />
+                <Card key={index} className="luxury-card-hover relative overflow-hidden flex flex-col">
+                  <div className="p-7 flex flex-col flex-1">
+                    <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5 bg-[#F5EFE4] border border-[#E6DFD3]">
+                      <problem.icon className="w-5 h-5 text-[#8A6A3A]" />
                     </div>
-
-                    {/* Content */}
-                    <h3
-                      className="text-lg font-bold mb-3 leading-snug"
-                      style={{ color: "#2C241B" }}
-                    >
+                    <h3 className="text-lg font-semibold mb-2.5 text-[#181512]">
                       {problem.title}
                     </h3>
-                    <p
-                      className="text-sm font-medium leading-relaxed flex-1"
-                      style={{ color: "#A59582" }}
-                    >
+                    <p className="text-sm leading-relaxed flex-1 text-[#575049]">
                       {problem.description}
                     </p>
-
-                    {/* Stat - anchored to bottom */}
-                    <div className="flex items-end gap-2 mt-6">
-                      <span
-                        className="text-3xl font-bold"
-                        style={{ color: "#C5A880" }}
-                      >
+                    <div className="flex items-baseline gap-2 mt-6 pt-4 border-t border-[#E6DFD3]/70">
+                      <span className="text-2xl font-mono font-bold text-[#8A6A3A]">
                         {problem.stat}
                       </span>
-                      <span
-                        className="text-xs font-medium pb-1 uppercase tracking-wide"
-                        style={{ color: "#A59582" }}
-                      >
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8E857B]">
                         {problem.statLabel}
                       </span>
                     </div>
@@ -511,201 +380,96 @@ const Hive = () => {
         </section>
 
         {/* Ecosystem Section */}
-        <section className="relative py-20 px-6">
+        <section className="relative py-16 px-4 sm:px-6">
           <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-12">
-              <h2
-                className="text-2xl md:text-3xl font-bold tracking-tight mb-4"
-                style={{ color: "#2C241B" }}
-              >
-                The Wasp
-                <span className="text-[#C5A880]"> ↔ Hive Ecosystem</span>
+            <div className="text-center mb-10">
+              <h2 className="text-2xl md:text-3xl font-semibold tracking-tight mb-2 text-[#181512]">
+                The Wasp <span className="font-serif italic font-medium text-[#8A6A3A]">&harr; Hive Ecosystem</span>
               </h2>
-              <p
-                className="text-base font-medium max-w-xl mx-auto"
-                style={{ color: "#A59582" }}
-              >
-                Sign in once,
-                and the extension handles the rest.
+              <p className="text-sm text-[#575049] max-w-xl mx-auto">
+                Sign in once, and the extension handles the rest.
               </p>
             </div>
 
-            <div
-              className="rounded-2xl border p-8 md:p-10"
-              style={{
-                background: "linear-gradient(135deg, #2C241B 0%, #3D3127 100%)",
-                borderColor: "rgba(197,168,128,0.2)",
-              }}
-            >
+            <div className="luxury-header-band rounded-2xl border border-[#B08D57]/30 p-8 md:p-10 shadow-luxury-lg">
               <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-10">
-                {/* Wasp */}
                 <div className="text-center">
-                  <div
-                    className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3"
-                    style={{ background: "linear-gradient(135deg, #f59e0b, #d97706)" }}
-                  >
-                    {/* <span className="text-2xl">🐝</span> */}
-                    <SiChinaeasternairlines className="h-6 w-6 text-white drop-shadow-md relative z-10" />
+                  <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#DFC9A6] to-[#8A6A3A] flex items-center justify-center mx-auto mb-3 shadow-luxury-brass">
+                    <SiChinaeasternairlines className="h-5 w-5 text-[#181512]" />
                   </div>
-                  <div
-                    className="text-lg font-bold"
-                    style={{ color: "rgba(253,252,250,0.95)" }}
-                  >
-                    Wasp
-                  </div>
-                  <div
-                    className="text-xs font-medium uppercase tracking-wider mt-1"
-                    style={{ color: "rgba(197,168,128,0.6)" }}
-                  >
+                  <div className="text-base font-semibold text-[#F9F7F3]">Wasp</div>
+                  <div className="text-[10px] font-semibold uppercase tracking-[0.2em] mt-1 text-[#DFC9A6]/70">
                     Main Platform
                   </div>
                 </div>
 
-                {/* Arrow */}
                 <div className="flex items-center gap-2">
-                  <div
-                    className="w-12 h-px"
-                    style={{ background: "rgba(197,168,128,0.3)" }}
-                  />
-                  <ArrowRight className="w-5 h-5 text-[#C5A880]" />
-                  <div
-                    className="w-12 h-px"
-                    style={{ background: "rgba(197,168,128,0.3)" }}
-                  />
+                  <div className="w-10 h-px bg-[#B08D57]/40" />
+                  <ArrowRight className="w-4 h-4 text-[#DFC9A6]" />
+                  <div className="w-10 h-px bg-[#B08D57]/40" />
                 </div>
 
-                {/* Hive */}
                 <div className="text-center">
-                  <div
-                    className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3"
-                    style={{ background: "linear-gradient(135deg, #22c55e, #16a34a)" }}
-                  >
-                    <Hexagon className="w-8 h-8 text-white" />
+                  <div className="w-14 h-14 rounded-full bg-[#1F7A5A] flex items-center justify-center mx-auto mb-3 shadow-md">
+                    <Hexagon className="w-6 h-6 text-white" />
                   </div>
-                  <div
-                    className="text-lg font-bold"
-                    style={{ color: "rgba(253,252,250,0.95)" }}
-                  >
-                    Hive
-                  </div>
-                  <div
-                    className="text-xs font-medium uppercase tracking-wider mt-1"
-                    style={{ color: "rgba(197,168,128,0.6)" }}
-                  >
+                  <div className="text-base font-semibold text-[#F9F7F3]">Hive</div>
+                  <div className="text-[10px] font-semibold uppercase tracking-[0.2em] mt-1 text-[#DFC9A6]/70">
                     Browser Extension
                   </div>
                 </div>
 
-                {/* Arrow */}
                 <div className="flex items-center gap-2">
-                  <div
-                    className="w-12 h-px"
-                    style={{ background: "rgba(197,168,128,0.3)" }}
-                  />
-                  <ArrowRight className="w-5 h-5 text-[#C5A880]" />
-                  <div
-                    className="w-12 h-px"
-                    style={{ background: "rgba(197,168,128,0.3)" }}
-                  />
+                  <div className="w-10 h-px bg-[#B08D57]/40" />
+                  <ArrowRight className="w-4 h-4 text-[#DFC9A6]" />
+                  <div className="w-10 h-px bg-[#B08D57]/40" />
                 </div>
 
-                {/* SPS Commerce */}
                 <div className="text-center">
-                  <div
-                    className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3"
-                    style={{ background: "linear-gradient(135deg, #60a5fa, #3b82f6)" }}
-                  >
-                    <Workflow className="w-8 h-8 text-white" />
+                  <div className="w-14 h-14 rounded-full bg-[#2D5D8A] flex items-center justify-center mx-auto mb-3 shadow-md">
+                    <Workflow className="w-6 h-6 text-white" />
                   </div>
-                  <div
-                    className="text-lg font-bold"
-                    style={{ color: "rgba(253,252,250,0.95)" }}
-                  >
-                    SPS Commerce
-                  </div>
-                  <div
-                    className="text-xs font-medium uppercase tracking-wider mt-1"
-                    style={{ color: "rgba(197,168,128,0.6)" }}
-                  >
+                  <div className="text-base font-semibold text-[#F9F7F3]">SPS Commerce</div>
+                  <div className="text-[10px] font-semibold uppercase tracking-[0.2em] mt-1 text-[#DFC9A6]/70">
                     Integration Target
                   </div>
                 </div>
               </div>
 
-              <div
-                className="mt-8 pt-8 text-center"
-                style={{ borderTop: "1px solid rgba(197,168,128,0.15)" }}
-              >
-                <p
-                  className="text-sm font-medium"
-                  style={{ color: "rgba(197,168,128,0.7)" }}
-                >
-                  Visit <span className="font-semibold text-[#C5A880]">wasp.rohitgadekar.dev</span> and log in.
-                  no manual configuration needed.
+              <div className="mt-8 pt-6 text-center border-t border-[#B08D57]/20">
+                <p className="text-xs font-medium text-[#DFC9A6]/80">
+                  Visit <span className="font-mono font-semibold text-[#F9F7F3]">wasp.rohitgadekar.dev</span> and log in &mdash; no manual configuration needed.
                 </p>
               </div>
             </div>
           </div>
         </section>
 
-
         {/* Installation Guide */}
-        <section className="relative py-20 px-6">
+        <section id="how-it-works" className="relative py-16 px-4 sm:px-6">
           <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-16">
-              <Badge
-                className="bg-[#C5A880]/10 text-[#8C7654] border border-[#E5DCCB] rounded-full px-4 py-1 text-[10px] font-bold uppercase tracking-widest mb-6"
-              >
-                Quick Setup
-              </Badge>
-              <h2
-                className="text-3xl md:text-4xl font-bold tracking-tight mb-4"
-                style={{ color: "#2C241B" }}
-              >
-                Deploy in
-                <span className="text-[#C5A880]"> 60 Seconds</span>
+            <div className="text-center mb-12">
+              <div className="luxury-eyebrow mb-4">Quick Setup</div>
+              <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-3 text-[#181512]">
+                Deploy in <span className="font-serif italic font-medium text-[#8A6A3A]">60 Seconds</span>
               </h2>
-              <p
-                className="text-base font-medium max-w-2xl mx-auto"
-                style={{ color: "#A59582" }}
-              >
-                No complex configuration. No API keys to manage. Just download, install,
-                and start automating.
+              <p className="text-sm text-[#575049] max-w-xl mx-auto">
+                No complex configuration. No API keys to manage. Download, load unpacked, and start automating.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {steps.map((step, index) => (
-                <div
-                  key={index}
-                  className="relative p-6 rounded-xl border group transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-                  style={{
-                    background: "#FFFDF9",
-                    borderColor: "#E3DAC9",
-                    boxShadow: "0 2px 12px rgba(44,36,27,0.04)",
-                  }}
-                >
+                <div key={index} className="luxury-card-hover p-6">
                   <div className="flex items-start gap-4">
-                    <div
-                      className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0"
-                      style={{
-                        background: "linear-gradient(135deg, #C5A880, #A8896A)",
-                        color: "#2C241B",
-                      }}
-                    >
+                    <div className="w-9 h-9 rounded-full bg-[#181512] text-[#DFC9A6] flex items-center justify-center text-xs font-mono font-bold flex-shrink-0 border border-[#B08D57]/30">
                       {index + 1}
                     </div>
                     <div className="flex-1">
-                      <h3
-                        className="text-base font-bold mb-2"
-                        style={{ color: "#2C241B" }}
-                      >
+                      <h3 className="text-base font-semibold mb-1.5 text-[#181512]">
                         {step.title}
                       </h3>
-                      <p
-                        className="text-sm font-medium leading-relaxed"
-                        style={{ color: "#A59582" }}
-                      >
+                      <p className="text-sm leading-relaxed text-[#575049]">
                         {step.description}
                       </p>
                     </div>
@@ -716,9 +480,7 @@ const Hive = () => {
           </div>
         </section>
 
-
-        {/* Footer spacing */}
-        <div className="h-12" />
+        <div className="h-10" />
       </div>
     </div>
   );
