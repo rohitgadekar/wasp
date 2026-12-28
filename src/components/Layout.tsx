@@ -291,15 +291,15 @@ export function Layout({ children }: LayoutProps) {
   };
 
   const renderNavGroups = (collapsed: boolean, onSelect?: () => void) => (
-    <nav aria-label="Primary navigation" className="flex-1 min-h-0 overflow-y-auto px-2.5 py-4 space-y-5">
+    <nav aria-label="Primary navigation" className="flex-1 min-h-0 overflow-y-auto hide-scrollbar px-2.5 py-4 space-y-5">
       {navGroups.map((group, idx) => (
         <div key={group.id} className="space-y-1">
           {!collapsed ? (
-            <p className="px-3 pb-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9A9185]">
+            <p className="px-3 pb-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground/80">
               {group.label}
             </p>
           ) : (
-            idx > 0 && <div className="mx-3 my-2 border-t border-[#EFECE4]" />
+            idx > 0 && <div className="mx-3 my-2 border-t border-border" />
           )}
           <div className="space-y-0.5">
             {group.items.map((item) => renderNavLink(item, collapsed, onSelect))}
