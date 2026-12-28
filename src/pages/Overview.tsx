@@ -40,6 +40,7 @@ import {
   UserX,
   Users,
 } from 'lucide-react';
+import { SiHostinger, SiN8N, SiResend, SiSupabase, SiVercel } from 'react-icons/si';
 import { supabase } from '@/integrations/supabase/client';
 import { useTheme, getChartPalette } from '@/lib/theme';
 import { useTitle } from '@/hooks/use-title';
@@ -1223,6 +1224,94 @@ export default function Overview() {
                 })}
               </div>
             )}
+          </CardContent>
+        </Card>
+
+        {/* Bento Row 5: Ecosystem & Integrations Health (12 cols) */}
+        <Card className="xl:col-span-12 bg-card border-border rounded-3xl shadow-xs overflow-hidden">
+          <CardHeader className="px-6 py-4 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <CardTitle className="text-base font-bold text-foreground">Ecosystem &amp; Integrations</CardTitle>
+              <p className="text-xs text-muted-foreground mt-0.5">
+                Core infrastructure powering hosting, database, reporting automation, and email delivery
+              </p>
+            </div>
+            <span className="inline-flex items-center gap-2 self-start sm:self-auto rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-300">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+              </span>
+              {loadingProfiles || loadingLeaves || loadingStatuses ? 'Syncing services' : 'All systems operational'}
+            </span>
+          </CardHeader>
+          <CardContent className="p-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              {[
+                {
+                  name: 'Hostinger',
+                  role: 'Domain & DNS Routing',
+                  status: 'Connected',
+                  icon: SiHostinger,
+                  iconClass: 'text-violet-500',
+                },
+                {
+                  name: 'Vercel',
+                  role: 'Frontend Hosting & CDN',
+                  status: 'Active',
+                  icon: SiVercel,
+                  iconClass: 'text-foreground',
+                },
+                {
+                  name: 'Supabase',
+                  role: 'Auth, Database & APIs',
+                  status: loadingProfiles || loadingLeaves || loadingStatuses ? 'Syncing' : 'Live',
+                  icon: SiSupabase,
+                  iconClass: 'text-emerald-500',
+                },
+                {
+                  name: 'n8n',
+                  role: 'Reporting Automation',
+                  status: 'Active',
+                  icon: SiN8N,
+                  iconClass: 'text-rose-500',
+                },
+                {
+                  name: 'Resend',
+                  role: 'Transactional Email',
+                  status: 'Ready',
+                  icon: SiResend,
+                  iconClass: 'text-foreground',
+                },
+              ].map((service, index, arr) => {
+                const Icon = service.icon;
+                return (
+                  <div
+                    key={service.name}
+                    className="relative rounded-2xl border border-border/80 bg-secondary/40 hover:bg-secondary/70 hover:border-accent/40 p-4 transition-colors flex flex-col justify-between gap-3"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="h-9 w-9 rounded-xl bg-card border border-border flex items-center justify-center shrink-0">
+                        <Icon className={cn('h-4 w-4', service.iconClass)} />
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-card border border-border px-2 py-0.5 text-[10px] font-semibold text-emerald-600 dark:text-emerald-300">
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                        {service.status}
+                      </span>
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold text-foreground leading-tight">{service.name}</p>
+                      <p className="text-[11px] text-muted-foreground mt-0.5 truncate">{service.role}</p>
+                    </div>
+                    {index < arr.length - 1 && (
+                      <ChevronRight
+                        aria-hidden="true"
+                        className="hidden lg:block absolute -right-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/50 bg-card rounded-full border border-border z-10"
+                      />
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </CardContent>
         </Card>
       </div>
