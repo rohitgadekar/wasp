@@ -23,7 +23,7 @@
     (function () {
       try {
         var STORAGE_KEY = 'wasp_theme';
-        var VALID = { alabaster: 0, 'crisp-emerald': 0, obsidian: 1, midnight: 1, carbon: 1 };
+        var VALID = { alabaster: 0, 'crisp-emerald': 0, obsidian: 1, midnight: 1, carbon: 1, phantom: 1 };
         var stored = localStorage.getItem(STORAGE_KEY);
         var theme = (stored && Object.prototype.hasOwnProperty.call(VALID, stored)) ? stored : 'alabaster';
         var isDark = VALID[theme] === 1;

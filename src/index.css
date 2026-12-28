@@ -605,6 +605,69 @@ html[data-theme="carbon"] {
   --theme-glow-2: rgba(180, 110, 50, 0.05);
 }
 
+/* 5. Phantom (Dark – Pitch Charcoal, Electric Violet & Lime Pop) */
+html[data-theme="phantom"] {
+  --background: 240 12% 4%;
+  --foreground: 0 0% 98%;
+  --card: 240 10% 8%;
+  --card-foreground: 0 0% 98%;
+  --popover: 240 10% 9%;
+  --popover-foreground: 0 0% 98%;
+  --primary: 258 90% 66%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 240 8% 13%;
+  --secondary-foreground: 240 6% 90%;
+  --muted: 240 8% 13%;
+  --muted-foreground: 240 5% 62%;
+  --accent: 258 90% 72%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 21 90% 54%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 240 8% 16%;
+  --input: 240 8% 18%;
+  --ring: 258 90% 66%;
+  --sidebar-background: 240 12% 5.5%;
+  --sidebar-foreground: 240 5% 90%;
+  --sidebar-primary: 258 90% 66%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 240 8% 12%;
+  --sidebar-accent-foreground: 0 0% 98%;
+  --sidebar-border: 240 8% 15%;
+  --sidebar-ring: 258 90% 66%;
+
+  --theme-bg: #0A0A0D;
+  --theme-card: #121216;
+  --theme-surface-soft: #191920;
+  --theme-surface-hover: #21212A;
+  --theme-border: #24242C;
+  --theme-border-strong: #343440;
+  --theme-ink: #FAFAFA;
+  --theme-ink-secondary: #D4D4D8;
+  --theme-ink-muted: #92929E;
+  --theme-accent: #8B5CF6;
+  --theme-accent-strong: #C4B5FD;
+  --theme-accent-soft: rgba(139, 92, 246, 0.16);
+  --theme-primary-bg: #7C3AED;
+  --theme-primary-fg: #FFFFFF;
+  --theme-glow-1: rgba(139, 92, 246, 0.14);
+  --theme-glow-2: rgba(163, 230, 53, 0.05);
+}
+
+/* Crisp Phantom dark card elevation & title contrast */
+html[data-theme="phantom"] .luxury-card,
+html[data-theme="phantom"] .luxury-card-hover,
+html[data-theme="phantom"] [class*="bg-card"] {
+  border-color: #24242C;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 30px -12px rgba(0, 0, 0, 0.65);
+}
+
+html[data-theme="phantom"] h1,
+html[data-theme="phantom"] h2,
+html[data-theme="phantom"] h3,
+html[data-theme="phantom"] [class*="CardTitle"] {
+  color: #FAFAFA;
+}
+
 /* Body ambient radial glow follows the active theme */
 html:not([data-theme="alabaster"]) body {
   background-image:

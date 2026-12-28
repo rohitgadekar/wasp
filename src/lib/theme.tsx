@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, useCallback, ReactNode } from 'react';
 
-export type ThemeId = 'alabaster' | 'crisp-emerald' | 'obsidian' | 'midnight' | 'carbon';
+export type ThemeId = 'alabaster' | 'crisp-emerald' | 'obsidian' | 'midnight' | 'carbon' | 'phantom';
 
 export interface ThemeOption {
   id: ThemeId;
@@ -102,6 +102,21 @@ const CHART_PALETTES: Record<ThemeId, ChartPalette> = {
     tooltipMuted: '#D6CBBF',
     series: ['#E08B3E', '#F2B072', '#4FB286', '#6CA6CD', '#D97B66', '#B89B72', '#A6998A', '#F5D0A9'],
   },
+  phantom: {
+    total: '#FAFAFA',
+    newDev: '#9B7BFF',
+    updates: '#A3E635',
+    grid: '#24242C',
+    axis: '#C4B5FD',
+    axisMuted: '#8A8A96',
+    trackBg: '#1C1C23',
+    radialLabel: '#0A0A0D',
+    tooltipBg: '#121216',
+    tooltipBorder: '#2C2C36',
+    tooltipText: '#FAFAFA',
+    tooltipMuted: '#A1A1AA',
+    series: ['#9B7BFF', '#A3E635', '#F97316', '#C4B5FD', '#38BDF8', '#FB7185', '#7C3AED', '#A1A1AA'],
+  },
 };
 
 export function getChartPalette(themeId: ThemeId): ChartPalette {
@@ -147,6 +162,13 @@ export const THEMES: ThemeOption[] = [
     description: 'Espresso dark & copper',
     mode: 'dark',
     swatches: ['#100E0C', '#1A1714', '#E08B3E'],
+  },
+  {
+    id: 'phantom',
+    name: 'Phantom',
+    description: 'Pitch dark, violet & lime',
+    mode: 'dark',
+    swatches: ['#0A0A0D', '#121216', '#8B5CF6'],
   },
 ];
 
