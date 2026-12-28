@@ -497,120 +497,160 @@ export default function Overview() {
         </div>
       </div>
 
-      {/* KPI Strip */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <Card className="bg-card border-border rounded-2xl shadow-xs hover:border-accent/50 transition-colors">
-          <CardContent className="p-5 flex items-start justify-between gap-3">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                On Leave Today
-              </p>
-              {loadingLeaves ? (
-                <Skeleton className="h-8 w-16 mt-2" />
-              ) : (
-                <div className="flex items-baseline gap-2 mt-1.5">
-                  <span className="text-3xl font-bold tabular-nums text-foreground">
-                    {onLeaveToday.length}
-                  </span>
-                  <span className="text-xs text-muted-foreground">
-                    of {profiles.length || '—'} active
-                  </span>
-                </div>
-              )}
-              <p className="text-xs text-muted-foreground mt-2 truncate max-w-[190px]">
-                {onLeaveToday.length === 0
-                  ? 'Full team available today'
-                  : onLeaveToday.map((l) => (l.profiles?.full_name || 'Member').split(' ')[0]).join(', ')}
-              </p>
-            </div>
-            <div className="h-10 w-10 rounded-xl bg-secondary border border-border flex items-center justify-center shrink-0">
-              {onLeaveToday.length > 0 ? (
-                <UserX className="h-5 w-5 text-accent" />
-              ) : (
-                <UserCheck className="h-5 w-5 text-emerald-500" />
-              )}
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="bg-card border-border rounded-2xl shadow-xs hover:border-accent/50 transition-colors">
-          <CardContent className="p-5 flex items-start justify-between gap-3">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                Cases Today
-              </p>
-              {loadingStatuses ? (
-                <Skeleton className="h-8 w-16 mt-2" />
-              ) : (
-                <div className="flex items-baseline gap-2 mt-1.5">
-                  <span className="text-3xl font-bold tabular-nums text-foreground">
-                    {todayTotals.total}
-                  </span>
-                  <span className="text-xs text-muted-foreground">completed</span>
-                </div>
-              )}
-              <p className="text-xs text-muted-foreground mt-2">
-                <span className="font-semibold text-foreground">{todayTotals.new_dev}</span> New Dev ·{' '}
-                <span className="font-semibold text-foreground">{todayTotals.updates}</span> Updates
-              </p>
-            </div>
-            <div className="h-10 w-10 rounded-xl bg-secondary border border-border flex items-center justify-center shrink-0">
-              <TrendingUp className="h-5 w-5 text-accent" />
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="bg-card border-border rounded-2xl shadow-xs hover:border-accent/50 transition-colors">
-          <CardContent className="p-5 flex items-start justify-between gap-3">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                Last 30 Days Output
-              </p>
-              {loadingStatuses ? (
-                <Skeleton className="h-8 w-20 mt-2" />
-              ) : (
-                <div className="flex items-baseline gap-2 mt-1.5">
-                  <span className="text-3xl font-bold tabular-nums text-foreground">
-                    {monthTotals.total}
-                  </span>
-                  <span className="text-xs text-muted-foreground">cases</span>
-                </div>
-              )}
-              <p className="text-xs text-muted-foreground mt-2">
-                {reportedPct}% reporting rate today ({reportedTodayIds.size}/{activeTeamCount || 0})
-              </p>
-            </div>
-            <div className="h-10 w-10 rounded-xl bg-secondary border border-border flex items-center justify-center shrink-0">
-              <Users className="h-5 w-5 text-accent" />
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="bg-card border-border rounded-2xl shadow-xs hover:border-accent/50 transition-colors">
-          <CardContent className="p-5 flex items-start justify-between gap-3">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                Knowledge Base
-              </p>
-              <div className="flex items-baseline gap-2 mt-1.5">
-                <span className="text-3xl font-bold tabular-nums text-foreground">
-                  {totalAssets}
-                </span>
-                <span className="text-xs text-muted-foreground">assets</span>
+      {/* Bento Grid Wrapper */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
+        {/* Bento Row 1A: Featured Hero KPI Tile (5 cols) */}
+        <Card className="xl:col-span-5 relative overflow-hidden bg-gradient-to-br from-card via-card to-secondary/70 border-border rounded-3xl shadow-xs hover:border-accent/50 transition-colors">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-12 -right-12 h-40 w-40 rounded-full bg-accent/15 blur-3xl"
+          />
+          <CardContent className="relative p-6 h-full flex flex-col justify-between gap-5">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">
+                  Today&apos;s Delivery Pulse
+                </p>
+                {loadingStatuses ? (
+                  <Skeleton className="h-10 w-24 mt-2" />
+                ) : (
+                  <div className="flex items-baseline gap-2.5 mt-1.5">
+                    <span className="text-4xl font-bold tabular-nums tracking-tight text-foreground">
+                      {todayTotals.total}
+                    </span>
+                    <span className="text-xs font-medium text-muted-foreground">cases completed</span>
+                  </div>
+                )}
               </div>
-              <p className="text-xs text-muted-foreground mt-2">
-                {assetCounts?.snippets ?? 0} Code · {assetCounts?.scripts ?? 0} Scripts · {assetCounts?.wiki ?? 0} Wiki
-              </p>
+              <div className="h-11 w-11 rounded-2xl bg-primary text-primary-foreground flex items-center justify-center shrink-0 shadow-xs">
+                <TrendingUp className="h-5 w-5" />
+              </div>
             </div>
-            <div className="h-10 w-10 rounded-xl bg-secondary border border-border flex items-center justify-center shrink-0">
-              <BookOpen className="h-5 w-5 text-accent" />
+
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary border border-border px-2.5 py-1 text-[11px] font-medium text-foreground">
+                  <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: chartColors.newDev }} />
+                  {todayTotals.new_dev} New Dev
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary border border-border px-2.5 py-1 text-[11px] font-medium text-foreground">
+                  <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: chartColors.updates }} />
+                  {todayTotals.updates} Updates
+                </span>
+              </div>
+
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between text-[11px]">
+                  <span className="font-medium text-muted-foreground">Team reporting rate</span>
+                  <span className="font-mono font-semibold text-foreground">
+                    {reportedPct}% ({reportedTodayIds.size}/{activeTeamCount || 0})
+                  </span>
+                </div>
+                <div className="h-2 w-full rounded-full bg-secondary border border-border/60 overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-accent transition-all duration-500"
+                    style={{ width: `${reportedPct}%` }}
+                  />
+                </div>
+              </div>
             </div>
           </CardContent>
         </Card>
-      </div>
 
-      {/* Hero Planned Absences Gantt Timeline (inspired by screenshot) */}
-      <Card className="bg-card border-border rounded-3xl shadow-xs overflow-hidden">
+        {/* Bento Row 1B: 3-Tile Asymmetric Cluster (7 cols) */}
+        <div className="xl:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <Card className="bg-card border-border rounded-3xl shadow-xs hover:border-accent/50 transition-colors flex flex-col justify-between">
+            <CardContent className="p-5 flex flex-col justify-between h-full gap-4">
+              <div className="flex items-center justify-between">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                  On Leave
+                </p>
+                <div className="h-9 w-9 rounded-xl bg-secondary border border-border flex items-center justify-center shrink-0">
+                  {onLeaveToday.length > 0 ? (
+                    <UserX className="h-4 w-4 text-accent" />
+                  ) : (
+                    <UserCheck className="h-4 w-4 text-emerald-500" />
+                  )}
+                </div>
+              </div>
+              <div>
+                {loadingLeaves ? (
+                  <Skeleton className="h-8 w-14" />
+                ) : (
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="text-3xl font-bold tabular-nums text-foreground">
+                      {onLeaveToday.length}
+                    </span>
+                    <span className="text-xs text-muted-foreground">/ {profiles.length || '—'}</span>
+                  </div>
+                )}
+                <p className="text-xs text-muted-foreground mt-1.5 line-clamp-2">
+                  {onLeaveToday.length === 0
+                    ? 'Full team available today'
+                    : onLeaveToday.map((l) => (l.profiles?.full_name || 'Member').split(' ')[0]).join(', ')}
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-card border-border rounded-3xl shadow-xs hover:border-accent/50 transition-colors flex flex-col justify-between">
+            <CardContent className="p-5 flex flex-col justify-between h-full gap-4">
+              <div className="flex items-center justify-between">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                  30d Output
+                </p>
+                <div className="h-9 w-9 rounded-xl bg-secondary border border-border flex items-center justify-center shrink-0">
+                  <Users className="h-4 w-4 text-accent" />
+                </div>
+              </div>
+              <div>
+                {loadingStatuses ? (
+                  <Skeleton className="h-8 w-16" />
+                ) : (
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="text-3xl font-bold tabular-nums text-foreground">
+                      {monthTotals.total}
+                    </span>
+                    <span className="text-xs text-muted-foreground">cases</span>
+                  </div>
+                )}
+                <p className="text-xs text-muted-foreground mt-1.5">
+                  {monthTotals.new_dev} New · {monthTotals.updates} Updates
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card
+            onClick={() => navigate('/library')}
+            className="cursor-pointer bg-card border-border rounded-3xl shadow-xs hover:border-accent/50 transition-colors flex flex-col justify-between group"
+          >
+            <CardContent className="p-5 flex flex-col justify-between h-full gap-4">
+              <div className="flex items-center justify-between">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                  Knowledge
+                </p>
+                <div className="h-9 w-9 rounded-xl bg-secondary border border-border flex items-center justify-center shrink-0 group-hover:border-accent/40 transition-colors">
+                  <BookOpen className="h-4 w-4 text-accent" />
+                </div>
+              </div>
+              <div>
+                <div className="flex items-baseline gap-1.5">
+                  <span className="text-3xl font-bold tabular-nums text-foreground">
+                    {totalAssets}
+                  </span>
+                  <span className="text-xs text-muted-foreground">assets</span>
+                </div>
+                <p className="text-xs text-muted-foreground mt-1.5">
+                  {assetCounts?.snippets ?? 0} Code · {assetCounts?.scripts ?? 0} Scripts · {assetCounts?.wiki ?? 0} Wiki
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Bento Row 2: Full-Width Planned Absences Gantt Timeline (12 cols) */}
+        <Card className="xl:col-span-12 bg-card border-border rounded-3xl shadow-xs overflow-hidden">
         <CardHeader className="px-6 py-5 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <CardTitle className="text-xl font-bold text-foreground">Planned Absences</CardTitle>
@@ -870,9 +910,8 @@ export default function Overview() {
         </CardContent>
       </Card>
 
-      {/* Advanced Graphs Row */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <Card className="lg:col-span-2 bg-card border-border rounded-3xl shadow-xs overflow-hidden">
+        {/* Bento Row 3: Asymmetric Analytics (7 / 5 cols) */}
+        <Card className="xl:col-span-7 bg-card border-border rounded-3xl shadow-xs overflow-hidden">
           <CardHeader className="px-6 py-5 border-b border-border flex flex-row items-center justify-between gap-3">
             <div>
               <CardTitle className="text-lg font-bold text-foreground">Delivery Velocity</CardTitle>
@@ -969,7 +1008,7 @@ export default function Overview() {
           </CardContent>
         </Card>
 
-        <Card className="bg-card border-border rounded-3xl shadow-xs overflow-hidden">
+        <Card className="xl:col-span-5 bg-card border-border rounded-3xl shadow-xs overflow-hidden">
           <CardHeader className="px-6 py-5 border-b border-border flex flex-row items-center justify-between gap-2">
             <div>
               <CardTitle className="text-lg font-bold text-foreground">
@@ -1026,12 +1065,8 @@ export default function Overview() {
             )}
           </CardContent>
         </Card>
-      </div>
-
-      {/* Bottom 2-Column Bento Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Column 1: Upcoming Leaves & Holidays */}
-        <Card className="bg-card border-border rounded-3xl shadow-xs flex flex-col overflow-hidden">
+        {/* Bento Row 4: Asymmetric Operations & Team (5 / 7 cols) */}
+        <Card className="xl:col-span-5 bg-card border-border rounded-3xl shadow-xs flex flex-col overflow-hidden">
           <CardHeader className="px-6 pt-6 pb-3 flex flex-row items-center justify-between gap-2">
             <CardTitle className="text-lg font-bold text-foreground">Upcoming Leaves</CardTitle>
             <Button
@@ -1114,7 +1149,7 @@ export default function Overview() {
         </Card>
 
         {/* Column 2: Top Contributors (compact ranked leaderboard filling height cleanly) */}
-        <Card className="bg-card border-border rounded-3xl shadow-xs flex flex-col overflow-hidden">
+        <Card className="xl:col-span-7 bg-card border-border rounded-3xl shadow-xs flex flex-col overflow-hidden">
           <CardHeader className="px-6 pt-6 pb-3 flex flex-row items-center justify-between gap-2">
             <CardTitle className="text-lg font-bold text-foreground">Top Contributors</CardTitle>
             <Button
