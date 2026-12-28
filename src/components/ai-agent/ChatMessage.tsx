@@ -2,7 +2,8 @@ import React, { useState, memo } from 'react';
 import { User, Copy, Check, RotateCcw } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
-import { oneLight } from 'react-syntax-highlighter/dist/esm/styles/prism';
+import { oneLight, oneDark } from 'react-syntax-highlighter/dist/esm/styles/prism';
+import { useTheme } from '@/lib/theme';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -32,6 +33,8 @@ interface ChatMessageProps {
 const ChatMessage = memo(({ message, user, onRetry, isLoading }: ChatMessageProps) => {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const { toast } = useToast();
+  const { activeTheme } = useTheme();
+  const isDarkTheme = activeTheme.mode === 'dark';
 
   const handleCopy = (text: string, id: string) => {
     navigator.clipboard.writeText(text);
@@ -100,10 +103,10 @@ const ChatMessage = memo(({ message, user, onRetry, isLoading }: ChatMessageProp
           <div className={cn(
             "relative group/bubble px-5 py-3.5 rounded-2xl text-[15px] leading-relaxed break-words w-full select-text cursor-auto",
             message.role === 'user'
-              ? "bg-[#181512] text-[#F9F7F3] border border-[#B08D57]/30 shadow-luxury-md"
+              ? "bg-primary text-primary-foreground border border-border shadow-luxury-md"
               : message.isError
-                ? "bg-[#FDF0F0] border border-[#B53636]/30 text-[#181512] shadow-luxury-sm"
-                : "bg-[#FDFCFA] border border-[#E6DFD3] text-[#181512] shadow-luxury-sm"
+                ? "bg-destructive/10 border border-destructive/30 text-foreground shadow-luxury-sm"
+                : "bg-card border border-border text-foreground shadow-luxury-sm"
           )}>
             <div className="prose prose-sm dark:prose-invert max-w-none break-words select-text cursor-text">
               <ReactMarkdown
@@ -134,8 +137,8 @@ const ChatMessage = memo(({ message, user, onRetry, isLoading }: ChatMessageProp
 
                     if (!inline && match) {
                       return (
-                        <div className="relative group/code mt-6 mb-6 rounded-3xl overflow-hidden  bg-zinc-50 dark:bg-zinc-950/50">
-                          <div className="flex items-center justify-between px-6 py-3 bg-white/5 border-b border-white/5">
+                        <div className="relative group/code mt-6 mb-6 rounded-3xl overflow-hidden border border-border bg-secondary/40">
+                          <div className="flex items-center justify-between px-6 py-3 bg-secondary/60 border-b border-border">
                             <div className="flex gap-1.5">
                               <div className="w-2.5 h-2.5 rounded-full bg-rose-500/50" />
                               <div className="w-2.5 h-2.5 rounded-full bg-amber-500/50" />
@@ -155,7 +158,7 @@ const ChatMessage = memo(({ message, user, onRetry, isLoading }: ChatMessageProp
                           </div>
                           <SyntaxHighlighter
                             {...props}
-                            style={oneLight}
+                            style={isDarkTheme ? oneDark : oneLight}
                             language={match[1]}
                             showLineNumbers
                             PreTag="div"

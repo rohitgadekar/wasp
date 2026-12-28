@@ -22,7 +22,8 @@ import {
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
-import { oneLight } from 'react-syntax-highlighter/dist/esm/styles/prism';
+import { oneLight, oneDark } from 'react-syntax-highlighter/dist/esm/styles/prism';
+import { useTheme } from '@/lib/theme';
 import { cn } from '@/lib/utils';
 import { RiChatAiFill } from 'react-icons/ri';
 import { supabase } from '@/integrations/supabase/client';
@@ -37,6 +38,8 @@ export const SharedAiChat: React.FC = () => {
 
   const { toast } = useToast();
   const { user } = useAuth();
+  const { activeTheme } = useTheme();
+  const isDarkTheme = activeTheme.mode === 'dark';
   const { isSuperUser } = useUserRole();
   const navigate = useNavigate();
 
@@ -348,10 +351,10 @@ export const SharedAiChat: React.FC = () => {
                                 </div>
                                 <SyntaxHighlighter
                                   {...props}
-                                  style={oneLight as Record<string, React.CSSProperties>}
+                                  style={(isDarkTheme ? oneDark : oneLight) as Record<string, React.CSSProperties>}
                                   language={match[1]}
                                   PreTag="div"
-                                  className="!m-0 !p-4 !bg-[#FDFCFA] text-[13px] font-mono"
+                                  className="!m-0 !p-4 !bg-card text-[13px] font-mono"
                                 >
                                   {codeString}
                                 </SyntaxHighlighter>
@@ -359,7 +362,7 @@ export const SharedAiChat: React.FC = () => {
                             ) : (
                               <code
                                 className={cn(
-                                  'bg-[#F5F2EB] px-1.5 py-0.5 rounded text-[13px] font-mono',
+                                  'bg-secondary px-1.5 py-0.5 rounded text-[13px] font-mono',
                                   className
                                 )}
                                 {...props}

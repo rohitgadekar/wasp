@@ -19,6 +19,23 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="/og-image.png" />
+  <script>
+    (function () {
+      try {
+        var STORAGE_KEY = 'wasp_theme';
+        var VALID = { alabaster: 0, 'crisp-emerald': 0, obsidian: 1, midnight: 1, carbon: 1 };
+        var stored = localStorage.getItem(STORAGE_KEY);
+        var theme = (stored && Object.prototype.hasOwnProperty.call(VALID, stored)) ? stored : 'alabaster';
+        var isDark = VALID[theme] === 1;
+        var root = document.documentElement;
+        root.setAttribute('data-theme', theme);
+        root.classList.toggle('dark', isDark);
+        root.style.colorScheme = isDark ? 'dark' : 'light';
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'alabaster');
+      }
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">

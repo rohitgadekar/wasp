@@ -262,21 +262,21 @@ body>div:last-child>span+img {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(176, 141, 87, 0.25);
+  background: hsl(var(--accent) / 0.32);
   border-radius: 100px;
   border: 1.5px solid transparent;
   background-clip: padding-box;
-  transition: all 0.25s ease;
+  transition: background-color 0.2s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(176, 141, 87, 0.45);
+  background: hsl(var(--accent) / 0.55);
   background-clip: padding-box;
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(176, 141, 87, 0.25) transparent;
+  scrollbar-color: hsl(var(--accent) / 0.32) transparent;
 }
 
 .custom-scrollbar::-webkit-scrollbar {
@@ -285,16 +285,16 @@ body>div:last-child>span+img {
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(176, 141, 87, 0.2);
+  background: hsl(var(--accent) / 0.28);
   border-radius: 100px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(176, 141, 87, 0.4);
+  background: hsl(var(--accent) / 0.5);
 }
 
 .dotbox {
-  border: 1px dashed #B08D57;
+  border: 1px dashed hsl(var(--accent));
   outline: none;
 }
 
@@ -415,4 +415,413 @@ input:-webkit-autofill:active {
 
 .animate-loading-bar {
   animation: loading-bar 1.75s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* ============================================================================
+   Multi-Theme Palette Definitions (Synced via data-theme on <html>)
+   ============================================================================ */
+
+/* 1. Crisp Emerald (Light) */
+html[data-theme="crisp-emerald"] {
+  --background: 160 18% 96%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 47% 11%;
+  --primary: 161 84% 28%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 160 22% 93%;
+  --secondary-foreground: 222 47% 15%;
+  --muted: 160 18% 93%;
+  --muted-foreground: 215 16% 42%;
+  --accent: 160 84% 39%;
+  --accent-foreground: 0 0% 100%;
+  --border: 160 14% 86%;
+  --input: 160 14% 84%;
+  --ring: 160 84% 39%;
+  --sidebar-background: 0 0% 100%;
+  --sidebar-foreground: 222 47% 14%;
+  --sidebar-primary: 161 84% 28%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 160 24% 93%;
+  --sidebar-accent-foreground: 222 47% 11%;
+  --sidebar-border: 160 14% 87%;
+  --sidebar-ring: 160 84% 39%;
+
+  --theme-bg: #F4F7F6;
+  --theme-card: #FFFFFF;
+  --theme-surface-soft: #EEF4F2;
+  --theme-surface-hover: #E5EFEA;
+  --theme-border: #D5E2DD;
+  --theme-border-strong: #B7CEC5;
+  --theme-ink: #0F172A;
+  --theme-ink-secondary: #334155;
+  --theme-ink-muted: #64748B;
+  --theme-accent: #059669;
+  --theme-accent-strong: #047857;
+  --theme-accent-soft: #D1FAE5;
+  --theme-primary-bg: #0F172A;
+  --theme-primary-fg: #FFFFFF;
+  --theme-glow-1: rgba(5, 150, 105, 0.08);
+  --theme-glow-2: rgba(15, 118, 110, 0.06);
+}
+
+/* 2. Obsidian Emerald (Dark – Supabase-inspired) */
+html[data-theme="obsidian"] {
+  --background: 210 14% 5%;
+  --foreground: 210 20% 94%;
+  --card: 210 14% 9%;
+  --card-foreground: 210 20% 94%;
+  --popover: 210 14% 10%;
+  --popover-foreground: 210 20% 94%;
+  --primary: 153 60% 53%;
+  --primary-foreground: 160 60% 6%;
+  --secondary: 210 12% 14%;
+  --secondary-foreground: 210 20% 92%;
+  --muted: 210 12% 14%;
+  --muted-foreground: 215 12% 62%;
+  --accent: 153 60% 53%;
+  --accent-foreground: 160 60% 6%;
+  --border: 210 12% 18%;
+  --input: 210 12% 20%;
+  --ring: 153 60% 53%;
+  --sidebar-background: 210 14% 7%;
+  --sidebar-foreground: 210 18% 90%;
+  --sidebar-primary: 153 60% 53%;
+  --sidebar-primary-foreground: 160 60% 6%;
+  --sidebar-accent: 210 12% 13%;
+  --sidebar-accent-foreground: 210 20% 95%;
+  --sidebar-border: 210 12% 16%;
+  --sidebar-ring: 153 60% 53%;
+
+  --theme-bg: #0B0D0F;
+  --theme-card: #14171A;
+  --theme-surface-soft: #1B1F23;
+  --theme-surface-hover: #23282E;
+  --theme-border: #262C33;
+  --theme-border-strong: #353D47;
+  --theme-ink: #F3F4F6;
+  --theme-ink-secondary: #CBD5E1;
+  --theme-ink-muted: #94A3B8;
+  --theme-accent: #3ECF8E;
+  --theme-accent-strong: #6EE7B7;
+  --theme-accent-soft: rgba(62, 207, 142, 0.14);
+  --theme-primary-bg: #3ECF8E;
+  --theme-primary-fg: #062115;
+  --theme-glow-1: rgba(62, 207, 142, 0.08);
+  --theme-glow-2: rgba(16, 185, 129, 0.05);
+}
+
+/* 3. Midnight Indigo (Dark – Linear-inspired) */
+html[data-theme="midnight"] {
+  --background: 222 44% 6%;
+  --foreground: 210 40% 95%;
+  --card: 222 39% 11%;
+  --card-foreground: 210 40% 95%;
+  --popover: 222 39% 12%;
+  --popover-foreground: 210 40% 95%;
+  --primary: 239 84% 67%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 222 30% 16%;
+  --secondary-foreground: 210 35% 92%;
+  --muted: 222 30% 16%;
+  --muted-foreground: 215 20% 65%;
+  --accent: 239 84% 67%;
+  --accent-foreground: 0 0% 100%;
+  --border: 220 28% 20%;
+  --input: 220 28% 22%;
+  --ring: 239 84% 67%;
+  --sidebar-background: 222 44% 8%;
+  --sidebar-foreground: 210 36% 91%;
+  --sidebar-primary: 239 84% 67%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 222 32% 15%;
+  --sidebar-accent-foreground: 210 40% 96%;
+  --sidebar-border: 220 28% 18%;
+  --sidebar-ring: 239 84% 67%;
+
+  --theme-bg: #090D16;
+  --theme-card: #111827;
+  --theme-surface-soft: #172033;
+  --theme-surface-hover: #1E293B;
+  --theme-border: #243045;
+  --theme-border-strong: #334155;
+  --theme-ink: #F1F5F9;
+  --theme-ink-secondary: #CBD5E1;
+  --theme-ink-muted: #94A3B8;
+  --theme-accent: #818CF8;
+  --theme-accent-strong: #A5B4FC;
+  --theme-accent-soft: rgba(99, 102, 241, 0.16);
+  --theme-primary-bg: #6366F1;
+  --theme-primary-fg: #FFFFFF;
+  --theme-glow-1: rgba(99, 102, 241, 0.11);
+  --theme-glow-2: rgba(56, 189, 248, 0.06);
+}
+
+/* 4. Warm Carbon (Dark – Espresso & Copper) */
+html[data-theme="carbon"] {
+  --background: 28 14% 6%;
+  --foreground: 36 32% 94%;
+  --card: 28 13% 10%;
+  --card-foreground: 36 32% 94%;
+  --popover: 28 13% 11%;
+  --popover-foreground: 36 32% 94%;
+  --primary: 28 73% 56%;
+  --primary-foreground: 28 30% 8%;
+  --secondary: 28 10% 16%;
+  --secondary-foreground: 36 26% 90%;
+  --muted: 28 10% 16%;
+  --muted-foreground: 30 12% 62%;
+  --accent: 28 73% 56%;
+  --accent-foreground: 28 30% 8%;
+  --border: 28 12% 20%;
+  --input: 28 12% 22%;
+  --ring: 28 73% 56%;
+  --sidebar-background: 28 14% 8%;
+  --sidebar-foreground: 36 26% 90%;
+  --sidebar-primary: 28 73% 56%;
+  --sidebar-primary-foreground: 28 30% 8%;
+  --sidebar-accent: 28 10% 15%;
+  --sidebar-accent-foreground: 36 32% 95%;
+  --sidebar-border: 28 12% 18%;
+  --sidebar-ring: 28 73% 56%;
+
+  --theme-bg: #100E0C;
+  --theme-card: #1A1714;
+  --theme-surface-soft: #231F1B;
+  --theme-surface-hover: #2C2621;
+  --theme-border: #332C25;
+  --theme-border-strong: #463C32;
+  --theme-ink: #F5F0E8;
+  --theme-ink-secondary: #D6CBBF;
+  --theme-ink-muted: #A6998A;
+  --theme-accent: #E08B3E;
+  --theme-accent-strong: #F2B072;
+  --theme-accent-soft: rgba(224, 139, 62, 0.15);
+  --theme-primary-bg: #E08B3E;
+  --theme-primary-fg: #14100C;
+  --theme-glow-1: rgba(224, 139, 62, 0.09);
+  --theme-glow-2: rgba(180, 110, 50, 0.05);
+}
+
+/* Body ambient radial glow follows the active theme */
+html:not([data-theme="alabaster"]) body {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% -10%, var(--theme-glow-1), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 85% 110%, var(--theme-glow-2), transparent 60%);
+}
+
+/* Theme-aware bridge for existing hardcoded Quiet Luxury utilities across pages */
+html:not([data-theme="alabaster"]) .luxury-card,
+html:not([data-theme="alabaster"]) .luxury-card-hover,
+html:not([data-theme="alabaster"]) .luxury-surface,
+html:not([data-theme="alabaster"]) .glass-card {
+  background-color: var(--theme-card);
+  border-color: var(--theme-border);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18), 0 8px 24px -8px rgba(0, 0, 0, 0.22);
+}
+
+html:not([data-theme="alabaster"]) .luxury-card-hover:hover {
+  border-color: var(--theme-accent);
+}
+
+html:not([data-theme="alabaster"]) .luxury-eyebrow {
+  background-color: var(--theme-surface-soft);
+  border-color: var(--theme-border);
+  color: var(--theme-accent-strong);
+}
+
+html:not([data-theme="alabaster"]) .luxury-input,
+html:not([data-theme="alabaster"]) .glass-input {
+  background-color: var(--theme-card);
+  border-color: var(--theme-border);
+  color: var(--theme-ink);
+}
+
+html:not([data-theme="alabaster"]) .luxury-btn-primary {
+  background-color: var(--theme-primary-bg);
+  color: var(--theme-primary-fg);
+  border-color: transparent;
+}
+
+html:not([data-theme="alabaster"]) .luxury-btn-ghost {
+  color: var(--theme-ink-secondary);
+}
+
+html:not([data-theme="alabaster"]) .luxury-btn-ghost:hover {
+  color: var(--theme-ink);
+  background-color: var(--theme-surface-hover);
+}
+
+html:not([data-theme="alabaster"]) .luxury-header-band {
+  background: linear-gradient(135deg, var(--theme-surface-soft) 0%, var(--theme-card) 100%);
+  color: var(--theme-ink);
+  border-color: var(--theme-border);
+}
+
+/* Backgrounds */
+html:not([data-theme="alabaster"]) .bg-\[\#F7F5F0\],
+html:not([data-theme="alabaster"]) .bg-\[\#F5F2EB\],
+html:not([data-theme="alabaster"]) .bg-\[\#FAF9F5\],
+html:not([data-theme="alabaster"]) .bg-\[\#FAF8F5\],
+html:not([data-theme="alabaster"]) .bg-\[\#FAF8F4\]\/70 {
+  background-color: var(--theme-bg) !important;
+}
+
+html:not([data-theme="alabaster"]) .bg-\[\#FDFCFA\],
+html:not([data-theme="alabaster"]) .bg-\[\#FDFCFA\]\/90,
+html:not([data-theme="alabaster"]) .bg-\[\#FDFCFA\]\/95,
+html:not([data-theme="alabaster"]) .bg-\[\#FDFDFB\],
+html:not([data-theme="alabaster"]) .bg-white,
+html:not([data-theme="alabaster"]) .bg-white\/90,
+html:not([data-theme="alabaster"]) .bg-white\/80,
+html:not([data-theme="alabaster"]) .bg-white\/70,
+html:not([data-theme="alabaster"]) .bg-white\/60,
+html:not([data-theme="alabaster"]) .bg-white\/40 {
+  background-color: var(--theme-card) !important;
+}
+
+html:not([data-theme="alabaster"]) .bg-\[\#F5EFE4\],
+html:not([data-theme="alabaster"]) .bg-\[\#F5EFE4\]\/80,
+html:not([data-theme="alabaster"]) .bg-\[\#F5F2EB\]\/60,
+html:not([data-theme="alabaster"]) .bg-\[\#F5F2EB\]\/80,
+html:not([data-theme="alabaster"]) .bg-\[\#F4EFE6\],
+html:not([data-theme="alabaster"]) .bg-\[\#EFECE4\],
+html:not([data-theme="alabaster"]) .bg-\[\#EFECE4\]\/60,
+html:not([data-theme="alabaster"]) .bg-\[\#E5DCCB\],
+html:not([data-theme="alabaster"]) .bg-\[\#E5DCCB\]\/20,
+html:not([data-theme="alabaster"]) .bg-\[\#E5DCCB\]\/40,
+html:not([data-theme="alabaster"]) .bg-\[\#E6DFD3\] {
+  background-color: var(--theme-surface-soft) !important;
+}
+
+html:not([data-theme="alabaster"]) .bg-\[\#C5A880\]\/10,
+html:not([data-theme="alabaster"]) .bg-\[\#C5A880\]\/15,
+html:not([data-theme="alabaster"]) .bg-\[\#B08D57\]\/15,
+html:not([data-theme="alabaster"]) .bg-\[\#B08D57\]\/20,
+html:not([data-theme="alabaster"]) .bg-\[\#B08D57\]\/25,
+html:not([data-theme="alabaster"]) .bg-\[\#C9A66B\]\/10 {
+  background-color: var(--theme-accent-soft) !important;
+}
+
+html.dark .bg-red-50\/40,
+html.dark .hover\:bg-\[\#FDF0F0\]:hover {
+  background-color: rgba(239, 68, 68, 0.14) !important;
+}
+
+html.dark .border-red-200\/50 {
+  border-color: rgba(239, 68, 68, 0.3) !important;
+}
+
+/* Light-mode gradient stop overrides for dark & emerald themes */
+html:not([data-theme="alabaster"]) .from-\[\#FDFCFA\],
+html:not([data-theme="alabaster"]) .from-\[\#FAF8F5\],
+html:not([data-theme="alabaster"]) .from-\[\#FAF9F5\],
+html:not([data-theme="alabaster"]) .from-\[\#F7F5F0\],
+html:not([data-theme="alabaster"]) .from-white\/35 {
+  --tw-gradient-from: var(--theme-card) var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: transparent var(--tw-gradient-to-position) !important;
+}
+
+html:not([data-theme="alabaster"]) .via-\[\#FDFDFB\],
+html:not([data-theme="alabaster"]) .via-\[\#F7F5F0\]\/95,
+html:not([data-theme="alabaster"]) .via-\[\#E6DFD3\],
+html:not([data-theme="alabaster"]) .via-\[\#E3DAC9\],
+html:not([data-theme="alabaster"]) .via-white\/60 {
+  --tw-gradient-via: var(--theme-surface-soft) var(--tw-gradient-via-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-via), var(--tw-gradient-to) !important;
+}
+
+html:not([data-theme="alabaster"]) .to-\[\#F5EFE4\]\/70,
+html:not([data-theme="alabaster"]) .to-\[\#F3EEE3\],
+html:not([data-theme="alabaster"]) .to-\[\#E6DFD3\] {
+  --tw-gradient-to: var(--theme-surface-soft) var(--tw-gradient-to-position) !important;
+}
+
+html:not([data-theme="alabaster"]) .hover\:bg-\[\#EFECE4\]:hover,
+html:not([data-theme="alabaster"]) .hover\:bg-\[\#F7F5F0\]:hover,
+html:not([data-theme="alabaster"]) .hover\:bg-\[\#F4EFE6\]:hover {
+  background-color: var(--theme-surface-hover) !important;
+}
+
+html:not([data-theme="alabaster"]) .bg-\[\#B08D57\],
+html:not([data-theme="alabaster"]) .bg-\[\#C5A880\] {
+  background-color: var(--theme-accent) !important;
+}
+
+html:not([data-theme="alabaster"]) .bg-\[\#181512\] {
+  background-color: var(--theme-primary-bg) !important;
+}
+
+/* Borders */
+html:not([data-theme="alabaster"]) .border-\[\#E6DFD3\],
+html:not([data-theme="alabaster"]) .border-\[\#E6DFD3\]\/60,
+html:not([data-theme="alabaster"]) .border-\[\#E6DFD3\]\/70,
+html:not([data-theme="alabaster"]) .border-\[\#E6DFD3\]\/80,
+html:not([data-theme="alabaster"]) .border-\[\#E6DFD3\]\/90,
+html:not([data-theme="alabaster"]) .border-\[\#E5DCCB\],
+html:not([data-theme="alabaster"]) .border-\[\#E5DCCB\]\/30,
+html:not([data-theme="alabaster"]) .border-\[\#E5DCCB\]\/40,
+html:not([data-theme="alabaster"]) .border-\[\#E5DCCB\]\/50,
+html:not([data-theme="alabaster"]) .border-\[\#E5DCCB\]\/60,
+html:not([data-theme="alabaster"]) .border-\[\#EFECE4\],
+html:not([data-theme="alabaster"]) .border-\[\#DFC9A6\],
+html:not([data-theme="alabaster"]) .border-\[\#DFC9A6\]\/60,
+html:not([data-theme="alabaster"]) .border-\[\#DFC9A6\]\/70,
+html:not([data-theme="alabaster"]) .border-\[\#E3DAC9\] {
+  border-color: var(--theme-border) !important;
+}
+
+html:not([data-theme="alabaster"]) .border-\[\#B08D57\],
+html:not([data-theme="alabaster"]) .border-\[\#B08D57\]\/25,
+html:not([data-theme="alabaster"]) .border-\[\#B08D57\]\/30,
+html:not([data-theme="alabaster"]) .border-\[\#B08D57\]\/40,
+html:not([data-theme="alabaster"]) .border-\[\#B08D57\]\/50,
+html:not([data-theme="alabaster"]) .border-\[\#C5A880\],
+html:not([data-theme="alabaster"]) .border-\[\#C5A880\]\/30,
+html:not([data-theme="alabaster"]) .border-\[\#C5A880\]\/50,
+html:not([data-theme="alabaster"]) .hover\:border-\[\#C5A880\]:hover,
+html:not([data-theme="alabaster"]) .hover\:border-\[\#B08D57\]:hover {
+  border-color: var(--theme-accent) !important;
+}
+
+/* Text / Inks */
+html:not([data-theme="alabaster"]) .text-\[\#181512\],
+html:not([data-theme="alabaster"]) .text-\[\#2C241B\],
+html:not([data-theme="alabaster"]) .hover\:text-\[\#181512\]:hover,
+html:not([data-theme="alabaster"]) .hover\:text-\[\#2C241B\]:hover {
+  color: var(--theme-ink) !important;
+}
+
+html:not([data-theme="alabaster"]) .text-\[\#575049\],
+html:not([data-theme="alabaster"]) .text-\[\#5C5040\],
+html:not([data-theme="alabaster"]) .text-\[\#5C5449\] {
+  color: var(--theme-ink-secondary) !important;
+}
+
+html:not([data-theme="alabaster"]) .text-\[\#8E857B\],
+html:not([data-theme="alabaster"]) .text-\[\#7A6E5D\],
+html:not([data-theme="alabaster"]) .text-\[\#787065\],
+html:not([data-theme="alabaster"]) .text-\[\#8A8175\],
+html:not([data-theme="alabaster"]) .text-\[\#9A9185\],
+html:not([data-theme="alabaster"]) .text-\[\#A59582\] {
+  color: var(--theme-ink-muted) !important;
+}
+
+html:not([data-theme="alabaster"]) .text-\[\#8A6A3A\],
+html:not([data-theme="alabaster"]) .text-\[\#8C7654\],
+html:not([data-theme="alabaster"]) .text-\[\#B08D57\],
+html:not([data-theme="alabaster"]) .text-\[\#C5A880\],
+html:not([data-theme="alabaster"]) .text-\[\#DFC9A6\] {
+  color: var(--theme-accent-strong) !important;
+}
+
+html.dark .text-\[\#F9F7F3\] {
+  color: var(--theme-ink) !important;
+}
+
+html:not([data-theme="alabaster"]) .bg-\[\#181512\].text-\[\#DFC9A6\],
+html:not([data-theme="alabaster"]) .bg-\[\#181512\].text-\[\#F9F7F3\] {
+  color: var(--theme-primary-fg) !important;
 }

@@ -4,9 +4,11 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "@/lib/auth";
+import { ThemeProvider } from "@/lib/theme";
 import Index from "./pages/Index";
 import Auth from "./pages/Auth";
 import CodeLibrary from "./pages/CodeLibrary";
+import Overview from "./pages/Overview";
 import CsvVisualizer from "./pages/CsvVisualizer";
 import UserManagement from "./pages/UserManagement";
 import Maps from "./pages/Maps";
@@ -46,17 +48,25 @@ const queryClient = new QueryClient({
 });
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <AuthProvider>
+  <ThemeProvider>
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <AuthProvider>
           <Routes>
             <Route path="/auth" element={<Auth />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
             <Route path="/" element={
+              <ProtectedRoute>
+                <Layout>
+                  <Overview />
+                </Layout>
+              </ProtectedRoute>
+            } />
+            <Route path="/library" element={
               <ProtectedRoute>
                 <Layout>
                   <CodeLibrary />
@@ -177,6 +187,7 @@ const App = () => (
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
+  </ThemeProvider>
 );
 
 export default App;

@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils';
 import { useAuth } from '@/lib/auth';
 import {
   Code2,
+  LayoutDashboard,
   Users,
   BookOpen,
   ChevronRight,
@@ -28,6 +29,7 @@ import { useUserRole } from '@/hooks/useUserRole';
 import { useHiveAccess } from '@/hooks/useHiveAccess';
 import { QuickLinks } from './QuickLinks';
 import { NyraFloatingButton } from './NyraFloatingButton';
+import { ThemeSwitcher } from './ThemeSwitcher';
 import { SiChinaeasternairlines, SiJira } from 'react-icons/si';
 import { MdOutlineInsights } from 'react-icons/md';
 import { TbLogs } from 'react-icons/tb';
@@ -73,7 +75,8 @@ interface NavGroup {
 const SIDEBAR_STORAGE_KEY = 'wasp_sidebar_collapsed';
 
 const ROUTE_TITLES: Record<string, { section: string; label: string; description: string }> = {
-  '/': { section: 'Ecosystem', label: 'Library', description: 'Code Asset Repository' },
+  '/': { section: 'Workspace', label: 'Overview', description: 'Team Pulse & Absences' },
+  '/library': { section: 'Ecosystem', label: 'Library', description: 'Code Asset Repository' },
   '/wiki': { section: 'Ecosystem', label: 'Wiki', description: 'Documentation & Guides' },
   '/scripts': { section: 'Ecosystem', label: 'Scripts', description: 'Automated Utilities' },
   '/maps': { section: 'Ecosystem', label: 'Maps', description: 'Reference Maps Library' },
@@ -151,7 +154,8 @@ export function Layout({ children }: LayoutProps) {
         id: 'ecosystem',
         label: 'Ecosystem',
         items: [
-          { to: '/', icon: Code2, label: 'Library', description: 'Code Asset Repository' },
+          { to: '/', icon: LayoutDashboard, label: 'Overview', description: 'Team Pulse & Absences' },
+          { to: '/library', icon: Code2, label: 'Library', description: 'Code Asset Repository' },
           { to: '/wiki', icon: BookOpen, label: 'Wiki', description: 'Documentation & Guides' },
           { to: '/scripts', icon: Terminal, label: 'Scripts', description: 'Automated Utilities' },
           { to: '/maps', icon: SiJira, label: 'Maps', description: 'Reference Maps Library' },
@@ -238,27 +242,27 @@ export function Layout({ children }: LayoutProps) {
           'group relative flex items-center rounded-xl text-[13px] transition-all duration-150 select-none',
           collapsed ? 'h-10 w-10 mx-auto justify-center px-0' : 'h-9 px-3 gap-2.5 w-full',
           isActive
-            ? 'bg-[#F4EFE6] text-[#181512] font-semibold border border-[#E6DFD3] shadow-xs'
-            : 'text-[#5C5449] font-medium border border-transparent hover:bg-[#F7F5F0] hover:text-[#181512]',
+            ? 'bg-secondary text-foreground font-semibold border border-border shadow-xs'
+            : 'text-muted-foreground font-medium border border-transparent hover:bg-secondary/60 hover:text-foreground',
         )}
       >
         {isActive && !collapsed && (
           <span
             aria-hidden="true"
-            className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r-full bg-[#B08D57]"
+            className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r-full bg-accent"
           />
         )}
         <Icon
           className={cn(
             'h-4 w-4 shrink-0 transition-colors',
-            isActive ? 'text-[#8A6A3A]' : 'text-[#787065] group-hover:text-[#181512]',
+            isActive ? 'text-accent' : 'text-muted-foreground group-hover:text-foreground',
           )}
         />
         {!collapsed && (
           <>
             <span className="truncate flex-1">{item.label}</span>
             {item.badge && (
-              <span className="text-[10px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-[#181512] text-[#DFC9A6]">
+              <span className="text-[10px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-primary text-primary-foreground">
                 {item.badge}
               </span>
             )}
@@ -277,10 +281,10 @@ export function Layout({ children }: LayoutProps) {
         <TooltipContent
           side="right"
           sideOffset={10}
-          className="bg-[#181512] text-[#F9F7F3] border-[#332E27] shadow-luxury-md px-3 py-1.5"
+          className="bg-popover text-popover-foreground border-border shadow-luxury-md px-3 py-1.5"
         >
           <p className="text-xs font-semibold leading-tight">{item.label}</p>
-          <p className="text-[11px] text-[#DFC9A6]/80 leading-tight mt-0.5">{item.description}</p>
+          <p className="text-[11px] text-muted-foreground leading-tight mt-0.5">{item.description}</p>
         </TooltipContent>
       </Tooltip>
     );
@@ -316,7 +320,7 @@ export function Layout({ children }: LayoutProps) {
           )}
           aria-label="Open account menu"
         >
-          <div className="h-8 w-8 rounded-lg bg-[#181512] text-[#DFC9A6] flex items-center justify-center text-xs font-semibold tracking-wide shrink-0 shadow-xs">
+          <div className="h-8 w-8 rounded-lg bg-primary text-primary-foreground flex items-center justify-center text-xs font-semibold tracking-wide shrink-0 shadow-xs">
             {initials}
           </div>
           {!collapsed && (
@@ -372,18 +376,18 @@ export function Layout({ children }: LayoutProps) {
   );
 
   return (
-    <div className="flex h-screen h-[100dvh] w-full overflow-hidden bg-[#F7F5F0] text-[#181512]">
+    <div className="flex h-screen h-[100dvh] w-full overflow-hidden bg-background text-foreground">
       {/* Desktop Left Sidebar */}
       <aside
         className={cn(
-          'hidden lg:flex flex-col shrink-0 h-full overflow-hidden bg-[#FDFCFA] border-r border-[#E6DFD3] transition-[width] duration-200 ease-out z-30',
+          'hidden lg:flex flex-col shrink-0 h-full overflow-hidden bg-[hsl(var(--sidebar-background))] border-r border-[hsl(var(--sidebar-border))] transition-[width] duration-200 ease-out z-30',
           effectiveCollapsed ? 'w-[68px]' : 'w-64',
         )}
       >
         {/* Brand Header */}
         <div
           className={cn(
-            'h-14 shrink-0 border-b border-[#EFECE4] flex items-center',
+            'h-14 shrink-0 border-b border-[hsl(var(--sidebar-border))] flex items-center',
             effectiveCollapsed ? 'justify-center px-2' : 'justify-between px-4',
           )}
         >
@@ -393,17 +397,17 @@ export function Layout({ children }: LayoutProps) {
             className="flex items-center gap-2.5 min-w-0 focus-visible:outline-none"
             title="WASP Workspace"
           >
-            <div className="h-8 w-8 rounded-lg bg-[#181512] border border-[#332E27] flex items-center justify-center shadow-xs shrink-0">
-              <span className="font-cinzel text-xs font-bold tracking-wider text-[#DFC9A6]">
+            <div className="h-8 w-8 rounded-lg bg-primary border border-border flex items-center justify-center shadow-xs shrink-0">
+              <span className="font-cinzel text-xs font-bold tracking-wider text-primary-foreground">
                 W
               </span>
             </div>
             {!effectiveCollapsed && (
               <div className="text-left min-w-0">
-                <p className="font-cinzel text-sm font-bold tracking-[0.16em] text-[#181512] leading-none">
+                <p className="font-cinzel text-sm font-bold tracking-[0.16em] text-foreground leading-none">
                   WASP
                 </p>
-                <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#8A6A3A] mt-1 leading-none">
+                <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-accent mt-1 leading-none">
                   SUITE
                 </p>
               </div>
@@ -424,7 +428,7 @@ export function Layout({ children }: LayoutProps) {
                   <PanelLeftClose className="h-4 w-4" />
                 </Button>
               </TooltipTrigger>
-              <TooltipContent side="right" className="bg-[#181512] text-[#F9F7F3] border-[#332E27]">
+              <TooltipContent side="right" className="bg-popover text-popover-foreground border-border">
                 Collapse sidebar
               </TooltipContent>
             </Tooltip>
@@ -450,7 +454,7 @@ export function Layout({ children }: LayoutProps) {
                   <PanelLeftOpen className="h-4 w-4" />
                 </Button>
               </TooltipTrigger>
-              <TooltipContent side="right" className="bg-[#181512] text-[#F9F7F3] border-[#332E27]">
+              <TooltipContent side="right" className="bg-popover text-popover-foreground border-border">
                 Expand sidebar
               </TooltipContent>
             </Tooltip>
@@ -458,7 +462,7 @@ export function Layout({ children }: LayoutProps) {
         )}
 
         {/* Account Footer */}
-        <div className="shrink-0 p-2.5 border-t border-[#EFECE4] bg-[#FAF8F4]/70">
+        <div className="shrink-0 p-2.5 border-t border-[hsl(var(--sidebar-border))] bg-secondary/40">
           {renderAccountMenu(effectiveCollapsed)}
         </div>
       </aside>
@@ -468,7 +472,7 @@ export function Layout({ children }: LayoutProps) {
         {/* Locked Top Utility Bar (shown on all pages; mobile-only on /lumen so Lumen keeps full desktop height) */}
         <header
           className={cn(
-            'z-20 h-14 shrink-0 border-b border-[#E6DFD3] bg-[#FDFCFA]/90 backdrop-blur-xl px-4 sm:px-6 flex items-center justify-between gap-4',
+            'z-20 h-14 shrink-0 border-b border-border bg-card/90 backdrop-blur-xl px-4 sm:px-6 flex items-center justify-between gap-4',
             isAiAgent && 'lg:hidden h-12',
           )}
         >
@@ -488,20 +492,20 @@ export function Layout({ children }: LayoutProps) {
               </SheetTrigger>
               <SheetContent
                 side="left"
-                className="w-72 p-0 bg-[#FDFCFA] border-r border-[#E6DFD3] flex flex-col"
+                className="w-72 p-0 bg-[hsl(var(--sidebar-background))] border-r border-[hsl(var(--sidebar-border))] flex flex-col"
               >
-                <SheetHeader className="h-14 px-4 border-b border-[#EFECE4] flex flex-row items-center gap-2.5 space-y-0">
-                  <div className="h-8 w-8 rounded-lg bg-[#181512] flex items-center justify-center shrink-0">
-                    <span className="font-cinzel text-xs font-bold tracking-wider text-[#DFC9A6]">
+                <SheetHeader className="h-14 px-4 border-b border-[hsl(var(--sidebar-border))] flex flex-row items-center gap-2.5 space-y-0">
+                  <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center shrink-0">
+                    <span className="font-cinzel text-xs font-bold tracking-wider text-primary-foreground">
                       W
                     </span>
                   </div>
-                  <SheetTitle className="font-cinzel text-sm font-bold tracking-[0.16em] text-[#181512]">
+                  <SheetTitle className="font-cinzel text-sm font-bold tracking-[0.16em] text-foreground">
                     WASP SUITE
                   </SheetTitle>
                 </SheetHeader>
                 {renderNavGroups(false, () => setMobileMenuOpen(false))}
-                <div className="p-3 border-t border-[#EFECE4] bg-[#FAF8F4]/70">
+                <div className="p-3 border-t border-[hsl(var(--sidebar-border))] bg-secondary/40">
                   {renderAccountMenu(false)}
                 </div>
               </SheetContent>
@@ -509,38 +513,27 @@ export function Layout({ children }: LayoutProps) {
 
             {/* Breadcrumb */}
             <div className="flex items-center gap-2 text-sm min-w-0">
-              <span className="hidden sm:inline text-[#8A8175] font-medium">
+              <span className="hidden sm:inline text-muted-foreground font-medium">
                 {currentMeta.section}
               </span>
-              <ChevronRight className="hidden sm:inline h-3.5 w-3.5 text-[#B8B0A4] shrink-0" />
-              <span className="font-semibold text-[#181512] truncate">
+              <ChevronRight className="hidden sm:inline h-3.5 w-3.5 text-muted-foreground/60 shrink-0" />
+              <span className="font-semibold text-foreground truncate">
                 {currentMeta.label}
               </span>
-              <span className="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] text-[#787065] bg-[#F4EFE6] border border-[#E6DFD3]/70 truncate">
+              <span className="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] text-muted-foreground bg-secondary border border-border truncate">
                 {currentMeta.description}
               </span>
             </div>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            {!isAiAgent && (
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={() => navigate('/lumen')}
-                className="h-8 rounded-full border-[#E6DFD3] bg-[#FAF8F4] hover:bg-[#F4EFE6] text-[#181512] text-xs font-medium gap-1.5 px-3"
-              >
-                <SiChinaeasternairlines className="h-3.5 w-3.5 text-[#8A6A3A]" />
-                <span className="hidden sm:inline">Lumen AI</span>
-              </Button>
-            )}
+            <ThemeSwitcher />
             <Button
               type="button"
               variant="ghost"
               size="icon"
               onClick={() => navigate('/account')}
-              className="lg:hidden h-8 w-8 rounded-lg bg-[#181512] text-[#DFC9A6] hover:bg-[#2B2621] text-xs font-semibold"
+              className="lg:hidden h-8 w-8 rounded-lg bg-primary text-primary-foreground hover:opacity-90 text-xs font-semibold"
               aria-label="Account Settings"
             >
               {initials}

@@ -16,6 +16,7 @@ import { SiChinaeasternairlines } from "react-icons/si";
 import { useUserRole } from '@/hooks/useUserRole';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
+import { useTheme, getChartPalette } from '@/lib/theme';
 import { GiAvoidance } from "react-icons/gi";
 
 import {
@@ -141,6 +142,8 @@ const isMemberActiveOnDate = (
 const DailyStatus = () => {
     const [searchParams] = useSearchParams();
     const { user } = useAuth();
+    const { theme } = useTheme();
+    const chartColors = useMemo(() => getChartPalette(theme), [theme]);
     const { isSuperUser, role, isOwner, isManager } = useUserRole();
     const exportRef = useRef<HTMLDivElement>(null);
     const queryClient = useQueryClient();
@@ -443,9 +446,9 @@ const DailyStatus = () => {
     }, [filteredTaskStatuses]);
 
     const distributionData = useMemo(() => [
-        { name: 'NEW DEV', value: dayStats.new_dev, color: '#C5A880' }, // Premium Gold
-        { name: 'UPDATES', value: dayStats.updates, color: '#8C7654' }  // Burnished Bronze
-    ].filter(d => d.value > 0), [dayStats]);
+        { name: 'NEW DEV', value: dayStats.new_dev, color: chartColors.newDev },
+        { name: 'UPDATES', value: dayStats.updates, color: chartColors.updates }
+    ].filter(d => d.value > 0), [dayStats, chartColors]);
 
     const memberContributionData = useMemo(() => {
         return filteredTaskStatuses
@@ -466,16 +469,7 @@ const DailyStatus = () => {
             .sort((a, b) => b.value - a.value);
     }, [filteredTaskStatuses]);
 
-    const CHART_COLORS = [
-        '#B08D57', // Burnished Brass
-        '#181512', // Espresso Obsidian
-        '#1F7A5A', // Deep Emerald
-        '#2D5D8A', // Slate Sapphire
-        '#8A6A3A', // Deep Bronze
-        '#A46836', // Terracotta Brass
-        '#575049', // Warm Slate
-        '#DFC9A6', // Champagne
-    ];
+    const CHART_COLORS = chartColors.series;
 
     const trendChartData = useMemo(() => {
         const dataArr = [];
@@ -1022,16 +1016,16 @@ const DailyStatus = () => {
                                 <CardHeader className="px-6 sm:px-8 pt-6 pb-3 border-b border-[#E6DFD3]">
                                     <CardTitle className="text-xl font-semibold text-[#181512]">Team Velocity</CardTitle>
                                     <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2">
-                                        <span className="flex items-center gap-2 text-xs font-semibold text-[#8A6A3A] uppercase tracking-wider">
-                                            <div className="w-2.5 h-2.5 rounded-full bg-[#B08D57]" />
+                                        <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider" style={{ color: chartColors.newDev }}>
+                                            <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: chartColors.newDev }} />
                                             {dayStats.new_dev} New Dev
                                         </span>
-                                        <span className="flex items-center gap-2 text-xs font-semibold text-[#575049] uppercase tracking-wider">
-                                            <div className="w-2.5 h-2.5 rounded-full bg-[#8A6A3A]" />
+                                        <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider" style={{ color: chartColors.updates }}>
+                                            <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: chartColors.updates }} />
                                             {dayStats.updates} Updates
                                         </span>
-                                        <span className="flex items-center gap-2 text-xs font-semibold text-[#181512] uppercase tracking-wider">
-                                            <div className="w-2.5 h-2.5 rounded-full bg-[#181512]" />
+                                        <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider" style={{ color: chartColors.total }}>
+                                            <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: chartColors.total }} />
                                             {dayStats.total} Total Cases
                                         </span>
                                     </div>
@@ -1054,14 +1048,14 @@ const DailyStatus = () => {
                                                     outerRadius="100%"
                                                     barSize={28}
                                                     data={[
-                                                        { name: 'TOTAL', value: dayStats.total, fill: '#181512' },
-                                                        { name: 'UPDATES', value: dayStats.updates, fill: '#8A6A3A' },
-                                                        { name: 'NEW DEV', value: dayStats.new_dev, fill: '#B08D57' }
+                                                        { name: 'TOTAL', value: dayStats.total, fill: chartColors.total },
+                                                        { name: 'UPDATES', value: dayStats.updates, fill: chartColors.updates },
+                                                        { name: 'NEW DEV', value: dayStats.new_dev, fill: chartColors.newDev }
                                                     ]}
                                                 >
                                                     <RadialBar
-                                                        label={{ position: 'insideStart', fill: '#fff', fontWeight: 'bold' }}
-                                                        background={{ fill: '#F5F2EB' }}
+                                                        label={{ position: 'insideStart', fill: chartColors.radialLabel, fontWeight: 'bold' }}
+                                                        background={{ fill: chartColors.trackBg }}
                                                         dataKey="value"
                                                         cornerRadius={30}
                                                     />
@@ -1076,17 +1070,17 @@ const DailyStatus = () => {
                                                             fontWeight: '600',
                                                             textTransform: 'uppercase',
                                                             letterSpacing: '0.1em',
-                                                            color: '#181512'
+                                                            color: chartColors.tooltipText
                                                         }}
                                                     />
                                                     <Tooltip content={({ active, payload }) => {
                                                         if (active && payload && payload.length) {
                                                             const data = payload[0].payload;
                                                             return (
-                                                                <div className="rounded-xl bg-[#FDFCFA] border border-[#E6DFD3] px-4 py-3 shadow-luxury-md">
+                                                                <div className="rounded-xl px-4 py-3 shadow-luxury-md border" style={{ backgroundColor: chartColors.tooltipBg, borderColor: chartColors.tooltipBorder }}>
                                                                     <div className="flex items-center gap-2.5">
                                                                         <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: data.fill }} />
-                                                                        <span className="font-bold text-xs uppercase tracking-widest text-[#575049]">{data.name}:</span>
+                                                                        <span className="font-bold text-xs uppercase tracking-widest" style={{ color: chartColors.tooltipMuted }}>{data.name}:</span>
                                                                         <span className="font-mono font-semibold text-base" style={{ color: data.fill }}>{data.value}</span>
                                                                     </div>
                                                                 </div>
@@ -1139,33 +1133,33 @@ const DailyStatus = () => {
                                                 <AreaChart data={trendChartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                                                     <defs>
                                                         <linearGradient id="colorTotal" x1="0" y1="0" x2="0" y2="1">
-                                                            <stop offset="5%" stopColor="#181512" stopOpacity={0.12} />
-                                                            <stop offset="95%" stopColor="#181512" stopOpacity={0} />
+                                                            <stop offset="5%" stopColor={chartColors.total} stopOpacity={0.18} />
+                                                            <stop offset="95%" stopColor={chartColors.total} stopOpacity={0} />
                                                         </linearGradient>
                                                         <linearGradient id="colorNewDev" x1="0" y1="0" x2="0" y2="1">
-                                                            <stop offset="5%" stopColor="#B08D57" stopOpacity={0.22} />
-                                                            <stop offset="95%" stopColor="#B08D57" stopOpacity={0} />
+                                                            <stop offset="5%" stopColor={chartColors.newDev} stopOpacity={0.28} />
+                                                            <stop offset="95%" stopColor={chartColors.newDev} stopOpacity={0} />
                                                         </linearGradient>
                                                         <linearGradient id="colorUpdates" x1="0" y1="0" x2="0" y2="1">
-                                                            <stop offset="5%" stopColor="#8A6A3A" stopOpacity={0.18} />
-                                                            <stop offset="95%" stopColor="#8A6A3A" stopOpacity={0} />
+                                                            <stop offset="5%" stopColor={chartColors.updates} stopOpacity={0.22} />
+                                                            <stop offset="95%" stopColor={chartColors.updates} stopOpacity={0} />
                                                         </linearGradient>
                                                     </defs>
-                                                    <CartesianGrid strokeDasharray="3 3" stroke="#E6DFD3" vertical={true} />
+                                                    <CartesianGrid strokeDasharray="3 3" stroke={chartColors.grid} vertical={true} />
                                                     <XAxis
                                                         dataKey="displayDate"
-                                                        tick={{ fontSize: 11, fontWeight: 600, fill: '#8A6A3A' }}
+                                                        tick={{ fontSize: 11, fontWeight: 600, fill: chartColors.axis }}
                                                         tickLine={false}
                                                         axisLine={false}
                                                     />
-                                                    <YAxis tick={{ fontSize: 10, fill: '#8E857B' }} tickLine={false} axisLine={false} />
+                                                    <YAxis tick={{ fontSize: 10, fill: chartColors.axisMuted }} tickLine={false} axisLine={false} />
                                                     <Tooltip content={({ active, payload }) => {
                                                         if (active && payload && payload.length) {
                                                             const data = payload[0].payload;
                                                             return (
-                                                                <div className="rounded-xl bg-[#FDFCFA] border border-[#E6DFD3] p-3.5 shadow-luxury-md">
-                                                                    <div className="flex items-center justify-between mb-2 border-b border-[#E6DFD3] pb-1.5">
-                                                                        <p className="font-semibold text-xs text-[#181512]">{format(parseISO(data.date), 'PPPP')}</p>
+                                                                <div className="rounded-xl p-3.5 shadow-luxury-md border" style={{ backgroundColor: chartColors.tooltipBg, borderColor: chartColors.tooltipBorder }}>
+                                                                    <div className="flex items-center justify-between mb-2 border-b pb-1.5" style={{ borderColor: chartColors.tooltipBorder }}>
+                                                                        <p className="font-semibold text-xs" style={{ color: chartColors.tooltipText }}>{format(parseISO(data.date), 'PPPP')}</p>
                                                                         {data.isWeekend && (
                                                                             <Badge variant="brass" className="ml-3 text-[9px] uppercase px-2 py-0.5">
                                                                                 WEEK OFF
@@ -1175,16 +1169,16 @@ const DailyStatus = () => {
                                                                     {!data.isWeekend && data.total > 0 && (
                                                                         <div className="space-y-1 text-xs">
                                                                             <div className="flex items-center justify-between gap-4">
-                                                                                <span className="font-semibold text-[#B08D57] uppercase">New Dev</span>
-                                                                                <span className="font-mono font-semibold text-[#181512]">{data.new_dev}</span>
+                                                                                <span className="font-semibold uppercase" style={{ color: chartColors.newDev }}>New Dev</span>
+                                                                                <span className="font-mono font-semibold" style={{ color: chartColors.tooltipText }}>{data.new_dev}</span>
                                                                             </div>
                                                                             <div className="flex items-center justify-between gap-4">
-                                                                                <span className="font-semibold text-[#8A6A3A] uppercase">Updates</span>
-                                                                                <span className="font-mono font-semibold text-[#181512]">{data.updates}</span>
+                                                                                <span className="font-semibold uppercase" style={{ color: chartColors.updates }}>Updates</span>
+                                                                                <span className="font-mono font-semibold" style={{ color: chartColors.tooltipText }}>{data.updates}</span>
                                                                             </div>
-                                                                            <div className="pt-1.5 mt-1.5 border-t border-[#E6DFD3] flex items-center justify-between gap-4">
-                                                                                <span className="font-bold text-[#181512] uppercase">Total</span>
-                                                                                <span className="font-mono font-bold text-[#181512]">{data.total}</span>
+                                                                            <div className="pt-1.5 mt-1.5 border-t flex items-center justify-between gap-4" style={{ borderColor: chartColors.tooltipBorder }}>
+                                                                                <span className="font-bold uppercase" style={{ color: chartColors.tooltipText }}>Total</span>
+                                                                                <span className="font-mono font-bold" style={{ color: chartColors.tooltipText }}>{data.total}</span>
                                                                             </div>
                                                                         </div>
                                                                     )}
@@ -1193,9 +1187,9 @@ const DailyStatus = () => {
                                                         }
                                                         return null;
                                                     }} />
-                                                    <Area name="TOTAL" type="monotone" dataKey="total" stroke="#181512" strokeWidth={2} dot={trendRange === 'week'} fillOpacity={1} fill="url(#colorTotal)" />
-                                                    <Area name="NEW DEV" type="monotone" dataKey="new_dev" stroke="#B08D57" strokeWidth={2} dot={trendRange === 'week'} fillOpacity={1} fill="url(#colorNewDev)" />
-                                                    <Area name="UPDATES" type="monotone" dataKey="updates" stroke="#8A6A3A" strokeWidth={2} dot={trendRange === 'week'} fillOpacity={1} fill="url(#colorUpdates)" />
+                                                    <Area name="TOTAL" type="monotone" dataKey="total" stroke={chartColors.total} strokeWidth={2} dot={trendRange === 'week'} fillOpacity={1} fill="url(#colorTotal)" />
+                                                    <Area name="NEW DEV" type="monotone" dataKey="new_dev" stroke={chartColors.newDev} strokeWidth={2} dot={trendRange === 'week'} fillOpacity={1} fill="url(#colorNewDev)" />
+                                                    <Area name="UPDATES" type="monotone" dataKey="updates" stroke={chartColors.updates} strokeWidth={2} dot={trendRange === 'week'} fillOpacity={1} fill="url(#colorUpdates)" />
                                                     <Legend
                                                         iconType="circle"
                                                         verticalAlign="top"
@@ -1206,7 +1200,7 @@ const DailyStatus = () => {
                                                             fontWeight: '600',
                                                             textTransform: 'uppercase',
                                                             letterSpacing: '0.06em',
-                                                            color: '#8A6A3A'
+                                                            color: chartColors.axis
                                                         }}
                                                     />
                                                 </AreaChart>
@@ -1227,12 +1221,12 @@ const DailyStatus = () => {
                                             <CardTitle className="text-xl font-semibold text-[#181512]">Individual Performance</CardTitle>
                                             <p className="text-xs text-[#8E857B] mt-0.5 mb-2">Cases delivered by team members as of {format(selectedDate, 'EEEE, MMMM do, yyyy')}</p>
                                             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1">
-                                                <span className="flex items-center gap-2 text-xs font-semibold text-[#8A6A3A] uppercase tracking-wider">
-                                                    <div className="w-2.5 h-2.5 rounded-full bg-[#8A6A3A]" />
+                                                <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider" style={{ color: chartColors.updates }}>
+                                                    <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: chartColors.updates }} />
                                                     {individualData.reduce((acc, curr) => acc + curr.updates, 0)} Updates
                                                 </span>
-                                                <span className="flex items-center gap-2 text-xs font-semibold text-[#B08D57] uppercase tracking-wider">
-                                                    <div className="w-2.5 h-2.5 rounded-full bg-[#B08D57]" />
+                                                <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider" style={{ color: chartColors.newDev }}>
+                                                    <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: chartColors.newDev }} />
                                                     {individualData.reduce((acc, curr) => acc + curr.new_dev, 0)} New Dev
                                                 </span>
                                             </div>
@@ -1246,35 +1240,35 @@ const DailyStatus = () => {
                                                 <div className="w-full h-80">
                                                     <ResponsiveContainer width="100%" height="100%">
                                                         <BarChart data={individualData} margin={{ top: 20, right: 20, left: -20, bottom: 20 }}>
-                                                            <CartesianGrid strokeDasharray="3 3" stroke="#E6DFD3" vertical={true} />
+                                                            <CartesianGrid strokeDasharray="3 3" stroke={chartColors.grid} vertical={true} />
                                                             <XAxis
                                                                 dataKey="name"
-                                                                tick={{ fontSize: 11, fontWeight: 600, fill: '#8A6A3A' }}
+                                                                tick={{ fontSize: 11, fontWeight: 600, fill: chartColors.axis }}
                                                                 tickLine={false}
-                                                                axisLine={true}
+                                                                axisLine={{ stroke: chartColors.grid }}
                                                             />
-                                                            <YAxis tick={{ fontSize: 10, fill: '#8E857B' }} tickLine={true} axisLine={true} />
+                                                            <YAxis tick={{ fontSize: 10, fill: chartColors.axisMuted }} tickLine={{ stroke: chartColors.grid }} axisLine={{ stroke: chartColors.grid }} />
                                                             <Tooltip content={({ active, payload }) => {
                                                                 if (active && payload && payload.length) {
                                                                     const data = payload[0].payload;
                                                                     return (
-                                                                        <div className="rounded-xl bg-[#FDFCFA] border border-[#E6DFD3] p-3.5 shadow-luxury-md">
-                                                                            <p className="font-semibold text-xs text-[#181512] mb-2">{data.fullName}</p>
+                                                                        <div className="rounded-xl p-3.5 shadow-luxury-md border" style={{ backgroundColor: chartColors.tooltipBg, borderColor: chartColors.tooltipBorder }}>
+                                                                            <p className="font-semibold text-xs mb-2" style={{ color: chartColors.tooltipText }}>{data.fullName}</p>
                                                                             <div className="space-y-1 text-xs">
                                                                                 {data.new_dev > 0 && (
                                                                                     <div className="flex items-center justify-between gap-4">
-                                                                                        <span className="font-semibold text-[#B08D57] uppercase">New Dev</span>
-                                                                                        <span className="font-mono font-semibold text-[#181512]">{data.new_dev}</span>
+                                                                                        <span className="font-semibold uppercase" style={{ color: chartColors.newDev }}>New Dev</span>
+                                                                                        <span className="font-mono font-semibold" style={{ color: chartColors.tooltipText }}>{data.new_dev}</span>
                                                                                     </div>)}
                                                                                 {data.updates > 0 && (
                                                                                     <div className="flex items-center justify-between gap-4">
-                                                                                        <span className="font-semibold text-[#8A6A3A] uppercase">Updates</span>
-                                                                                        <span className="font-mono font-semibold text-[#181512]">{data.updates}</span>
+                                                                                        <span className="font-semibold uppercase" style={{ color: chartColors.updates }}>Updates</span>
+                                                                                        <span className="font-mono font-semibold" style={{ color: chartColors.tooltipText }}>{data.updates}</span>
                                                                                     </div>
                                                                                 )}
-                                                                                <div className="pt-1.5 mt-1.5 border-t border-[#E6DFD3] flex items-center justify-between gap-4">
-                                                                                    <span className="font-bold text-[#181512] uppercase">Total Cases</span>
-                                                                                    <span className="font-mono font-bold text-[#181512]">{data.total}</span>
+                                                                                <div className="pt-1.5 mt-1.5 border-t flex items-center justify-between gap-4" style={{ borderColor: chartColors.tooltipBorder }}>
+                                                                                    <span className="font-bold uppercase" style={{ color: chartColors.tooltipText }}>Total Cases</span>
+                                                                                    <span className="font-mono font-bold" style={{ color: chartColors.tooltipText }}>{data.total}</span>
                                                                                 </div>
                                                                             </div>
                                                                         </div>
@@ -1296,8 +1290,8 @@ const DailyStatus = () => {
                                                                 };
                                                                 return (
                                                                     <>
-                                                                        <Bar name="NEW DEV" dataKey="new_dev" stackId="a" fill="#B08D57" shape={renderRoundedBar} maxBarSize={44} />
-                                                                        <Bar name="UPDATES" dataKey="updates" stackId="a" fill="#8A6A3A" shape={renderRoundedBar} maxBarSize={44} />
+                                                                        <Bar name="NEW DEV" dataKey="new_dev" stackId="a" fill={chartColors.newDev} shape={renderRoundedBar} maxBarSize={44} />
+                                                                        <Bar name="UPDATES" dataKey="updates" stackId="a" fill={chartColors.updates} shape={renderRoundedBar} maxBarSize={44} />
                                                                     </>
                                                                 );
                                                             })()}
@@ -1339,11 +1333,11 @@ const DailyStatus = () => {
                                                                         if (active && payload && payload.length) {
                                                                             const data = payload[0].payload;
                                                                             return (
-                                                                                <div className="rounded-xl bg-[#FDFCFA] border border-[#E6DFD3] px-3.5 py-2.5 shadow-luxury-md">
+                                                                                <div className="rounded-xl px-3.5 py-2.5 shadow-luxury-md border" style={{ backgroundColor: chartColors.tooltipBg, borderColor: chartColors.tooltipBorder }}>
                                                                                     <div className="flex items-center gap-2.5 text-xs">
                                                                                         <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: data.color }} />
                                                                                         <span className="font-bold uppercase tracking-wider" style={{ color: data.color }}>{data.name}</span>
-                                                                                        <span className="font-mono font-semibold text-[#181512]">{data.value}</span>
+                                                                                        <span className="font-mono font-semibold" style={{ color: chartColors.tooltipText }}>{data.value}</span>
                                                                                     </div>
                                                                                 </div>
                                                                             );
@@ -1401,10 +1395,10 @@ const DailyStatus = () => {
                                                                             const data = payload[0].payload;
                                                                             const color = payload[0].color || payload[0].payload.fill;
                                                                             return (
-                                                                                <div className="rounded-xl bg-[#FDFCFA] border border-[#E6DFD3] px-3.5 py-2.5 shadow-luxury-md">
+                                                                                <div className="rounded-xl px-3.5 py-2.5 shadow-luxury-md border" style={{ backgroundColor: chartColors.tooltipBg, borderColor: chartColors.tooltipBorder }}>
                                                                                     <div className="flex items-center gap-2 text-xs">
                                                                                         <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: color }} />
-                                                                                        <span className="font-semibold text-[#181512]">{data.fullName}</span>
+                                                                                        <span className="font-semibold" style={{ color: chartColors.tooltipText }}>{data.fullName}</span>
                                                                                         <span className="font-mono font-semibold ml-1" style={{ color }}>{data.value}</span>
                                                                                     </div>
                                                                                 </div>

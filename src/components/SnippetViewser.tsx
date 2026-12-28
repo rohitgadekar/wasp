@@ -8,7 +8,8 @@ import { Button } from '@/components/ui/button';
 import { Copy, Loader2, AlertCircle, CircleUser, Plus, Diff, Code, Calendar } from 'lucide-react';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { useTitle } from '@/hooks/use-title';
-import { oneLight } from 'react-syntax-highlighter/dist/esm/styles/prism';
+import { oneLight, oneDark } from 'react-syntax-highlighter/dist/esm/styles/prism';
+import { useTheme } from '@/lib/theme';
 import { useToast } from '@/hooks/use-toast';
 import { format } from 'date-fns';
 import Loader from './Loader';
@@ -44,6 +45,8 @@ const SnippetViewer = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const { toast } = useToast();
+  const { activeTheme } = useTheme();
+  const isDarkTheme = activeTheme.mode === 'dark';
 
   const decodedId = decodeSafe(id);
   const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(decodedId);
@@ -245,7 +248,7 @@ const SnippetViewer = () => {
           <CardContent className="p-0">
             <SyntaxHighlighter
               language={snippet.language}
-              style={oneLight}
+              style={isDarkTheme ? oneDark : oneLight}
               showLineNumbers
               wrapLines={true}
               wrapLongLines={true}

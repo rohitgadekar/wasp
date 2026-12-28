@@ -21,7 +21,8 @@ import {
 import { Plus, Copy, Share2, Edit, Trash2, Search, Loader2, CircleUser, Diff, Code2, Library, Terminal, Sparkles, Wand2, X, Cpu, Tag, FilePlusIcon } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
-import { oneLight } from 'react-syntax-highlighter/dist/esm/styles/prism';
+import { oneLight, oneDark } from 'react-syntax-highlighter/dist/esm/styles/prism';
+import { useTheme } from '@/lib/theme';
 import { GiFire } from "react-icons/gi";
 
 import {
@@ -75,6 +76,8 @@ const SnippetFormDialogContent = ({
   onCancel: () => void;
   isLoading: boolean;
 }) => {
+  const { activeTheme } = useTheme();
+  const isDarkTheme = activeTheme.mode === 'dark';
   const [formData, setFormData] = useState({
     title: '',
     description: '',
@@ -226,7 +229,7 @@ const SnippetFormDialogContent = ({
               <div className="border-t border-[#E3DAC9]/0">
                 <SyntaxHighlighter
                   language={formData.language || 'text'}
-                  style={oneLight}
+                  style={isDarkTheme ? oneDark : oneLight}
                   showLineNumbers
                   wrapLines={true}
 
@@ -235,7 +238,7 @@ const SnippetFormDialogContent = ({
                     margin: 0,
                     padding: '0.75rem 1rem',
                     fontSize: '0.8125rem',
-                    background: '#FDFDFB',
+                    background: 'transparent',
                     maxHeight: '200px',
                     overflowY: 'auto',
                     overflowX: 'hidden',
@@ -305,6 +308,8 @@ const DebouncedSearchBar = ({ value, onChange, onClear }: { value: string, onCha
 };
 
 const CodeLibrary = () => {
+  const { activeTheme } = useTheme();
+  const isDarkTheme = activeTheme.mode === 'dark';
   const [searchQuery, setSearchQuery] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
@@ -652,7 +657,7 @@ const CodeLibrary = () => {
                   </div>
                 </Card>
 
-                <Card className="luxury-card-hover p-6 bg-gradient-to-br from-[#FDFCFA] to-[#F5EFE4]/70 sm:col-span-2 md:col-span-1">
+                <Card className="luxury-card-hover p-6 sm:col-span-2 md:col-span-1">
                   <div className="flex items-center gap-3 mb-4">
                     <div className="w-10 h-10 rounded-xl bg-[#F5EFE4] border border-[#DFC9A6]/70 flex items-center justify-center">
                       <GiFire className="w-5 h-5 text-[#8A6A3A]" />
@@ -775,10 +780,10 @@ const CodeLibrary = () => {
                     )}
                   </CardHeader>
                   <CardContent className="p-6 sm:p-8 pt-2">
-                    <div className="relative rounded-xl overflow-hidden bg-white border border-[#E6DFD3]">
+                    <div className="relative rounded-xl overflow-hidden bg-card border border-border">
                       <SyntaxHighlighter
                         language={snippet.language}
-                        style={oneLight}
+                        style={isDarkTheme ? oneDark : oneLight}
                         showLineNumbers
                         wrapLines={true}
                         wrapLongLines={true}
