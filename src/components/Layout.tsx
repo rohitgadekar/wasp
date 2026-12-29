@@ -242,16 +242,10 @@ export function Layout({ children }: LayoutProps) {
           'group relative flex items-center rounded-xl text-[13px] transition-all duration-150 select-none',
           collapsed ? 'h-10 w-10 mx-auto justify-center px-0' : 'h-9 px-3 gap-2.5 w-full',
           isActive
-            ? 'bg-secondary text-foreground font-semibold border border-border shadow-xs'
-            : 'text-muted-foreground font-medium border border-transparent hover:bg-secondary/60 hover:text-foreground',
+            ? 'bg-accent/15 text-foreground font-semibold'
+            : 'text-muted-foreground font-medium hover:bg-secondary/70 hover:text-foreground',
         )}
       >
-        {isActive && !collapsed && (
-          <span
-            aria-hidden="true"
-            className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r-full bg-accent"
-          />
-        )}
         <Icon
           className={cn(
             'h-4 w-4 shrink-0 transition-colors',
@@ -376,18 +370,18 @@ export function Layout({ children }: LayoutProps) {
   );
 
   return (
-    <div className="flex h-screen h-[100dvh] w-full overflow-hidden bg-background text-foreground">
+    <div className="flex h-screen h-[100dvh] w-full overflow-hidden bg-[hsl(var(--sidebar-background))] text-foreground">
       {/* Desktop Left Sidebar */}
       <aside
         className={cn(
-          'hidden lg:flex flex-col shrink-0 h-full overflow-hidden bg-[hsl(var(--sidebar-background))] border-r border-[hsl(var(--sidebar-border))] transition-[width] duration-200 ease-out z-30',
-          effectiveCollapsed ? 'w-[68px]' : 'w-64',
+          'hidden lg:flex flex-col shrink-0 h-full overflow-hidden bg-[hsl(var(--sidebar-background))] transition-[width] duration-200 ease-out z-30',
+          effectiveCollapsed ? 'w-[72px]' : 'w-64',
         )}
       >
         {/* Brand Header */}
         <div
           className={cn(
-            'h-14 shrink-0 border-b border-[hsl(var(--sidebar-border))] flex items-center',
+            'h-16 shrink-0 flex items-center',
             effectiveCollapsed ? 'justify-center px-2' : 'justify-between px-4',
           )}
         >
@@ -460,17 +454,18 @@ export function Layout({ children }: LayoutProps) {
         )}
 
         {/* Account Footer */}
-        <div className="shrink-0 p-2.5 border-t border-[hsl(var(--sidebar-border))] bg-secondary/40">
+        <div className="shrink-0 p-3">
           {renderAccountMenu(effectiveCollapsed)}
         </div>
       </aside>
 
-      {/* Main Content Column */}
-      <div className="flex-1 min-w-0 min-h-0 h-full flex flex-col overflow-hidden">
+      {/* Main Content Column — Floating Softly Rounded Workspace Sheet */}
+      <div className="flex-1 min-w-0 min-h-0 h-full flex flex-col overflow-hidden lg:p-2.5 lg:pl-0">
+        <div className="flex-1 min-w-0 min-h-0 h-full flex flex-col overflow-hidden bg-background lg:rounded-[26px] lg:border lg:border-border/70 lg:shadow-[0_1px_3px_rgba(0,0,0,0.03),0_14px_34px_-16px_rgba(0,0,0,0.12)]">
         {/* Locked Top Utility Bar (shown on all pages; mobile-only on /lumen so Lumen keeps full desktop height) */}
         <header
           className={cn(
-            'z-20 h-14 shrink-0 border-b border-border bg-card/90 backdrop-blur-xl px-4 sm:px-6 flex items-center justify-between gap-4',
+            'z-20 h-14 shrink-0 border-b border-border/60 bg-background/85 backdrop-blur-xl px-4 sm:px-6 flex items-center justify-between gap-4',
             isAiAgent && 'lg:hidden h-12',
           )}
         >
@@ -555,11 +550,12 @@ export function Layout({ children }: LayoutProps) {
           {isAiAgent ? (
             children
           ) : (
-            <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-8 py-6 sm:py-8 animate-in fade-in duration-300">
+            <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-7 py-5 sm:py-7 animate-in fade-in duration-300">
               {children}
             </div>
           )}
         </main>
+        </div>
       </div>
 
       {!isAiAgent && <QuickLinks />}

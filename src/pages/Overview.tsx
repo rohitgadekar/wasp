@@ -35,6 +35,7 @@ import {
   Filter,
   HeartPulse,
   Palmtree,
+  Sparkles,
   TrendingUp,
   UserCheck,
   UserX,
@@ -455,47 +456,80 @@ export default function Overview() {
   return (
     <div className="space-y-6 pb-8">
       {/* Page Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
             {format(today, 'EEEE, MMMM do, yyyy')}
           </p>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground mt-1">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground mt-0.5">
             Team Overview
           </h1>
-          <p className="text-sm text-muted-foreground mt-0.5">
-            Live availability, planned absences, delivery velocity, and workspace highlights.
-          </p>
         </div>
+        <p className="text-xs sm:text-sm text-muted-foreground">
+          Live availability, planned absences, and delivery velocity.
+        </p>
+      </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => navigate('/status')}
-            className="h-9 rounded-xl border-border bg-card hover:bg-secondary text-xs font-semibold gap-1.5"
-          >
-            <CheckCircle2 className="h-3.5 w-3.5 text-accent" />
-            Log Status
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => navigate('/leaves')}
-            className="h-9 rounded-xl border-border bg-card hover:bg-secondary text-xs font-semibold gap-1.5"
-          >
-            <CalendarIcon className="h-3.5 w-3.5 text-accent" />
-            Manage Leaves
-          </Button>
-          <Button
-            size="sm"
-            onClick={() => navigate('/library')}
-            className="h-9 rounded-xl bg-primary text-primary-foreground hover:opacity-90 text-xs font-semibold gap-1.5"
-          >
-            <Code2 className="h-3.5 w-3.5" />
-            Open Library
-          </Button>
-        </div>
+      {/* Subtle Quick-Action Row (inspired by soft SaaS cards) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+        {[
+          {
+            title: 'Log Daily Status',
+            subtitle: 'Record completed cases',
+            to: '/status',
+            icon: CheckCircle2,
+            badgeClass: 'bg-sky-500/15 text-sky-600 dark:text-sky-300',
+          },
+          {
+            title: 'Manage Leaves',
+            subtitle: 'View or assign time off',
+            to: '/leaves',
+            icon: CalendarIcon,
+            badgeClass: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300',
+          },
+          {
+            title: 'Code Library',
+            subtitle: 'Browse saved snippets',
+            to: '/library',
+            icon: Code2,
+            badgeClass: 'bg-amber-500/15 text-amber-600 dark:text-amber-300',
+          },
+          {
+            title: 'Ask Lumen AI',
+            subtitle: 'Start a quick AI chat',
+            to: '/lumen',
+            icon: Sparkles,
+            badgeClass: 'bg-violet-500/15 text-violet-600 dark:text-violet-300',
+          },
+        ].map((action) => {
+          const Icon = action.icon;
+          return (
+            <button
+              key={action.title}
+              type="button"
+              onClick={() => navigate(action.to)}
+              className="group flex items-center gap-3.5 rounded-2xl border border-border/65 bg-card p-3.5 text-left shadow-[0_1px_2px_rgba(0,0,0,0.02),0_6px_18px_-10px_rgba(0,0,0,0.08)] transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-[0_4px_16px_-6px_rgba(0,0,0,0.12)]"
+            >
+              <div
+                className={cn(
+                  'h-10 w-10 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105',
+                  action.badgeClass,
+                )}
+              >
+                <Icon className="h-[18px] w-[18px]" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-[13px] font-semibold text-foreground leading-tight truncate">
+                  {action.title}
+                </p>
+                <p className="text-[11px] text-muted-foreground leading-tight mt-0.5 truncate">
+                  {action.subtitle}
+                </p>
+              </div>
+              <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground/40 group-hover:text-accent transition-colors shrink-0" />
+            </button>
+          );
+        })}
       </div>
 
       {/* Bento Grid Wrapper */}
@@ -778,7 +812,7 @@ export default function Overview() {
               </div>
 
               {/* Member Rows */}
-              <div className="relative space-y-2.5 max-h-[520px] overflow-y-auto pr-1">
+              <div className="relative space-y-2.5">
                 {timelineRows.map(({ member, leaves: memberLeaves }) => {
                   const fullName = member.full_name || member.email?.split('@')[0] || 'Member';
                   const isAbsentToday = onLeaveTodayUserIds.has(member.id);

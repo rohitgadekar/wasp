@@ -167,15 +167,14 @@
   }
 
   .luxury-card {
-    @apply bg-[#FDFCFA] border border-[#E6DFD3] rounded-2xl shadow-luxury-sm transition-all duration-300;
+    @apply bg-[#FDFCFA] border border-[#E6DFD3]/80 rounded-3xl transition-all duration-200;
     box-shadow:
-      0 1px 2px rgba(24, 21, 18, 0.04),
-      0 8px 24px -6px rgba(24, 21, 18, 0.05),
-      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      0 1px 2px rgba(24, 21, 18, 0.03),
+      0 8px 24px -12px rgba(24, 21, 18, 0.06);
   }
 
   .luxury-card-hover {
-    @apply luxury-card hover:border-[#B08D57]/50 hover:shadow-luxury-md;
+    @apply luxury-card hover:border-[#B08D57]/45 hover:-translate-y-0.5;
   }
 
   .luxury-eyebrow {
