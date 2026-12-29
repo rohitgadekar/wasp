@@ -228,15 +228,19 @@ export default function Overview() {
     },
   });
 
-  // 4. Fetch upcoming holidays
+  // 4. Fetch holidays (timeline window + next 180 days for dedicated Holidays section)
+  const holidayRangeEnd = useMemo(
+    () => format(addDays(today, 180), 'yyyy-MM-dd'),
+    [today],
+  );
   const { data: holidays = [] } = useQuery({
-    queryKey: ['overview-holidays', todayStr],
+    queryKey: ['overview-holidays', leavesRangeStart, holidayRangeEnd],
     queryFn: async () => {
       const { data } = await supabase
         .from('holidays' as any)
         .select('date, description')
         .gte('date', leavesRangeStart)
-        .lte('date', leavesRangeEnd)
+        .lte('date', holidayRangeEnd)
         .order('date', { ascending: true });
       return (data || []) as HolidayRow[];
     },
@@ -312,7 +316,7 @@ export default function Overview() {
   );
 
   const upcomingHolidays = useMemo(
-    () => holidays.filter((h) => h.date >= todayStr).slice(0, 3),
+    () => holidays.filter((h) => h.date >= todayStr).slice(0, 6),
     [holidays, todayStr],
   );
 
@@ -1131,25 +1135,7 @@ export default function Overview() {
               </div>
             )}
 
-            {upcomingHolidays.map((holiday) => (
-              <div
-                key={`holiday-${holiday.date}`}
-                className="rounded-2xl bg-emerald-500/10 border border-emerald-500/30 p-3.5"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <p className="text-sm font-semibold text-foreground truncate">{holiday.description}</p>
-                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-card border border-border text-emerald-600 dark:text-emerald-300 shrink-0">
-                    Holiday
-                  </span>
-                </div>
-                <div className="flex items-center gap-2 mt-1.5 text-[11px] text-muted-foreground">
-                  <CalendarIcon className="h-3 w-3 shrink-0" />
-                  <span>{format(parseISO(holiday.date), 'EEEE, MMM d, yyyy')}</span>
-                </div>
-              </div>
-            ))}
-
-            {upcomingLeaves.length === 0 && upcomingHolidays.length === 0 ? (
+            {upcomingLeaves.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-border p-6 text-center text-xs text-muted-foreground">
                 No upcoming leaves scheduled in the next 45 days.
               </div>
@@ -1261,7 +1247,62 @@ export default function Overview() {
           </CardContent>
         </Card>
 
-        {/* Bento Row 5: Ecosystem & Integrations Health (12 cols) */}
+        {/* Bento Row 5: Dedicated Upcoming Holidays Section (12 cols) */}
+        <Card className="xl:col-span-12 bg-card border-border rounded-3xl shadow-xs overflow-hidden">
+          <CardHeader className="px-6 py-4 border-b border-border flex flex-row items-center justify-between gap-2">
+            <div>
+              <CardTitle className="text-base font-bold text-foreground">Upcoming Holidays</CardTitle>
+              <p className="text-xs text-muted-foreground mt-0.5">
+                Official company holidays over the next 6 months
+              </p>
+            </div>
+            <Badge variant="outline" className="rounded-full text-[11px] font-mono">
+              {upcomingHolidays.length} scheduled
+            </Badge>
+          </CardHeader>
+          <CardContent className="p-5">
+            {upcomingHolidays.length === 0 ? (
+              <div className="rounded-2xl border border-dashed border-border p-6 text-center text-xs text-muted-foreground">
+                No upcoming holidays scheduled in the next 6 months.
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {upcomingHolidays.map((holiday) => {
+                  const holidayDate = parseISO(holiday.date);
+                  const daysAway = differenceInCalendarDays(holidayDate, today);
+                  const relativeLabel =
+                    daysAway === 0 ? 'Today' : daysAway === 1 ? 'Tomorrow' : `In ${daysAway}d`;
+                  return (
+                    <div
+                      key={holiday.date}
+                      className="rounded-2xl border border-border/80 bg-secondary/40 hover:border-emerald-500/40 p-4 flex items-center gap-3.5 transition-colors"
+                    >
+                      <div className="h-12 w-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/25 flex flex-col items-center justify-center shrink-0">
+                        <span className="text-[10px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-300 leading-none">
+                          {format(holidayDate, 'MMM')}
+                        </span>
+                        <span className="text-base font-bold font-mono text-foreground leading-tight mt-0.5">
+                          {format(holidayDate, 'd')}
+                        </span>
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-sm font-semibold text-foreground truncate">{holiday.description}</p>
+                        <p className="text-[11px] text-muted-foreground mt-0.5">
+                          {format(holidayDate, 'EEEE, yyyy')}
+                        </p>
+                      </div>
+                      <span className="rounded-full bg-card border border-border px-2.5 py-0.5 text-[10px] font-semibold text-emerald-600 dark:text-emerald-300 shrink-0">
+                        {relativeLabel}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </CardContent>
+        </Card>
+
+        {/* Bento Row 6: Ecosystem & Integrations Health (12 cols) */}
         <Card className="xl:col-span-12 bg-card border-border rounded-3xl shadow-xs overflow-hidden">
           <CardHeader className="px-6 py-4 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
